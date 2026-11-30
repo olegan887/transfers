@@ -5,7 +5,7 @@ const it: RouteDetailsMap = {
     overviewHeading: 'Aeroporto di Larnaca (LCA) – Limassol: percorso e dettagli locali',
     overviewParagraphs: [
       "Uscendo dall'aeroporto internazionale di Larnaca (LCA), l'autista costeggia il Lago Salato lungo la A3 e imbocca le autostrade A5 e A1 via Kofinou direttamente fino a Limassol. Con la nostra sede operativa ad Agios Athanasios (Limassol), monitoriamo il volo in tempo reale garantendo l'attesa anche in caso di ritardo.",
-      "Mentre la navetta Kapnos ferma solo all'hub periferico di Havouzas obbligando a prendere un secondo taxi con le valigie, la nostra berlina privata a €75 fissi ti accompagna porta a porta davanti al tuo hotel, a Limassol Marina o al tuo appartamento.",
+      "Mentre la navetta Kapnos ferma solo all'hub periferico di Havouzas obbligando a prendere un secondo taxi con le valigie, la nostra berlina privata a €70 fissi ti accompagna porta a porta davanti al tuo hotel, a Limassol Marina o al tuo appartamento.",
     ],
     dropOffHeading: 'Principali zone di arrivo a Limassol',
     dropOffAreas: [
@@ -19,15 +19,15 @@ const it: RouteDetailsMap = {
     tips: [
       'Ritirati i bagagli, esci nella sala arrivi principale dove il nostro autista attende con un cartello con il tuo nome.',
       'Per atterraggi tra le 23:00 e le 07:00 si applica solo un supplemento fisso notturno di +€10, senza scatti del tassametro.',
-      'Prenota andata e ritorno insieme per ottenere subito il 10% di sconto sul rientro (€135 totali di giorno) o scrivici su WhatsApp per gruppi di 5+ persone.',
+      'Prenota andata e ritorno insieme per ottenere subito il 10% di sconto sul rientro (€126 totali di giorno) o scrivici su WhatsApp per gruppi di 5+ persone.',
     ],
     extraFaqs: [
       {
         q: 'Perché conviene il transfer privato rispetto allo shuttle Kapnos per Limassol?',
-        a: 'Kapnos ferma in periferia e sospende le corse notturne, mentre la nostra berlina a €75 porta fino a 4 passeggeri e 3 valigie direttamente a destinazione 24/7.',
+        a: 'Kapnos ferma in periferia e sospende le corse notturne, mentre la nostra berlina a €70 porta fino a 4 passeggeri e 3 valigie direttamente a destinazione 24/7.',
       },
       {
-        q: 'La tariffa fissa di €75 copre tutta Limassol?',
+        q: 'La tariffa fissa di €70 copre tutta Limassol?',
         a: 'Sì, include senza supplementi Limassol Marina, Germasogeia, Agios Tychonas, il centro storico, Agios Athanasios e Zakaki.',
       },
     ],
@@ -36,7 +36,7 @@ const it: RouteDetailsMap = {
     overviewHeading: 'Aeroporto di Paphos (PFO) – Limassol: percorso veloce lungo la A6',
     overviewParagraphs: [
       "L'aeroporto di Paphos (PFO) si trova a sud-est della città in direzione Limassol: in soli circa 45 minuti (63 km) l'autista imbocca il raccordo B6 e prosegue lungo l'autostrada costiera A6 passando vicino a Petra tou Romiou (Roccia di Afrodite) e Kourion.",
-      'Il terminal unico di Paphos è rapido da attraversare, ma i collegamenti pubblici serali per Limassol sono assenti. Con la tariffa fissa di €75 parti subito verso il tuo hotel senza code ai taxi.',
+      'Il terminal unico di Paphos è rapido da attraversare, ma i collegamenti pubblici serali per Limassol sono assenti. Con la tariffa fissa di €70 parti subito verso il tuo hotel senza code ai taxi.',
     ],
     dropOffHeading: 'Principali aree servite a Limassol',
     dropOffAreas: [
@@ -55,7 +55,7 @@ const it: RouteDetailsMap = {
     extraFaqs: [
       {
         q: "Ci sono autobus notturni dall'aeroporto di Paphos a Limassol?",
-        a: 'No, gli autobus pubblici terminano le corse la sera. Prenotando il transfer privato a €75 (+€10 tra le 23:00 e le 07:00) hai il ritiro garantito 24/7.',
+        a: 'No, gli autobus pubblici terminano le corse la sera. Prenotando il transfer privato a €70 (+€10 tra le 23:00 e le 07:00) hai il ritiro garantito 24/7.',
       },
       {
         q: 'Che strada si percorre da PFO a Limassol?',
@@ -250,10 +250,10 @@ const it: RouteDetailsMap = {
     ],
   },
   'larnaca-airport-to-paphos-airport': {
-    overviewHeading: 'Aeroporto di Larnaca (LCA) – Aeroporto di Paphos (PFO): collegamento diretto (€140)',
+    overviewHeading: 'Aeroporto di Larnaca (LCA) – Aeroporto di Paphos (PFO): collegamento diretto (€135)',
     overviewParagraphs: [
       'In caso di coincidenze con biglietti separati o dirottamenti fra Larnaca (LCA) e Paphos (PFO), colleghiamo i due scali in circa 85 minuti (128 km) lungo A5, A1 e A6 passando per Limassol.',
-      'A €140 fissi l’autista ti accoglie agli arrivi del primo aeroporto e ti accompagna direttamente davanti alle partenze del secondo.',
+      'A €135 fissi l’autista ti accoglie agli arrivi del primo aeroporto e ti accompagna direttamente davanti alle partenze del secondo.',
     ],
     dropOffHeading: 'Collegamenti tra terminal disponibili',
     dropOffAreas: [
@@ -267,7 +267,7 @@ const it: RouteDetailsMap = {
     tips: [
       'Calcola almeno 3,5–4 ore tra atterraggio e decollo successivo per ritiro bagagli, ~85 min di viaggio e controlli.',
       'Inserisci entrambi i numeri di volo in prenotazione per il monitoraggio in tempo reale.',
-      'In fascia notturna (23:00–07:00) si aggiunge solo il supplemento fisso di +€10 (€150 totali).',
+      'In fascia notturna (23:00–07:00) si aggiunge solo il supplemento fisso di +€10 (€145 totali).',
     ],
     extraFaqs: [
       {
@@ -275,16 +275,16 @@ const it: RouteDetailsMap = {
         a: 'Consigliamo almeno 3,5–4 ore complessive tra sbarco, ~85 minuti in autostrada e controlli al secondo terminal.',
       },
       {
-        q: 'I €140 valgono anche da Paphos Airport a Larnaca Airport?',
-        a: 'Sì, il collegamento inter-aeroporto è bidirezionale alla medesima tariffa fissa di €140.',
+        q: 'I €135 valgono anche da Paphos Airport a Larnaca Airport?',
+        a: 'Sì, il collegamento inter-aeroporto è bidirezionale alla medesima tariffa fissa di €135.',
       },
     ],
   },
   'limassol-to-paphos': {
-    overviewHeading: 'Transfer privato Limassol – Paphos: 45 minuti lungo la costa (€75)',
+    overviewHeading: 'Transfer privato Limassol – Paphos: 45 minuti lungo la costa (€70)',
     overviewParagraphs: [
       'Che si tratti di un cambio hotel, un incontro di lavoro o una gita al porto di Kato Paphos, i 68 km sull’autostrada A6 oltre Kourion e Petra tou Romiou si coprono in circa 45 minuti.',
-      'Per €75 fissi il nostro autista ti preleva davanti a qualsiasi hotel, ufficio o marina di Limassol — oppure €135 totali prenotando anche il rientro in giornata con il 10% di sconto.',
+      'Per €70 fissi il nostro autista ti preleva davanti a qualsiasi hotel, ufficio o marina di Limassol — oppure €126 totali prenotando anche il rientro in giornata con il 10% di sconto.',
     ],
     dropOffHeading: 'Punti di arrivo richiesti a Paphos',
     dropOffAreas: [
@@ -296,18 +296,18 @@ const it: RouteDetailsMap = {
     ],
     tipsHeading: 'Consigli per gite in giornata e cambi hotel',
     tips: [
-      'Prenotando andata e ritorno (€135 totali fino a 4 persone) viaggi porta a porta senza attese in autostazione.',
+      'Prenotando andata e ritorno (€126 totali fino a 4 persone) viaggi porta a porta senza attese in autostazione.',
       'Ritiro puntuale presso zone direzionali di Limassol come The Oval o Limassol Marina.',
       'Segnala passeggini o sacche da golf nelle note per preparare il bagagliaio ideale.',
     ],
     extraFaqs: [
       {
         q: 'Posso prenotare andata e ritorno in giornata tra Limassol e Paphos?',
-        a: 'Sì, selezionando Andata e ritorno ottieni subito il 10% di sconto sul rientro (€135 totali di giorno).',
+        a: 'Sì, selezionando Andata e ritorno ottieni subito il 10% di sconto sul rientro (€126 totali di giorno).',
       },
       {
-        q: 'La tariffa di €75 vale anche da Paphos verso Limassol?',
-        a: 'Sì, €75 fissi in entrambe le direzioni (+€10 dalle 23:00 alle 07:00).',
+        q: 'La tariffa di €70 vale anche da Paphos verso Limassol?',
+        a: 'Sì, €70 fissi in entrambe le direzioni (+€10 dalle 23:00 alle 07:00).',
       },
     ],
   },
@@ -343,10 +343,10 @@ const it: RouteDetailsMap = {
     ],
   },
   'larnaca-airport-to-polis': {
-    overviewHeading: 'Aeroporto di Larnaca (LCA) – Polis & Latchi: verso l’Akamas (€180)',
+    overviewHeading: 'Aeroporto di Larnaca (LCA) – Polis & Latchi: verso l’Akamas (€200)',
     overviewParagraphs: [
       'Affacciati sulla baia nord-occidentale di Chrysochous accanto all’Akamas, Polis e il porticciolo di Latchi distano 170 km da Larnaca (LCA). Dopo A5, A1 e A6 via Limassol, saliamo sulla panoramica B7 attraverso Stroumbi e Kathikas in ~120 minuti.',
-      'In autobus occorrono tre tratte separate (aeroporto → Limassol → Paphos → linea rurale 645), rendendo preziosa una berlina privata a €180 fissi.',
+      'In autobus occorrono tre tratte separate (aeroporto → Limassol → Paphos → linea rurale 645), rendendo preziosa una berlina privata a €200 fissi.',
     ],
     dropOffHeading: 'Zone servite a Polis & Latchi',
     dropOffAreas: [
@@ -359,13 +359,13 @@ const it: RouteDetailsMap = {
     tipsHeading: 'Consigli per LCA → Polis',
     tips: [
       'La statale B7 dopo Paphos presenta dolci curve collinari; le nostre berline offrono climatizzazione e guida fluida.',
-      'Di notte (23:00–07:00) si aggiunge soltanto +€10 ai €180 (€190 totali).',
+      'Di notte (23:00–07:00) si aggiunge soltanto +€10 ai €200 (€210 totali).',
       'Specifica il nome dell’hotel o della marina di Latchi nelle note di prenotazione.',
     ],
     extraFaqs: [
       {
-        q: 'Marina di Latchi, Anassa Resort e Neo Chorio sono compresi nei €180?',
-        a: 'Sì, Polis, Latchi Harbour, Anassa Resort, Neo Chorio e Argaka rientrano nei €180.',
+        q: 'Marina di Latchi, Anassa Resort e Neo Chorio sono compresi nei €200?',
+        a: 'Sì, Polis, Latchi Harbour, Anassa Resort, Neo Chorio e Argaka rientrano nei €200.',
       },
       {
         q: 'Esiste un bus diretto da Larnaca Airport a Polis Chrysochous?',
@@ -374,10 +374,10 @@ const it: RouteDetailsMap = {
     ],
   },
   'limassol-to-larnaca-city': {
-    overviewHeading: 'Limassol – Larnaca Città: collegamento rapido A1 & A5 (€75)',
+    overviewHeading: 'Limassol – Larnaca Città: collegamento rapido A1 & A5 (€70)',
     overviewParagraphs: [
       'Collegare gli uffici di Limassol al lungomare di Finikoudes o Mackenzie Beach a Larnaca richiede ~50 minuti (70 km) via A1 e A5 attraverso Kofinou.',
-      'Il nostro autista di Limassol arriva 10 minuti prima al tuo indirizzo per €75 fissi a berlina.',
+      'Il nostro autista di Limassol arriva 10 minuti prima al tuo indirizzo per €70 fissi a berlina.',
     ],
     dropOffHeading: 'Zone servite a Larnaca Città',
     dropOffAreas: [
@@ -389,14 +389,14 @@ const it: RouteDetailsMap = {
     ],
     tipsHeading: 'Consigli per Limassol ↔ Larnaca',
     tips: [
-      'Prenotando andata e ritorno ottieni −10% sul rientro (€135 di giorno totali).',
-      'Fino a 4 passeggeri e 3 grandi valigie viaggiano allo stesso prezzo fisso di €75.',
+      'Prenotando andata e ritorno ottieni −10% sul rientro (€126 di giorno totali).',
+      'Fino a 4 passeggeri e 3 grandi valigie viaggiano allo stesso prezzo fisso di €70.',
       'Ritiro puntuale da Limassol Marina, The Oval o qualsiasi hotel sul mare.',
     ],
     extraFaqs: [
       {
-        q: 'I €75 valgono sia da Limassol a Larnaca Città che al ritorno?',
-        a: 'Sì, €75 fissi di giorno in entrambe le direzioni (+€10 tra le 23:00 e le 07:00).',
+        q: 'I €70 valgono sia da Limassol a Larnaca Città che al ritorno?',
+        a: 'Sì, €70 fissi di giorno in entrambe le direzioni (+€10 tra le 23:00 e le 07:00).',
       },
       {
         q: 'Quanto dura Limassol – Finikoudes a Larnaca?',

@@ -1,0 +1,738 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Cyprus Airport Transfers (EN) — Routes & Travel Guides",
+  "home_page_url": "https://cyprus-airport-transfer.co/",
+  "feed_url": "https://cyprus-airport-transfer.co/feed.json",
+  "language": "en",
+  "description": "Fixed-price private sedan transfers from Limassol, Larnaca Airport (LCA) & Paphos Airport (PFO).",
+  "items": [
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-taxi-transfer-prices-2026-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-taxi-transfer-prices-2026-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Cyprus Taxi & Airport Transfer Prices 2026: Complete Fixed-Fare Guide",
+      "content_text": "How Cyprus airport taxi meters work in 2026 vs pre-booked fixed EUR sedan fares across Larnaca (LCA), Paphos (PFO), Limassol, Nicosia, Ayia Napa, and Polis.",
+      "summary": "How Cyprus airport taxi meters work in 2026 vs pre-booked fixed EUR sedan fares across Larnaca (LCA), Paphos (PFO), Limassol, Nicosia, Ayia Napa, and Polis.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/larnaca-vs-paphos-airport-which-to-choose/",
+      "url": "https://cyprus-airport-transfer.co/blog/larnaca-vs-paphos-airport-which-to-choose/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca (LCA) vs Paphos (PFO) Airport: Which Should You Fly Into?",
+      "content_text": "Not sure whether to book flights to Larnaca (LCA) or Paphos (PFO)? Compare transfer distances, highway times, and fixed sedan prices to every major Cyprus resort.",
+      "summary": "Not sure whether to book flights to Larnaca (LCA) or Paphos (PFO)? Compare transfer distances, highway times, and fixed sedan prices to every major Cyprus resort.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-airport-transfer-with-kids-luggage-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-airport-transfer-with-kids-luggage-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Cyprus Airport Transfers with Kids & Heavy Luggage: Car Seats & Trunk Space",
+      "content_text": "Everything families need to know before booking a Cyprus airport taxi: child seat laws, real trunk measurements across our sedans, foldable buggies, and night arrival tips.",
+      "summary": "Everything families need to know before booking a Cyprus airport taxi: child seat laws, real trunk measurements across our sedans, foldable buggies, and night arrival tips.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-night-airport-transfer-flight-delays-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-night-airport-transfer-flight-delays-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Late-Night Cyprus Airport Transfers & Delayed Flights at LCA & PFO (24/7 Guide)",
+      "content_text": "Everything you need to know about late-night landings (23:00–07:00) at Larnaca and Paphos airports: exact +€10 night supplement, free flight tracking, and 24/7 pickup.",
+      "summary": "Everything you need to know about late-night landings (23:00–07:00) at Larnaca and Paphos airports: exact +€10 night supplement, free flight tracking, and 24/7 pickup.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-11-20T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/paphos-airport-to-ayia-napa-protaras-nicosia-transfer/",
+      "url": "https://cyprus-airport-transfer.co/blog/paphos-airport-to-ayia-napa-protaras-nicosia-transfer/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Ayia Napa, Protaras, Nicosia & Larnaca Fixed Transfers",
+      "content_text": "Landed at Paphos (PFO) for a holiday in Ayia Napa, Protaras, Larnaca, or Nicosia? See exact fixed car fares, highway durations, and why direct transfers beat 3-bus journeys.",
+      "summary": "Landed at Paphos (PFO) for a holiday in Ayia Napa, Protaras, Larnaca, or Nicosia? See exact fixed car fares, highway durations, and why direct transfers beat 3-bus journeys.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-11-19T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/larnaca-paphos-airport-to-limassol-transfer-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/larnaca-paphos-airport-to-limassol-transfer-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca (LCA) & Paphos (PFO) Airport to Limassol Transfer Guide (€70 Fixed)",
+      "content_text": "Full 2026 comparison of fixed private transfers (€70), airport rank taxis, and buses from Larnaca (LCA) and Paphos (PFO) directly to Limassol hotels & villas.",
+      "summary": "Full 2026 comparison of fixed private transfers (€70), airport rank taxis, and buses from Larnaca (LCA) and Paphos (PFO) directly to Limassol hotels & villas.",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-11-18T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-limassol/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-limassol/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Limassol Transfer — €70",
+      "content_text": "Direct ~50-minute private sedan transfer between Larnaca Airport (LCA) and Limassol (operated from our Limassol base) — fixed €70 per car. (67 km, ~50 min).",
+      "summary": "Direct ~50-minute private sedan transfer between Larnaca Airport (LCA) and Limassol (operated from our Limassol base) — fixed €70 per car. (67 km, ~50 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-06-01T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Paphos Transfer — €135",
+      "content_text": "Direct ~90-minute private sedan transfer between Larnaca Airport (LCA) and Paphos (operated from our Limassol base) — fixed €135 per car. (135 km, ~90 min).",
+      "summary": "Direct ~90-minute private sedan transfer between Larnaca Airport (LCA) and Paphos (operated from our Limassol base) — fixed €135 per car. (135 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-31T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-paphos-airport/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-paphos-airport/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Paphos Airport (PFO) Transfer — €135",
+      "content_text": "Direct ~85-minute private sedan transfer between Larnaca Airport (LCA) and Paphos Airport (PFO) (operated from our Limassol base) — fixed €135 per car. (128 km, ~85 min).",
+      "summary": "Direct ~85-minute private sedan transfer between Larnaca Airport (LCA) and Paphos Airport (PFO) (operated from our Limassol base) — fixed €135 per car. (128 km, ~85 min).",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-05-30T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Coral Bay Transfer — €150",
+      "content_text": "Direct ~100-minute private sedan transfer between Larnaca Airport (LCA) and Coral Bay (operated from our Limassol base) — fixed €150 per car. (148 km, ~100 min).",
+      "summary": "Direct ~100-minute private sedan transfer between Larnaca Airport (LCA) and Coral Bay (operated from our Limassol base) — fixed €150 per car. (148 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-29T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Peyia Transfer — €160",
+      "content_text": "Direct ~105-minute private sedan transfer between Larnaca Airport (LCA) and Peyia (operated from our Limassol base) — fixed €160 per car. (152 km, ~105 min).",
+      "summary": "Direct ~105-minute private sedan transfer between Larnaca Airport (LCA) and Peyia (operated from our Limassol base) — fixed €160 per car. (152 km, ~105 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-28T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-polis/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-airport-to-polis/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca Airport (LCA) to Polis Chrysochous Transfer — €200",
+      "content_text": "Direct ~120-minute private sedan transfer between Larnaca Airport (LCA) and Polis Chrysochous (operated from our Limassol base) — fixed €200 per car. (170 km, ~120 min).",
+      "summary": "Direct ~120-minute private sedan transfer between Larnaca Airport (LCA) and Polis Chrysochous (operated from our Limassol base) — fixed €200 per car. (170 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-27T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-limassol/",
+      "url": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-limassol/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Limassol Transfer — €70",
+      "content_text": "Direct ~45-minute private sedan transfer between Paphos Airport (PFO) and Limassol (operated from our Limassol base) — fixed €70 per car. (63 km, ~45 min).",
+      "summary": "Direct ~45-minute private sedan transfer between Paphos Airport (PFO) and Limassol (operated from our Limassol base) — fixed €70 per car. (63 km, ~45 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-26T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-larnaca-city/",
+      "url": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-larnaca-city/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Larnaca City Transfer — €135",
+      "content_text": "Direct ~90-minute private sedan transfer between Paphos Airport (PFO) and Larnaca City (operated from our Limassol base) — fixed €135 per car. (132 km, ~90 min).",
+      "summary": "Direct ~90-minute private sedan transfer between Paphos Airport (PFO) and Larnaca City (operated from our Limassol base) — fixed €135 per car. (132 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-25T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Nicosia Transfer — €150",
+      "content_text": "Direct ~100-minute private sedan transfer between Paphos Airport (PFO) and Nicosia (operated from our Limassol base) — fixed €150 per car. (145 km, ~100 min).",
+      "summary": "Direct ~100-minute private sedan transfer between Paphos Airport (PFO) and Nicosia (operated from our Limassol base) — fixed €150 per car. (145 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-05-24T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Ayia Napa Transfer — €180",
+      "content_text": "Direct ~120-minute private sedan transfer between Paphos Airport (PFO) and Ayia Napa (operated from our Limassol base) — fixed €180 per car. (175 km, ~120 min).",
+      "summary": "Direct ~120-minute private sedan transfer between Paphos Airport (PFO) and Ayia Napa (operated from our Limassol base) — fixed €180 per car. (175 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-23T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/routes/paphos-airport-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Paphos Airport (PFO) to Protaras Transfer — €190",
+      "content_text": "Direct ~130-minute private sedan transfer between Paphos Airport (PFO) and Protaras (operated from our Limassol base) — fixed €190 per car. (185 km, ~130 min).",
+      "summary": "Direct ~130-minute private sedan transfer between Paphos Airport (PFO) and Protaras (operated from our Limassol base) — fixed €190 per car. (185 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-22T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Limassol to Paphos Transfer — €70",
+      "content_text": "Direct ~45-minute private sedan transfer between Limassol and Paphos (operated from our Limassol base) — fixed €70 per car. (68 km, ~45 min).",
+      "summary": "Direct ~45-minute private sedan transfer between Limassol and Paphos (operated from our Limassol base) — fixed €70 per car. (68 km, ~45 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-21T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/larnaca-to-ayia-napa-taxi-vs-bus/",
+      "url": "https://cyprus-airport-transfer.co/blog/larnaca-to-ayia-napa-taxi-vs-bus/?utm_source=rss&utm_medium=syndication",
+      "title": "Getting to Ayia Napa: Bus from Larnaca vs Direct Private Transfers",
+      "content_text": "Heading to Ayia Napa? Compare bus routes from Larnaca with fixed-price private transfers from Limassol (€115) and Paphos Airport PFO (€180).",
+      "summary": "Heading to Ayia Napa? Compare bus routes from Larnaca with fixed-price private transfers from Limassol (€115) and Paphos Airport PFO (€180).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-20T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-larnaca-city/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-larnaca-city/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca City to Limassol Transfer — €70",
+      "content_text": "Direct ~50-minute private sedan transfer between Larnaca City and Limassol (operated from our Limassol base) — fixed €70 per car. (70 km, ~50 min).",
+      "summary": "Direct ~50-minute private sedan transfer between Larnaca City and Limassol (operated from our Limassol base) — fixed €70 per car. (70 km, ~50 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-20T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Limassol to Coral Bay Transfer — €110",
+      "content_text": "Direct ~60-minute private sedan transfer between Limassol and Coral Bay (operated from our Limassol base) — fixed €110 per car. (82 km, ~60 min).",
+      "summary": "Direct ~60-minute private sedan transfer between Limassol and Coral Bay (operated from our Limassol base) — fixed €110 per car. (82 km, ~60 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-19T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Limassol to Peyia Transfer — €115",
+      "content_text": "Direct ~65-minute private sedan transfer between Limassol and Peyia (operated from our Limassol base) — fixed €115 per car. (86 km, ~65 min).",
+      "summary": "Direct ~65-minute private sedan transfer between Limassol and Peyia (operated from our Limassol base) — fixed €115 per car. (86 km, ~65 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-18T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Limassol to Ayia Napa Transfer — €115",
+      "content_text": "Direct ~75-minute private sedan transfer between Limassol and Ayia Napa (operated from our Limassol base) — fixed €115 per car. (112 km, ~75 min).",
+      "summary": "Direct ~75-minute private sedan transfer between Limassol and Ayia Napa (operated from our Limassol base) — fixed €115 per car. (112 km, ~75 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-17T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/limassol-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/routes/limassol-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Limassol to Nicosia Transfer — €120",
+      "content_text": "Direct ~60-minute private sedan transfer between Limassol and Nicosia (operated from our Limassol base) — fixed €120 per car. (84 km, ~60 min).",
+      "summary": "Direct ~60-minute private sedan transfer between Limassol and Nicosia (operated from our Limassol base) — fixed €120 per car. (84 km, ~60 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-16T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca City to Paphos Transfer — €140",
+      "content_text": "Direct ~90-minute private sedan transfer between Larnaca City and Paphos (operated from our Limassol base) — fixed €140 per car. (138 km, ~90 min).",
+      "summary": "Direct ~90-minute private sedan transfer between Larnaca City and Paphos (operated from our Limassol base) — fixed €140 per car. (138 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-15T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca City to Coral Bay Transfer — €160",
+      "content_text": "Direct ~100-minute private sedan transfer between Larnaca City and Coral Bay (operated from our Limassol base) — fixed €160 per car. (150 km, ~100 min).",
+      "summary": "Direct ~100-minute private sedan transfer between Larnaca City and Coral Bay (operated from our Limassol base) — fixed €160 per car. (150 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-14T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca City to Peyia Transfer — €160",
+      "content_text": "Direct ~105-minute private sedan transfer between Larnaca City and Peyia (operated from our Limassol base) — fixed €160 per car. (155 km, ~105 min).",
+      "summary": "Direct ~105-minute private sedan transfer between Larnaca City and Peyia (operated from our Limassol base) — fixed €160 per car. (155 km, ~105 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-13T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-polis/",
+      "url": "https://cyprus-airport-transfer.co/routes/larnaca-city-to-polis/?utm_source=rss&utm_medium=syndication",
+      "title": "Larnaca City to Polis Chrysochous Transfer — €200",
+      "content_text": "Direct ~120-minute private sedan transfer between Larnaca City and Polis Chrysochous (operated from our Limassol base) — fixed €200 per car. (175 km, ~120 min).",
+      "summary": "Direct ~120-minute private sedan transfer between Larnaca City and Polis Chrysochous (operated from our Limassol base) — fixed €200 per car. (175 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-12T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/nicosia-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/nicosia-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Nicosia to Paphos Transfer — €150",
+      "content_text": "Direct ~100-minute private sedan transfer between Nicosia and Paphos (operated from our Limassol base) — fixed €150 per car. (148 km, ~100 min).",
+      "summary": "Direct ~100-minute private sedan transfer between Nicosia and Paphos (operated from our Limassol base) — fixed €150 per car. (148 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-11T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/taxi-costs-in-cyprus/",
+      "url": "https://cyprus-airport-transfer.co/blog/taxi-costs-in-cyprus/?utm_source=rss&utm_medium=syndication",
+      "title": "How Much Does a Taxi Cost in Cyprus? 2026 Price Guide",
+      "content_text": "Compare Cyprus taximeter tariffs with fixed 2026 private sedan transfer prices from Larnaca (LCA), Paphos (PFO), and Limassol, plus night-rate and round-trip rules.",
+      "summary": "Compare Cyprus taximeter tariffs with fixed 2026 private sedan transfer prices from Larnaca (LCA), Paphos (PFO), and Limassol, plus night-rate and round-trip rules.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-05-10T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/ayia-napa-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/ayia-napa-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Ayia Napa to Paphos Transfer — €180",
+      "content_text": "Direct ~120-minute private sedan transfer between Ayia Napa and Paphos (operated from our Limassol base) — fixed €180 per car. (178 km, ~120 min).",
+      "summary": "Direct ~120-minute private sedan transfer between Ayia Napa and Paphos (operated from our Limassol base) — fixed €180 per car. (178 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-10T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/protaras-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/routes/protaras-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Protaras to Paphos Transfer — €190",
+      "content_text": "Direct ~130-minute private sedan transfer between Protaras and Paphos (operated from our Limassol base) — fixed €190 per car. (188 km, ~130 min).",
+      "summary": "Direct ~130-minute private sedan transfer between Protaras and Paphos (operated from our Limassol base) — fixed €190 per car. (188 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-09T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/coral-bay-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/routes/coral-bay-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Coral Bay to Nicosia Transfer — €170",
+      "content_text": "Direct ~115-minute private sedan transfer between Coral Bay and Nicosia (operated from our Limassol base) — fixed €170 per car. (162 km, ~115 min).",
+      "summary": "Direct ~115-minute private sedan transfer between Coral Bay and Nicosia (operated from our Limassol base) — fixed €170 per car. (162 km, ~115 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-08T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/coral-bay-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/routes/coral-bay-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Coral Bay to Ayia Napa Transfer — €190",
+      "content_text": "Direct ~130-minute private sedan transfer between Coral Bay and Ayia Napa (operated from our Limassol base) — fixed €190 per car. (192 km, ~130 min).",
+      "summary": "Direct ~130-minute private sedan transfer between Coral Bay and Ayia Napa (operated from our Limassol base) — fixed €190 per car. (192 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-07T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/coral-bay-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/routes/coral-bay-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Coral Bay to Protaras Transfer — €200",
+      "content_text": "Direct ~140-minute private sedan transfer between Coral Bay and Protaras (operated from our Limassol base) — fixed €200 per car. (202 km, ~140 min).",
+      "summary": "Direct ~140-minute private sedan transfer between Coral Bay and Protaras (operated from our Limassol base) — fixed €200 per car. (202 km, ~140 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-06T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/best-luxury-hotels-cyprus/",
+      "url": "https://cyprus-airport-transfer.co/blog/best-luxury-hotels-cyprus/?utm_source=rss&utm_medium=syndication",
+      "title": "Top 5 Luxury Hotels and Resorts in Cyprus",
+      "content_text": "Treat yourself to a premium Mediterranean holiday. Discover the finest 5-star luxury hotels and resorts across Limassol, Paphos, and Ayia Napa.",
+      "summary": "Treat yourself to a premium Mediterranean holiday. Discover the finest 5-star luxury hotels and resorts across Limassol, Paphos, and Ayia Napa.",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-05T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/peyia-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/routes/peyia-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Peyia to Nicosia Transfer — €170",
+      "content_text": "Direct ~120-minute private sedan transfer between Peyia and Nicosia (operated from our Limassol base) — fixed €170 per car. (168 km, ~120 min).",
+      "summary": "Direct ~120-minute private sedan transfer between Peyia and Nicosia (operated from our Limassol base) — fixed €170 per car. (168 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-05T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/peyia-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/routes/peyia-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Peyia to Ayia Napa Transfer — €200",
+      "content_text": "Direct ~135-minute private sedan transfer between Peyia and Ayia Napa (operated from our Limassol base) — fixed €200 per car. (198 km, ~135 min).",
+      "summary": "Direct ~135-minute private sedan transfer between Peyia and Ayia Napa (operated from our Limassol base) — fixed €200 per car. (198 km, ~135 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-04T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/routes/peyia-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/routes/peyia-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Peyia to Protaras Transfer — €200",
+      "content_text": "Direct ~145-minute private sedan transfer between Peyia and Protaras (operated from our Limassol base) — fixed €200 per car. (208 km, ~145 min).",
+      "summary": "Direct ~145-minute private sedan transfer between Peyia and Protaras (operated from our Limassol base) — fixed €200 per car. (208 km, ~145 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-03T08:00:00.000Z",
+      "tags": [
+        "Fixed-Price Route",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-visa-entry-requirements/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-visa-entry-requirements/?utm_source=rss&utm_medium=syndication",
+      "title": "Cyprus Entry Requirements and Visa Guide 2026",
+      "content_text": "Preparing for your trip? Read our updated 2026 guide on Cyprus visa requirements, Schengen rules, and airport entry procedures.",
+      "summary": "Preparing for your trip? Read our updated 2026 guide on Cyprus visa requirements, Schengen rules, and airport entry procedures.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-04-30T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/coral-bay-paphos-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/coral-bay-paphos-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Coral Bay, Paphos: The Ultimate Beach Destination",
+      "content_text": "Everything you need to know about visiting Coral Bay in Paphos. From water sports to nearby attractions like the Akamas Peninsula.",
+      "summary": "Everything you need to know about visiting Coral Bay in Paphos. From water sports to nearby attractions like the Akamas Peninsula.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-04-25T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/troodos-mountains-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/troodos-mountains-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Exploring the Troodos Mountains: Wine, Monasteries, and Nature",
+      "content_text": "Escape the summer heat by heading into the Troodos Mountains. Discover traditional villages, ancient monasteries, and Cyprus wine routes.",
+      "summary": "Escape the summer heat by heading into the Troodos Mountains. Discover traditional villages, ancient monasteries, and Cyprus wine routes.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-04-20T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/what-to-see-in-larnaca/",
+      "url": "https://cyprus-airport-transfer.co/blog/what-to-see-in-larnaca/?utm_source=rss&utm_medium=syndication",
+      "title": "What to See in Larnaca: Beyond the Airport",
+      "content_text": "Many tourists just pass through Larnaca, but this historic city has much to offer. Discover the Salt Lake, Finikoudes promenade, and ancient churches.",
+      "summary": "Many tourists just pass through Larnaca, but this historic city has much to offer. Discover the Salt Lake, Finikoudes promenade, and ancient churches.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-04-15T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/traveling-to-cyprus-with-kids/",
+      "url": "https://cyprus-airport-transfer.co/blog/traveling-to-cyprus-with-kids/?utm_source=rss&utm_medium=syndication",
+      "title": "Traveling to Cyprus with Kids: A Complete Family Guide",
+      "content_text": "Cyprus is a fantastic family destination. Read our tips on the best family-friendly resorts, activities, and how to arrange safe airport transfers with child seats.",
+      "summary": "Cyprus is a fantastic family destination. Read our tips on the best family-friendly resorts, activities, and how to arrange safe airport transfers with child seats.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-04-10T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-traditional-food-guide/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-traditional-food-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Cyprus Traditional Food: 5 Dishes You Must Try",
+      "content_text": "A culinary journey through Cyprus! Discover the traditional Mediterranean dishes, from Halloumi to Souvlaki, that you must try during your visit.",
+      "summary": "A culinary journey through Cyprus! Discover the traditional Mediterranean dishes, from Halloumi to Souvlaki, that you must try during your visit.",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-04-05T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/best-beaches-in-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/blog/best-beaches-in-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "The Best Beaches in Ayia Napa and Protaras",
+      "content_text": "Looking for white sand and crystal-clear water? Explore our guide to the most beautiful beaches in Ayia Napa and Protaras.",
+      "summary": "Looking for white sand and crystal-clear water? Explore our guide to the most beautiful beaches in Ayia Napa and Protaras.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-04-02T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/top-things-to-do-in-limassol/",
+      "url": "https://cyprus-airport-transfer.co/blog/top-things-to-do-in-limassol/?utm_source=rss&utm_medium=syndication",
+      "title": "Top Things to Do in Limassol: A Complete Guide",
+      "content_text": "Discover the best attractions, beaches, and dining spots in Limassol. Plan your perfect itinerary with our comprehensive travel guide.",
+      "summary": "Discover the best attractions, beaches, and dining spots in Limassol. Plan your perfect itinerary with our comprehensive travel guide.",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-03-28T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/how-to-choose-airport-transfer-cyprus/",
+      "url": "https://cyprus-airport-transfer.co/blog/how-to-choose-airport-transfer-cyprus/?utm_source=rss&utm_medium=syndication",
+      "title": "How to Choose the Right Airport Transfer Service in Cyprus",
+      "content_text": "Not all transfer services are created equal. Learn what key factors to look for when booking your ride from Larnaca or Paphos airport to ensure a safe and reliable journey.",
+      "summary": "Not all transfer services are created equal. Learn what key factors to look for when booking your ride from Larnaca or Paphos airport to ensure a safe and reliable journey.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-03-25T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/cyprus-travel-guide-best-time-to-visit/",
+      "url": "https://cyprus-airport-transfer.co/blog/cyprus-travel-guide-best-time-to-visit/?utm_source=rss&utm_medium=syndication",
+      "title": "Cyprus Travel Guide 2026: Best Time to Visit and What to Expect",
+      "content_text": "Planning a trip to Cyprus in 2026? Discover the best seasons to visit, weather expectations, and essential travel tips for a perfect Mediterranean holiday.",
+      "summary": "Planning a trip to Cyprus in 2026? Discover the best seasons to visit, weather expectations, and essential travel tips for a perfect Mediterranean holiday.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-03-20T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/larnaca-airport-to-paphos-transfer/",
+      "url": "https://cyprus-airport-transfer.co/blog/larnaca-airport-to-paphos-transfer/?utm_source=rss&utm_medium=syndication",
+      "title": "How to Get from Larnaca Airport to Paphos: Taxi, Bus, or Transfer?",
+      "content_text": "Planning your trip to Cyprus? Discover the best, fastest, and most affordable ways to travel from Larnaca Airport (LCA) to Paphos.",
+      "summary": "Planning your trip to Cyprus? Discover the best, fastest, and most affordable ways to travel from Larnaca Airport (LCA) to Paphos.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-03-15T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/top-5-places-to-visit-in-paphos/",
+      "url": "https://cyprus-airport-transfer.co/blog/top-5-places-to-visit-in-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Top 5 Places to Visit in Paphos in 2026",
+      "content_text": "Explore the rich history and stunning beaches of Paphos. Here is our curated list of the top 5 must-visit attractions in the region.",
+      "summary": "Explore the rich history and stunning beaches of Paphos. Here is our curated list of the top 5 must-visit attractions in the region.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-03-10T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/blog/private-transfer-vs-taxi-cyprus/",
+      "url": "https://cyprus-airport-transfer.co/blog/private-transfer-vs-taxi-cyprus/?utm_source=rss&utm_medium=syndication",
+      "title": "Why Book a Private Airport Transfer in Cyprus Instead of a Regular Taxi",
+      "content_text": "Arriving in Cyprus? Find out why pre-booking a private airport transfer is a smarter, safer, and often cheaper choice than hailing a local taxi.",
+      "summary": "Arriving in Cyprus? Find out why pre-booking a private airport transfer is a smarter, safer, and often cheaper choice than hailing a local taxi.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-03-05T08:00:00.000Z",
+      "tags": [
+        "Cyprus Travel Guide",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    }
+  ]
+}

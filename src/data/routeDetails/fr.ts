@@ -5,7 +5,7 @@ const fr: RouteDetailsMap = {
     overviewHeading: "Aéroport de Larnaca (LCA) à Limassol : itinéraire et repères locaux",
     overviewParagraphs: [
       "En quittant l'aéroport international de Larnaca (LCA), votre chauffeur contourne le lac salé via l'A3 puis emprunte les autoroutes A5 et A1 via Kofinou jusqu'à Limassol. Comme notre flotte opère depuis Agios Athanasios à Limassol, votre vol est suivi en direct pour ajuster la prise en charge à l'atterrissage réel.",
-      "Alors que la navette Kapnos dépose ses passagers à l'arrêt périphérique Havouzas — obligeant à reprendre un taxi avec les valises — notre berline privée à 75 € fixes vous dépose directement devant votre hôtel, la Marina de Limassol ou votre résidence.",
+      "Alors que la navette Kapnos dépose ses passagers à l'arrêt périphérique Havouzas — obligeant à reprendre un taxi avec les valises — notre berline privée à 70 € fixes vous dépose directement devant votre hôtel, la Marina de Limassol ou votre résidence.",
     ],
     dropOffHeading: 'Principales zones desservies à Limassol',
     dropOffAreas: [
@@ -19,15 +19,15 @@ const fr: RouteDetailsMap = {
     tips: [
       "Après le retrait des bagages, traversez les portes vitrées vers le hall principal des arrivées : votre chauffeur vous y attend avec un panneau nominatif.",
       'Les arrivées de nuit entre 23h00 et 07h00 ajoutent uniquement un forfait fixe de +10 € sans majoration au compteur.',
-      "Réservez l'aller-retour ensemble pour profiter de −10 % sur le retour (135 € au total en journée), ou contactez-nous sur WhatsApp pour 5 passagers et plus.",
+      "Réservez l'aller-retour ensemble pour profiter de −10 % sur le retour (126 € au total en journée), ou contactez-nous sur WhatsApp pour 5 passagers et plus.",
     ],
     extraFaqs: [
       {
         q: 'Pourquoi préférer un transfert privé à la navette Kapnos vers Limassol ?',
-        a: "La navette Kapnos s'arrête en périphérie et ne circule pas tard la nuit, tandis que notre berline à 75 € vous dépose porte-à-porte 24h/24 (jusqu'à 4 passagers et 3 valises).",
+        a: "La navette Kapnos s'arrête en périphérie et ne circule pas tard la nuit, tandis que notre berline à 70 € vous dépose porte-à-porte 24h/24 (jusqu'à 4 passagers et 3 valises).",
       },
       {
-        q: 'Tous les quartiers de Limassol sont-ils inclus dans le tarif de 75 € ?',
+        q: 'Tous les quartiers de Limassol sont-ils inclus dans le tarif de 70 € ?',
         a: "Oui, Limassol Marina, Germasogeia, Agios Tychonas, le centre historique et Zakaki sont inclus sans supplément de zone.",
       },
     ],
@@ -36,7 +36,7 @@ const fr: RouteDetailsMap = {
     overviewHeading: "Aéroport de Paphos (PFO) vers Limassol : trajet rapide par la côte A6",
     overviewParagraphs: [
       "L'aéroport de Paphos (PFO) se situe au sud-est de la ville en direction de Limassol, ce qui ramène la durée du trajet à environ 45 minutes (63 km). Votre chauffeur rejoint rapidement l'autoroute côtière A6 par la B6 en longeant Petra tou Romiou (le rocher d'Aphrodite) et Kourion.",
-      "Le terminal unique de PFO permet de sortir rapidement après les bagages, mais les navettes publiques vers Limassol s'arrêtent en soirée. Notre berline privée au tarif fixe de 75 € vous assure un départ immédiat vers votre hébergement à toute heure.",
+      "Le terminal unique de PFO permet de sortir rapidement après les bagages, mais les navettes publiques vers Limassol s'arrêtent en soirée. Notre berline privée au tarif fixe de 70 € vous assure un départ immédiat vers votre hébergement à toute heure.",
     ],
     dropOffHeading: 'Zones les plus demandées à Limassol',
     dropOffAreas: [
@@ -55,7 +55,7 @@ const fr: RouteDetailsMap = {
     extraFaqs: [
       {
         q: "Existe-t-il des bus de nuit de l'aéroport de Paphos vers Limassol ?",
-        a: "Non, les bus interurbains cessent de circuler le soir. Réserver votre berline à 75 € (+10 € de 23h00 à 07h00) garantit une prise en charge 24/7.",
+        a: "Non, les bus interurbains cessent de circuler le soir. Réserver votre berline à 70 € (+10 € de 23h00 à 07h00) garantit une prise en charge 24/7.",
       },
       {
         q: 'Quel itinéraire est suivi entre PFO et Limassol ?',
@@ -250,10 +250,10 @@ const fr: RouteDetailsMap = {
     ],
   },
   'larnaca-airport-to-paphos-airport': {
-    overviewHeading: 'Aéroport de Larnaca (LCA) à Paphos (PFO) : liaison inter-aéroports (140 €)',
+    overviewHeading: 'Aéroport de Larnaca (LCA) à Paphos (PFO) : liaison inter-aéroports (135 €)',
     overviewParagraphs: [
       "En cas de billets séparés ou de déroutement entre Larnaca (LCA) et Paphos (PFO), notre berline relie les deux aéroports via A5, A1 et A6 par Limassol en ~85 minutes (128 km).",
-      "Pour un forfait de 140 €, le chauffeur vous accueille dès la sortie des arrivées et vous dépose au pied du terminal des départs du second aéroport.",
+      "Pour un forfait de 135 €, le chauffeur vous accueille dès la sortie des arrivées et vous dépose au pied du terminal des départs du second aéroport.",
     ],
     dropOffHeading: 'Liaisons entre terminaux couvertes',
     dropOffAreas: [
@@ -267,7 +267,7 @@ const fr: RouteDetailsMap = {
     tips: [
       "Prévoyez au moins 3h30 à 4h entre l'atterrissage et le décollage suivant (bagages, ~85 min de route et contrôles).",
       'Indiquez les deux numéros de vol afin que notre équipe suive votre arrivée en direct.',
-      'En horaire nocturne (23h00–07h00), seul le supplément fixe de +10 € s’applique (150 €).',
+      'En horaire nocturne (23h00–07h00), seul le supplément fixe de +10 € s’applique (145 €).',
     ],
     extraFaqs: [
       {
@@ -275,16 +275,16 @@ const fr: RouteDetailsMap = {
         a: "Nous recommandons un minimum de 3h30 à 4 heures pour récupérer les bagages, rouler ~85 minutes et passer la sûreté à l'autre terminal.",
       },
       {
-        q: 'Le tarif de 140 € vaut-il aussi de Paphos (PFO) vers Larnaca (LCA) ?',
-        a: 'Oui, la liaison entre les deux aéroports s’effectue dans les deux sens au même tarif fixe de 140 €.',
+        q: 'Le tarif de 135 € vaut-il aussi de Paphos (PFO) vers Larnaca (LCA) ?',
+        a: 'Oui, la liaison entre les deux aéroports s’effectue dans les deux sens au même tarif fixe de 135 €.',
       },
     ],
   },
   'limassol-to-paphos': {
-    overviewHeading: 'Transfert privé Limassol – Paphos : 45 minutes par la côte (75 €)',
+    overviewHeading: 'Transfert privé Limassol – Paphos : 45 minutes par la côte (70 €)',
     overviewParagraphs: [
       "Pour un changement d'hôtel, un rendez-vous d'affaires ou une escapade au port de Kato Paphos, les 68 km le long de l'A6 (via Kourion et le rocher d'Aphrodite) prennent environ 45 minutes.",
-      "Votre chauffeur vous prend en charge devant votre hôtel, bureau ou résidence à Limassol pour 75 € fixes — ou 135 € l'aller-retour dans la journée grâce aux −10 % automatiques sur le retour.",
+      "Votre chauffeur vous prend en charge devant votre hôtel, bureau ou résidence à Limassol pour 70 € fixes — ou 126 € l'aller-retour dans la journée grâce aux −10 % automatiques sur le retour.",
     ],
     dropOffHeading: 'Points de dépose fréquents à Paphos',
     dropOffAreas: [
@@ -296,18 +296,18 @@ const fr: RouteDetailsMap = {
     ],
     tipsHeading: "Conseils pour l'aller-retour ou le changement d'hôtel",
     tips: [
-      "Réservez l'aller-retour ensemble (135 € au total jusqu'à 4 personnes) pour éviter les temps d'attente en gare routière.",
+      "Réservez l'aller-retour ensemble (126 € au total jusqu'à 4 personnes) pour éviter les temps d'attente en gare routière.",
       'Prise en charge ponctuelle depuis les quartiers d’affaires de Limassol (The Oval, Marina).',
       'Signalez une poussette ou un sac de golf en commentaire pour prévoir le coffre adapté.',
     ],
     extraFaqs: [
       {
         q: 'Puis-je réserver un aller-retour dans la même journée entre Limassol et Paphos ?',
-        a: "Oui, sélectionnez l'option Aller-retour : la course retour profite d'office de −10 % (135 € en journée).",
+        a: "Oui, sélectionnez l'option Aller-retour : la course retour profite d'office de −10 % (126 € en journée).",
       },
       {
-        q: 'Le tarif de 75 € est-il identique de Paphos vers Limassol ?',
-        a: 'Oui, la course coûte 75 € dans les deux sens (+10 € de nuit entre 23h00 et 07h00).',
+        q: 'Le tarif de 70 € est-il identique de Paphos vers Limassol ?',
+        a: 'Oui, la course coûte 70 € dans les deux sens (+10 € de nuit entre 23h00 et 07h00).',
       },
     ],
   },
@@ -343,10 +343,10 @@ const fr: RouteDetailsMap = {
     ],
   },
   'larnaca-airport-to-polis': {
-    overviewHeading: 'Aéroport de Larnaca (LCA) vers Polis & Latchi : cap sur Akamas (180 €)',
+    overviewHeading: 'Aéroport de Larnaca (LCA) vers Polis & Latchi : cap sur Akamas (200 €)',
     overviewParagraphs: [
       'Situés face à la baie de Chrysochous près de la péninsule d’Akamas, Polis et le port de Latchi se trouvent à 170 km de Larnaca (LCA). Après Limassol et Paphos (A5, A1, A6), la route B7 traverse les collines de Stroumbi et Kathikas pour arriver en ~120 minutes.',
-      'Les bus nécessitent trois correspondances (aéroport → Limassol → Paphos → ligne rurale 645) : notre berline à 180 € fixes devient indispensable dès la sortie du vol.',
+      'Les bus nécessitent trois correspondances (aéroport → Limassol → Paphos → ligne rurale 645) : notre berline à 200 € fixes devient indispensable dès la sortie du vol.',
     ],
     dropOffHeading: 'Zones couvertes autour de Polis & Latchi',
     dropOffAreas: [
@@ -359,12 +359,12 @@ const fr: RouteDetailsMap = {
     tipsHeading: 'Conseils pour le trajet LCA → Polis',
     tips: [
       'La route B7 après Paphos comporte quelques virages de montagne ; nos berlines climatisées garantissent un trajet reposant.',
-      'La nuit (23h00–07h00), seul un forfait de +10 € s’applique aux 180 € de base (190 € au total).',
+      'La nuit (23h00–07h00), seul un forfait de +10 € s’applique aux 200 € de base (210 € au total).',
       'Indiquez le nom exact de l’hôtel ou du port de Latchi lors de votre réservation.',
     ],
     extraFaqs: [
       {
-        q: 'La marina de Latchi, Anassa Resort et Neo Chorio sont-ils compris dans les 180 € ?',
+        q: 'La marina de Latchi, Anassa Resort et Neo Chorio sont-ils compris dans les 200 € ?',
         a: 'Oui : Polis, Latchi Harbour, Anassa Resort, Neo Chorio et Argaka sont inclus sans supplément.',
       },
       {
@@ -374,10 +374,10 @@ const fr: RouteDetailsMap = {
     ],
   },
   'limassol-to-larnaca-city': {
-    overviewHeading: 'Limassol vers Larnaca Ville : liaison rapide A1 & A5 (75 €)',
+    overviewHeading: 'Limassol vers Larnaca Ville : liaison rapide A1 & A5 (70 €)',
     overviewParagraphs: [
       'Relier le front de mer de Limassol à Finikoudes ou Mackenzie Beach à Larnaca prend ~50 minutes (70 km) vers l’est par les autoroutes A1 et A5 via Kofinou.',
-      'Pour un rendez-vous ou une étape hôtelière, votre chauffeur basé à Limassol arrive 10 minutes à l’avance devant votre adresse pour 75 € fixes par voiture.',
+      'Pour un rendez-vous ou une étape hôtelière, votre chauffeur basé à Limassol arrive 10 minutes à l’avance devant votre adresse pour 70 € fixes par voiture.',
     ],
     dropOffHeading: 'Secteurs desservis à Larnaca Ville',
     dropOffAreas: [
@@ -389,14 +389,14 @@ const fr: RouteDetailsMap = {
     ],
     tipsHeading: 'Astuces entre Limassol et Larnaca',
     tips: [
-      'L’option Aller-retour réduit le trajet retour de 10 % (135 € au total en journée).',
-      'Jusqu’à 4 voyageurs et 3 grandes valises voyagent au même tarif fixe de 75 €.',
+      'L’option Aller-retour réduit le trajet retour de 10 % (126 € au total en journée).',
+      'Jusqu’à 4 voyageurs et 3 grandes valises voyagent au même tarif fixe de 70 €.',
       'Prise en charge ponctuelle depuis Limassol Marina, The Oval ou tout hôtel côtier.',
     ],
     extraFaqs: [
       {
-        q: 'Le retour Larnaca Ville → Limassol coûte-t-il aussi 75 € ?',
-        a: 'Oui, les deux sens sont au même tarif fixe de 75 € le jour (+10 € entre 23h00 et 07h00).',
+        q: 'Le retour Larnaca Ville → Limassol coûte-t-il aussi 70 € ?',
+        a: 'Oui, les deux sens sont au même tarif fixe de 70 € le jour (+10 € entre 23h00 et 07h00).',
       },
       {
         q: 'Combien de temps dure le trajet Limassol – Finikoudes ?',

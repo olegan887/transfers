@@ -1,0 +1,514 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Cyprus Airport Transfers (IT) — Tratte e Guide",
+  "home_page_url": "https://cyprus-airport-transfer.co/it/",
+  "feed_url": "https://cyprus-airport-transfer.co/it/feed.json",
+  "language": "it",
+  "description": "Transfer privati in berlina a tariffa fissa da Limassol, Larnaca (LCA) e Paphos (PFO).",
+  "items": [
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/cyprus-taxi-transfer-prices-2026-guide/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/cyprus-taxi-transfer-prices-2026-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Prezzi Taxi e Transfer Aeroporto Cipro 2026: Guida alle Tariffe Fisse",
+      "content_text": "Come funziona il tassametro a Cipro nel 2026 e perché conviene prenotare una berlina privata a prezzo fisso da Larnaca (LCA), Paphos (PFO) e Limassol.",
+      "summary": "Come funziona il tassametro a Cipro nel 2026 e perché conviene prenotare una berlina privata a prezzo fisso da Larnaca (LCA), Paphos (PFO) e Limassol.",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/larnaca-vs-paphos-airport-which-to-choose/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/larnaca-vs-paphos-airport-which-to-choose/?utm_source=rss&utm_medium=syndication",
+      "title": "Aeroporto di Larnaca (LCA) o Paphos (PFO): Quale Scegliere a Cipro?",
+      "content_text": "Meglio volare su Larnaca (LCA) o Paphos (PFO)? Confrontiamo distanze, tempi di guida e tariffe fisse per ogni località di Cipro.",
+      "summary": "Meglio volare su Larnaca (LCA) o Paphos (PFO)? Confrontiamo distanze, tempi di guida e tariffe fisse per ogni località di Cipro.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/cyprus-airport-transfer-with-kids-luggage-guide/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/cyprus-airport-transfer-with-kids-luggage-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto a Cipro con Bambini e Bagagli: Seggiolini e Bagagliaio",
+      "content_text": "Cosa sapere prima di prenotare un transfer in famiglia a Larnaca (LCA) o Paphos (PFO): seggiolini gratuiti, dimensioni del baule e ritiro veloce.",
+      "summary": "Cosa sapere prima di prenotare un transfer in famiglia a Larnaca (LCA) o Paphos (PFO): seggiolini gratuiti, dimensioni del baule e ritiro veloce.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-11-24T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/cyprus-night-airport-transfer-flight-delays-guide/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/cyprus-night-airport-transfer-flight-delays-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer notturni a Cipro & ritardi volo a Larnaca (LCA) e Paphos (PFO)",
+      "content_text": "Guida agli arrivi notturni (23:00–07:00) negli aeroporti di Cipro: tariffa notte fissa +€10, monitoraggio volo gratuito e assenza di bus notturni.",
+      "summary": "Guida agli arrivi notturni (23:00–07:00) negli aeroporti di Cipro: tariffa notte fissa +€10, monitoraggio volo gratuito e assenza di bus notturni.",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-11-20T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/paphos-airport-to-ayia-napa-protaras-nicosia-transfer/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/paphos-airport-to-ayia-napa-protaras-nicosia-transfer/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto Paphos (PFO) a Ayia Napa, Protaras, Nicosia & Larnaca",
+      "content_text": "Atterri a Paphos (PFO) con hotel a Ayia Napa, Protaras, Larnaca o Nicosia? Tariffe fisse dirette, durate e confronto con i collegamenti in autobus.",
+      "summary": "Atterri a Paphos (PFO) con hotel a Ayia Napa, Protaras, Larnaca o Nicosia? Tariffe fisse dirette, durate e confronto con i collegamenti in autobus.",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-11-19T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/blog/larnaca-paphos-airport-to-limassol-transfer-guide/",
+      "url": "https://cyprus-airport-transfer.co/it/blog/larnaca-paphos-airport-to-limassol-transfer-guide/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto Larnaca (LCA) & Paphos (PFO) a Limassol (€70 Fisso)",
+      "content_text": "Guida 2026 per raggiungere Limassol dagli aeroporti di Larnaca (LCA) e Paphos (PFO): tariffa fissa €70 a berlina, tempi di percorrenza e confronto con taxi e bus.",
+      "summary": "Guida 2026 per raggiungere Limassol dagli aeroporti di Larnaca (LCA) e Paphos (PFO): tariffa fissa €70 a berlina, tempi di percorrenza e confronto con taxi e bus.",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-11-18T08:00:00.000Z",
+      "tags": [
+        "Guida Cipro",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-limassol/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-limassol/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Limassol — €70",
+      "content_text": "Corsa diretta (~50 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (67 km, ~50 min).",
+      "summary": "Corsa diretta (~50 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (67 km, ~50 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-06-01T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Pafos — €135",
+      "content_text": "Corsa diretta (~90 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Pafos dalla nostra sede di Limassol — fisso €135 a veicolo. (135 km, ~90 min).",
+      "summary": "Corsa diretta (~90 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Pafos dalla nostra sede di Limassol — fisso €135 a veicolo. (135 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-31T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-paphos-airport/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-paphos-airport/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Aeroporto di Pafos (PFO) — €135",
+      "content_text": "Corsa diretta (~85 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Aeroporto di Pafos (PFO) dalla nostra sede di Limassol — fisso €135 a veicolo. (128 km, ~85 min).",
+      "summary": "Corsa diretta (~85 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Aeroporto di Pafos (PFO) dalla nostra sede di Limassol — fisso €135 a veicolo. (128 km, ~85 min).",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-05-30T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Coral Bay — €150",
+      "content_text": "Corsa diretta (~100 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Coral Bay dalla nostra sede di Limassol — fisso €150 a veicolo. (148 km, ~100 min).",
+      "summary": "Corsa diretta (~100 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Coral Bay dalla nostra sede di Limassol — fisso €150 a veicolo. (148 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-29T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Peyia — €160",
+      "content_text": "Corsa diretta (~105 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Peyia dalla nostra sede di Limassol — fisso €160 a veicolo. (152 km, ~105 min).",
+      "summary": "Corsa diretta (~105 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Peyia dalla nostra sede di Limassol — fisso €160 a veicolo. (152 km, ~105 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-28T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-polis/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-airport-to-polis/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Larnaca (LCA) – Polis Chrysochous — €200",
+      "content_text": "Corsa diretta (~120 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Polis Chrysochous dalla nostra sede di Limassol — fisso €200 a veicolo. (170 km, ~120 min).",
+      "summary": "Corsa diretta (~120 min) in berlina privata tra Aeroporto di Larnaca (LCA) e Polis Chrysochous dalla nostra sede di Limassol — fisso €200 a veicolo. (170 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-27T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-limassol/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-limassol/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Pafos (PFO) – Limassol — €70",
+      "content_text": "Corsa diretta (~45 min) in berlina privata tra Aeroporto di Pafos (PFO) e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (63 km, ~45 min).",
+      "summary": "Corsa diretta (~45 min) in berlina privata tra Aeroporto di Pafos (PFO) e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (63 km, ~45 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-26T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-larnaca-city/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-larnaca-city/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Pafos (PFO) – Larnaca Città — €135",
+      "content_text": "Corsa diretta (~90 min) in berlina privata tra Aeroporto di Pafos (PFO) e Larnaca Città dalla nostra sede di Limassol — fisso €135 a veicolo. (132 km, ~90 min).",
+      "summary": "Corsa diretta (~90 min) in berlina privata tra Aeroporto di Pafos (PFO) e Larnaca Città dalla nostra sede di Limassol — fisso €135 a veicolo. (132 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-25T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Pafos (PFO) – Nicosia — €150",
+      "content_text": "Corsa diretta (~100 min) in berlina privata tra Aeroporto di Pafos (PFO) e Nicosia dalla nostra sede di Limassol — fisso €150 a veicolo. (145 km, ~100 min).",
+      "summary": "Corsa diretta (~100 min) in berlina privata tra Aeroporto di Pafos (PFO) e Nicosia dalla nostra sede di Limassol — fisso €150 a veicolo. (145 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/airport-transfer.webp",
+      "date_published": "2026-05-24T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Pafos (PFO) – Ayia Napa — €180",
+      "content_text": "Corsa diretta (~120 min) in berlina privata tra Aeroporto di Pafos (PFO) e Ayia Napa dalla nostra sede di Limassol — fisso €180 a veicolo. (175 km, ~120 min).",
+      "summary": "Corsa diretta (~120 min) in berlina privata tra Aeroporto di Pafos (PFO) e Ayia Napa dalla nostra sede di Limassol — fisso €180 a veicolo. (175 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-23T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/paphos-airport-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Aeroporto di Pafos (PFO) – Protaras — €190",
+      "content_text": "Corsa diretta (~130 min) in berlina privata tra Aeroporto di Pafos (PFO) e Protaras dalla nostra sede di Limassol — fisso €190 a veicolo. (185 km, ~130 min).",
+      "summary": "Corsa diretta (~130 min) in berlina privata tra Aeroporto di Pafos (PFO) e Protaras dalla nostra sede di Limassol — fisso €190 a veicolo. (185 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-22T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Limassol – Pafos — €70",
+      "content_text": "Corsa diretta (~45 min) in berlina privata tra Limassol e Pafos dalla nostra sede di Limassol — fisso €70 a veicolo. (68 km, ~45 min).",
+      "summary": "Corsa diretta (~45 min) in berlina privata tra Limassol e Pafos dalla nostra sede di Limassol — fisso €70 a veicolo. (68 km, ~45 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-21T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-larnaca-city/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-larnaca-city/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Larnaca Città – Limassol — €70",
+      "content_text": "Corsa diretta (~50 min) in berlina privata tra Larnaca Città e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (70 km, ~50 min).",
+      "summary": "Corsa diretta (~50 min) in berlina privata tra Larnaca Città e Limassol dalla nostra sede di Limassol — fisso €70 a veicolo. (70 km, ~50 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-20T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Coral Bay – Limassol — €110",
+      "content_text": "Corsa diretta (~60 min) in berlina privata tra Coral Bay e Limassol dalla nostra sede di Limassol — fisso €110 a veicolo. (82 km, ~60 min).",
+      "summary": "Corsa diretta (~60 min) in berlina privata tra Coral Bay e Limassol dalla nostra sede di Limassol — fisso €110 a veicolo. (82 km, ~60 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-19T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Peyia – Limassol — €115",
+      "content_text": "Corsa diretta (~65 min) in berlina privata tra Peyia e Limassol dalla nostra sede di Limassol — fisso €115 a veicolo. (86 km, ~65 min).",
+      "summary": "Corsa diretta (~65 min) in berlina privata tra Peyia e Limassol dalla nostra sede di Limassol — fisso €115 a veicolo. (86 km, ~65 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-18T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Limassol – Ayia Napa — €115",
+      "content_text": "Corsa diretta (~75 min) in berlina privata tra Limassol e Ayia Napa dalla nostra sede di Limassol — fisso €115 a veicolo. (112 km, ~75 min).",
+      "summary": "Corsa diretta (~75 min) in berlina privata tra Limassol e Ayia Napa dalla nostra sede di Limassol — fisso €115 a veicolo. (112 km, ~75 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-17T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/limassol-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/limassol-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Nicosia – Limassol — €120",
+      "content_text": "Corsa diretta (~60 min) in berlina privata tra Nicosia e Limassol dalla nostra sede di Limassol — fisso €120 a veicolo. (84 km, ~60 min).",
+      "summary": "Corsa diretta (~60 min) in berlina privata tra Nicosia e Limassol dalla nostra sede di Limassol — fisso €120 a veicolo. (84 km, ~60 min).",
+      "image": "https://cyprus-airport-transfer.co/images/limassol-route.webp",
+      "date_published": "2026-05-16T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Larnaca Città – Pafos — €140",
+      "content_text": "Corsa diretta (~90 min) in berlina privata tra Larnaca Città e Pafos dalla nostra sede di Limassol — fisso €140 a veicolo. (138 km, ~90 min).",
+      "summary": "Corsa diretta (~90 min) in berlina privata tra Larnaca Città e Pafos dalla nostra sede di Limassol — fisso €140 a veicolo. (138 km, ~90 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-15T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-coral-bay/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-coral-bay/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Larnaca Città – Coral Bay — €160",
+      "content_text": "Corsa diretta (~100 min) in berlina privata tra Larnaca Città e Coral Bay dalla nostra sede di Limassol — fisso €160 a veicolo. (150 km, ~100 min).",
+      "summary": "Corsa diretta (~100 min) in berlina privata tra Larnaca Città e Coral Bay dalla nostra sede di Limassol — fisso €160 a veicolo. (150 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-14T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-peyia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-peyia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Larnaca Città – Peyia — €160",
+      "content_text": "Corsa diretta (~105 min) in berlina privata tra Larnaca Città e Peyia dalla nostra sede di Limassol — fisso €160 a veicolo. (155 km, ~105 min).",
+      "summary": "Corsa diretta (~105 min) in berlina privata tra Larnaca Città e Peyia dalla nostra sede di Limassol — fisso €160 a veicolo. (155 km, ~105 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-13T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-polis/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/larnaca-city-to-polis/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Larnaca Città – Polis Chrysochous — €200",
+      "content_text": "Corsa diretta (~120 min) in berlina privata tra Larnaca Città e Polis Chrysochous dalla nostra sede di Limassol — fisso €200 a veicolo. (175 km, ~120 min).",
+      "summary": "Corsa diretta (~120 min) in berlina privata tra Larnaca Città e Polis Chrysochous dalla nostra sede di Limassol — fisso €200 a veicolo. (175 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-12T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/nicosia-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/nicosia-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Nicosia – Pafos — €150",
+      "content_text": "Corsa diretta (~100 min) in berlina privata tra Nicosia e Pafos dalla nostra sede di Limassol — fisso €150 a veicolo. (148 km, ~100 min).",
+      "summary": "Corsa diretta (~100 min) in berlina privata tra Nicosia e Pafos dalla nostra sede di Limassol — fisso €150 a veicolo. (148 km, ~100 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-11T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/ayia-napa-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/ayia-napa-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Ayia Napa – Pafos — €180",
+      "content_text": "Corsa diretta (~120 min) in berlina privata tra Ayia Napa e Pafos dalla nostra sede di Limassol — fisso €180 a veicolo. (178 km, ~120 min).",
+      "summary": "Corsa diretta (~120 min) in berlina privata tra Ayia Napa e Pafos dalla nostra sede di Limassol — fisso €180 a veicolo. (178 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-10T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/protaras-to-paphos/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/protaras-to-paphos/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Protaras – Pafos — €190",
+      "content_text": "Corsa diretta (~130 min) in berlina privata tra Protaras e Pafos dalla nostra sede di Limassol — fisso €190 a veicolo. (188 km, ~130 min).",
+      "summary": "Corsa diretta (~130 min) in berlina privata tra Protaras e Pafos dalla nostra sede di Limassol — fisso €190 a veicolo. (188 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-09T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Coral Bay – Nicosia — €170",
+      "content_text": "Corsa diretta (~115 min) in berlina privata tra Coral Bay e Nicosia dalla nostra sede di Limassol — fisso €170 a veicolo. (162 km, ~115 min).",
+      "summary": "Corsa diretta (~115 min) in berlina privata tra Coral Bay e Nicosia dalla nostra sede di Limassol — fisso €170 a veicolo. (162 km, ~115 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-08T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Coral Bay – Ayia Napa — €190",
+      "content_text": "Corsa diretta (~130 min) in berlina privata tra Coral Bay e Ayia Napa dalla nostra sede di Limassol — fisso €190 a veicolo. (192 km, ~130 min).",
+      "summary": "Corsa diretta (~130 min) in berlina privata tra Coral Bay e Ayia Napa dalla nostra sede di Limassol — fisso €190 a veicolo. (192 km, ~130 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-07T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/coral-bay-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Coral Bay – Protaras — €200",
+      "content_text": "Corsa diretta (~140 min) in berlina privata tra Coral Bay e Protaras dalla nostra sede di Limassol — fisso €200 a veicolo. (202 km, ~140 min).",
+      "summary": "Corsa diretta (~140 min) in berlina privata tra Coral Bay e Protaras dalla nostra sede di Limassol — fisso €200 a veicolo. (202 km, ~140 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-06T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/peyia-to-nicosia/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/peyia-to-nicosia/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Peyia – Nicosia — €170",
+      "content_text": "Corsa diretta (~120 min) in berlina privata tra Peyia e Nicosia dalla nostra sede di Limassol — fisso €170 a veicolo. (168 km, ~120 min).",
+      "summary": "Corsa diretta (~120 min) in berlina privata tra Peyia e Nicosia dalla nostra sede di Limassol — fisso €170 a veicolo. (168 km, ~120 min).",
+      "image": "https://cyprus-airport-transfer.co/images/paphos-route.webp",
+      "date_published": "2026-05-05T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/peyia-to-ayia-napa/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/peyia-to-ayia-napa/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Peyia – Ayia Napa — €200",
+      "content_text": "Corsa diretta (~135 min) in berlina privata tra Peyia e Ayia Napa dalla nostra sede di Limassol — fisso €200 a veicolo. (198 km, ~135 min).",
+      "summary": "Corsa diretta (~135 min) in berlina privata tra Peyia e Ayia Napa dalla nostra sede di Limassol — fisso €200 a veicolo. (198 km, ~135 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-04T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    },
+    {
+      "id": "https://cyprus-airport-transfer.co/it/routes/peyia-to-protaras/",
+      "url": "https://cyprus-airport-transfer.co/it/routes/peyia-to-protaras/?utm_source=rss&utm_medium=syndication",
+      "title": "Transfer Peyia – Protaras — €200",
+      "content_text": "Corsa diretta (~145 min) in berlina privata tra Peyia e Protaras dalla nostra sede di Limassol — fisso €200 a veicolo. (208 km, ~145 min).",
+      "summary": "Corsa diretta (~145 min) in berlina privata tra Peyia e Protaras dalla nostra sede di Limassol — fisso €200 a veicolo. (208 km, ~145 min).",
+      "image": "https://cyprus-airport-transfer.co/images/larnaca-route.webp",
+      "date_published": "2026-05-03T08:00:00.000Z",
+      "tags": [
+        "Tratta a tariffa fissa",
+        "Cyprus",
+        "Airport Transfer"
+      ]
+    }
+  ]
+}

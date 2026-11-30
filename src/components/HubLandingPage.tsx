@@ -31,7 +31,7 @@ interface HubUiCopy {
 
 const HUB_UI_COPY: Record<Language, HubUiCopy> = {
   en: {
-    from75: 'From €75 fixed',
+    from75: 'From €70 fixed',
     meetGreet: '24/7 Arrivals Meet & Greet',
     nightFlat: '+€10 flat night (23:00–07:00)',
     roundTrip: '−10% Round Trip',
@@ -49,7 +49,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'All 30 Cyprus Routes →',
   },
   ru: {
-    from75: 'От €75 фикс',
+    from75: 'От €70 фикс',
     meetGreet: 'Встреча с табличкой 24/7',
     nightFlat: '+€10 ночью (23:00–07:00)',
     roundTrip: '−10% туда-обратно',
@@ -67,7 +67,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Все 30 маршрутов Кипра →',
   },
   de: {
-    from75: 'Ab €75 Festpreis',
+    from75: 'Ab €70 Festpreis',
     meetGreet: '24/7 Empfang mit Schild',
     nightFlat: '+€10 pauschal nachts',
     roundTrip: '−10 % Hin & Zurück',
@@ -85,7 +85,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Alle 30 Zypern-Strecken →',
   },
   pl: {
-    from75: 'Od €75 stała cena',
+    from75: 'Od €70 stała cena',
     meetGreet: 'Powitanie 24/7 na hali',
     nightFlat: '+€10 nocą (23:00–07:00)',
     roundTrip: '−10% w obie strony',
@@ -103,7 +103,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Wszystkie 30 tras Cypr →',
   },
   fr: {
-    from75: 'Dès 75 € fixes',
+    from75: 'Dès 70 € fixes',
     meetGreet: 'Accueil pancarte 24/7',
     nightFlat: '+10 € nuit (23h–07h)',
     roundTrip: '−10 % Aller-retour',
@@ -121,7 +121,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Les 30 trajets Chypre →',
   },
   el: {
-    from75: 'Από €75 σταθερά',
+    from75: 'Από €70 σταθερά',
     meetGreet: 'Υποδοχή 24/7 με ταμπέλα',
     nightFlat: '+€10 νύχτα (23:00–07:00)',
     roundTrip: '−10% Μετ’ επιστροφής',
@@ -139,7 +139,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Όλες οι 30 διαδρομές →',
   },
   it: {
-    from75: 'Da €75 fissi',
+    from75: 'Da €70 fissi',
     meetGreet: 'Accoglienza 24/7',
     nightFlat: '+€10 notte (23:00–07:00)',
     roundTrip: '−10% Andata/Ritorno',

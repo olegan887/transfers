@@ -60,7 +60,7 @@ const legacyBlogPosts: BlogPost[] = [
           </ul>
 
           <h2>Conclusion</h2>
-          <p>For a hassle-free start to your holiday, pre-booking a private transfer is the best choice. You can <a href="/routes/larnaca-airport-to-paphos/">book Larnaca Airport to Paphos for €135</a> or check <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport to Limassol (€75)</a> online with instant confirmation.</p>
+          <p>For a hassle-free start to your holiday, pre-booking a private transfer is the best choice. You can <a href="/routes/larnaca-airport-to-paphos/">book Larnaca Airport to Paphos for €135</a> or check <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport to Limassol (€70)</a> online with instant confirmation.</p>
         </>
       ),
       ru: (
@@ -92,7 +92,7 @@ const legacyBlogPosts: BlogPost[] = [
           </ul>
 
           <h2>Заключение</h2>
-          <p>Для спокойного начала отпуска лучше зафиксировать цену заранее. Вы можете оформить <a href="/ru/routes/larnaca-airport-to-paphos/">трансфер Ларнака (LCA) — Пафос за €135</a> или <a href="/ru/routes/larnaca-airport-to-limassol/">Ларнака (LCA) — Лимассол за €75</a> онлайн за 2 минуты.</p>
+          <p>Для спокойного начала отпуска лучше зафиксировать цену заранее. Вы можете оформить <a href="/ru/routes/larnaca-airport-to-paphos/">трансфер Ларнака (LCA) — Пафос за €135</a> или <a href="/ru/routes/larnaca-airport-to-limassol/">Ларнака (LCA) — Лимассол за €70</a> онлайн за 2 минуты.</p>
         </>
       )
     }
@@ -130,7 +130,7 @@ const legacyBlogPosts: BlogPost[] = [
           <h2>5. Paphos Castle and Harbor</h2>
           <p>Take a stroll along the picturesque Paphos Harbor, lined with cafes and seafood tavernas. At the edge of the harbor stands the Paphos Castle, originally a Byzantine fort built to protect the harbor. It offers great views from the top.</p>
 
-          <p><strong>Need a direct transfer to Paphos?</strong> Book a fixed-price ride from <a href="/routes/limassol-to-paphos/">Limassol to Paphos (€75)</a> or <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport (LCA) to Paphos (€135)</a>.</p>
+          <p><strong>Need a direct transfer to Paphos?</strong> Book a fixed-price ride from <a href="/routes/limassol-to-paphos/">Limassol to Paphos (€70)</a> or <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport (LCA) to Paphos (€135)</a>.</p>
         </>
       ),
       ru: (
@@ -152,7 +152,7 @@ const legacyBlogPosts: BlogPost[] = [
           <h2>5. Замок Пафоса и Гавань</h2>
           <p>Прогуляйтесь по живописной гавани Пафоса, вдоль которой расположены кафе и рыбные таверны. На краю гавани стоит Пафосский замок, первоначально византийский форт, построенный для защиты гавани. Сверху открывается отличный вид.</p>
 
-          <p><strong>Нужен прямой трансфер в Пафос?</strong> Забронируйте поездку по фиксированной цене из <a href="/ru/routes/limassol-to-paphos/">Лимассола в Пафос (€75)</a> или из <a href="/ru/routes/larnaca-airport-to-paphos/">аэропорта Ларнаки в Пафос (€135)</a>.</p>
+          <p><strong>Нужен прямой трансфер в Пафос?</strong> Забронируйте поездку по фиксированной цене из <a href="/ru/routes/limassol-to-paphos/">Лимассола в Пафос (€70)</a> или из <a href="/ru/routes/larnaca-airport-to-paphos/">аэропорта Ларнаки в Пафос (€135)</a>.</p>
         </>
       )
     }
@@ -176,7 +176,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>When you land at Larnaca or Paphos airport after a long flight, the last thing you want to do is worry about how to get to your accommodation. While regular taxis are available outside the terminals, pre-booking a private transfer offers significant advantages.</p>
 
           <h2>1. Fixed, Transparent Pricing</h2>
-          <p>Regular taxis in Cyprus use meters, so the final bill rises with highway traffic or baggage fees. With our private transfer, you know the exact EUR rate upfront (for example, €75 between Larnaca or Paphos Airport and Limassol), with only a clear +€10 night tariff between 23:00 and 07:00.</p>
+          <p>Regular taxis in Cyprus use meters, so the final bill rises with highway traffic or baggage fees. With our private transfer, you know the exact EUR rate upfront (for example, €70 between Larnaca or Paphos Airport and Limassol), with only a clear +€10 night tariff between 23:00 and 07:00.</p>
 
           <h2>2. Meet and Greet Service</h2>
           <p>With a private transfer, your Limassol-based driver waits inside the Arrivals Hall with a name sign, helps with bags, and guides you straight to the sedan—no taxi-rank lines during peak season.</p>
@@ -196,7 +196,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Когда вы приземляетесь в аэропорту Ларнаки или Пафоса после долгого перелета, последнее, о чем хочется думать — это как добраться до отеля. Хотя обычные такси всегда есть у терминалов, предварительное бронирование индивидуального трансфера имеет значительные преимущества.</p>
 
           <h2>1. Фиксированная, прозрачная цена</h2>
-          <p>Обычные такси на Кипре работают по счетчику, поэтому итог зависит от пробок и доплат за багаж. У нас стоимость фиксирована заранее (например, €75 из аэропорта Ларнаки или Пафоса в Лимассол), а ночная наценка (+€10 с 23:00 до 07:00) отображается сразу в калькуляторе.</p>
+          <p>Обычные такси на Кипре работают по счетчику, поэтому итог зависит от пробок и доплат за багаж. У нас стоимость фиксирована заранее (например, €70 из аэропорта Ларнаки или Пафоса в Лимассол), а ночная наценка (+€10 с 23:00 до 07:00) отображается сразу в калькуляторе.</p>
 
           <h2>2. Встреча в аэропорту</h2>
           <p>Водитель из Лимассола ждет вас в зале прилета с именной табличкой, помогает с чемоданами и провожает к машине — без поиска стоянки и очередей в высокий сезон.</p>
@@ -434,7 +434,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Located near the old port, this medieval castle is where Richard the Lionheart allegedly married Berengaria of Navarre in 1191. It now houses the Cyprus Medieval Museum.</p>
           <h2>3. Kourion Archaeological Site</h2>
           <p>Just a short drive from the city center, Kourion offers breathtaking views of the Mediterranean and features a magnificent Greco-Roman amphitheater.</p>
-          <p><strong>Travel Tip:</strong> Our dispatch fleet is based right in Limassol! Book a fixed-price €75 transfer from <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) to Limassol</a> or <a href="/routes/paphos-airport-to-limassol/">Paphos Airport (PFO) to Limassol</a> for a seamless arrival.</p>
+          <p><strong>Travel Tip:</strong> Our dispatch fleet is based right in Limassol! Book a fixed-price €70 transfer from <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) to Limassol</a> or <a href="/routes/paphos-airport-to-limassol/">Paphos Airport (PFO) to Limassol</a> for a seamless arrival.</p>
         </>
       ),
       ru: (
@@ -446,7 +446,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Расположенный недалеко от старого порта, этот средневековый замок — место, где Ричард Львиное Сердце, по преданию, обвенчался с Беренгарией Наваррской в 1191 году. Сейчас здесь находится Кипрский музей средневековья.</p>
           <h2>3. Археологический парк Курион</h2>
           <p>Всего в нескольких минутах езды от центра города находится Курион, откуда открывается захватывающий вид на Средиземное море и где расположен великолепный греко-римский амфитеатр.</p>
-          <p><strong>Совет:</strong> Наша база находится именно в Лимассоле. Забронируйте трансфер по фиксированной цене €75 из <a href="/ru/routes/larnaca-airport-to-limassol/">аэропорта Ларнаки в Лимассол</a> или из <a href="/ru/routes/paphos-airport-to-limassol/">аэропорта Пафоса в Лимассол</a>.</p>
+          <p><strong>Совет:</strong> Наша база находится именно в Лимассоле. Забронируйте трансфер по фиксированной цене €70 из <a href="/ru/routes/larnaca-airport-to-limassol/">аэропорта Ларнаки в Лимассол</a> или из <a href="/ru/routes/paphos-airport-to-limassol/">аэропорта Пафоса в Лимассол</a>.</p>
         </>
       )
     }
@@ -610,7 +610,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Just a few minutes from the airport lies a complex of four salt lakes. During the winter months (November to March), the lakes fill with water and become home to thousands of migrating pink flamingos—a truly spectacular sight.</p>
           <h2>4. Hala Sultan Tekke</h2>
           <p>Located on the banks of the Salt Lake, this historic mosque is one of the holiest sites in Islam and is surrounded by beautiful, peaceful gardens.</p>
-          <p><strong>Need a ride from Larnaca?</strong> Check our fixed rates for <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) to Limassol (€75)</a>, <a href="/routes/limassol-to-larnaca-city/">Larnaca City to Limassol (€75)</a>, or <a href="/routes/paphos-airport-to-larnaca-city/">Paphos Airport (PFO) to Larnaca (€135)</a>.</p>
+          <p><strong>Need a ride from Larnaca?</strong> Check our fixed rates for <a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) to Limassol (€70)</a>, <a href="/routes/limassol-to-larnaca-city/">Larnaca City to Limassol (€70)</a>, or <a href="/routes/paphos-airport-to-larnaca-city/">Paphos Airport (PFO) to Larnaca (€135)</a>.</p>
         </>
       ),
       ru: (
@@ -624,7 +624,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Всего в нескольких минутах от аэропорта находится комплекс из четырех соленых озер. В зимние месяцы (с ноября по март) озера наполняются водой и становятся домом для тысяч мигрирующих розовых фламинго — поистине захватывающее зрелище.</p>
           <h2>4. Мечеть Хала Султан Текке</h2>
           <p>Расположенная на берегу Соленого озера, эта историческая мечеть является одной из главных святынь ислама и окружена красивыми, тихими садами.</p>
-          <p><strong>Нужен трансфер из Ларнаки или аэропорта LCA?</strong> Смотрите наши фиксированные тарифы: <a href="/ru/routes/larnaca-airport-to-limassol/">Аэропорт Ларнака — Лимассол (€75)</a>, <a href="/ru/routes/limassol-to-larnaca-city/">Ларнака (Город) — Лимассол (€75)</a> или <a href="/ru/routes/paphos-airport-to-larnaca-city/">Аэропорт Пафос — Ларнака (€135)</a>.</p>
+          <p><strong>Нужен трансфер из Ларнаки или аэропорта LCA?</strong> Смотрите наши фиксированные тарифы: <a href="/ru/routes/larnaca-airport-to-limassol/">Аэропорт Ларнака — Лимассол (€70)</a>, <a href="/ru/routes/limassol-to-larnaca-city/">Ларнака (Город) — Лимассол (€70)</a> или <a href="/ru/routes/paphos-airport-to-larnaca-city/">Аэропорт Пафос — Ларнака (€135)</a>.</p>
         </>
       )
     }
@@ -827,8 +827,8 @@ const legacyBlogPosts: BlogPost[] = [
           <h2>2. Fixed-Price Cyprus Airport &amp; Intercity Sedan Rates (2026)</h2>
           <p>With our Limassol-based private transfer fleet (Mercedes E-Class, Opel Insignia, and Toyota Camry sedans for up to 4 passengers and 3 suitcases), you know the exact total upfront before entering the arrivals hall:</p>
           <ul>
-            <li><a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) ↔ Limassol</a>: <strong>€75</strong> (~50 min, 67 km via A5 &amp; A1)</li>
-            <li><a href="/routes/paphos-airport-to-limassol/">Paphos Airport (PFO) ↔ Limassol</a>: <strong>€75</strong> (~45 min, 63 km via A6)</li>
+            <li><a href="/routes/larnaca-airport-to-limassol/">Larnaca Airport (LCA) ↔ Limassol</a>: <strong>€70</strong> (~50 min, 67 km via A5 &amp; A1)</li>
+            <li><a href="/routes/paphos-airport-to-limassol/">Paphos Airport (PFO) ↔ Limassol</a>: <strong>€70</strong> (~45 min, 63 km via A6)</li>
             <li><a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport (LCA) ↔ Paphos</a>: <strong>€135</strong> (~90 min, 135 km via Limassol)</li>
             <li><a href="/routes/paphos-airport-to-larnaca-city/">Paphos Airport (PFO) ↔ Larnaca City</a>: <strong>€135</strong> (~90 min, 132 km via Limassol)</li>
             <li><a href="/routes/paphos-airport-to-nicosia/">Paphos Airport (PFO) ↔ Nicosia</a>: <strong>€150</strong> (~100 min, 145 km via A6 &amp; A1)</li>
@@ -855,8 +855,8 @@ const legacyBlogPosts: BlogPost[] = [
           <h2>2. Фиксированные цены на трансферы из аэропортов и по Кипру (2026)</h2>
           <p>Наша служба с базой в Лимассоле работает на комфортных седанах Mercedes E-Class, Opel Insignia и Toyota Camry (до 4 пассажиров и 3 чемоданов). Актуальные фиксированные тарифы за весь автомобиль в одну сторону:</p>
           <ul>
-            <li><a href="/ru/routes/larnaca-airport-to-limassol/">Аэропорт Ларнака (LCA) ↔ Лимассол</a>: <strong>€75</strong> (~50 мин, 67 км)</li>
-            <li><a href="/ru/routes/paphos-airport-to-limassol/">Аэропорт Пафос (PFO) ↔ Лимассол</a>: <strong>€75</strong> (~45 мин, 63 км)</li>
+            <li><a href="/ru/routes/larnaca-airport-to-limassol/">Аэропорт Ларнака (LCA) ↔ Лимассол</a>: <strong>€70</strong> (~50 мин, 67 км)</li>
+            <li><a href="/ru/routes/paphos-airport-to-limassol/">Аэропорт Пафос (PFO) ↔ Лимассол</a>: <strong>€70</strong> (~45 мин, 63 км)</li>
             <li><a href="/ru/routes/larnaca-airport-to-paphos/">Аэропорт Ларнака (LCA) ↔ Пафос</a>: <strong>€135</strong> (~90 мин, 135 км через Лимассол)</li>
             <li><a href="/ru/routes/paphos-airport-to-larnaca-city/">Аэропорт Пафос (PFO) ↔ Ларнака (город)</a>: <strong>€135</strong> (~90 мин, 132 км)</li>
             <li><a href="/ru/routes/paphos-airport-to-nicosia/">Аэропорт Пафос (PFO) ↔ Никосия</a>: <strong>€150</strong> (~100 мин, 145 км)</li>
@@ -895,7 +895,7 @@ const legacyBlogPosts: BlogPost[] = [
             <li><a href="/routes/paphos-airport-to-ayia-napa/">Paphos Airport (PFO) ↔ Ayia Napa</a>: <strong>€180</strong> (~120 min)</li>
             <li><a href="/routes/ayia-napa-to-paphos/">Paphos City ↔ Ayia Napa</a>: <strong>€180</strong> (~120 min)</li>
           </ul>
-          <p>Landing at Larnaca Airport heading west instead? Check our fixed <a href="/routes/larnaca-airport-to-limassol/">LCA → Limassol (€75)</a> and <a href="/routes/larnaca-airport-to-paphos/">LCA → Paphos (€135)</a> transfers.</p>
+          <p>Landing at Larnaca Airport heading west instead? Check our fixed <a href="/routes/larnaca-airport-to-limassol/">LCA → Limassol (€70)</a> and <a href="/routes/larnaca-airport-to-paphos/">LCA → Paphos (€135)</a> transfers.</p>
         </>
       ),
       ru: (
@@ -910,7 +910,7 @@ const legacyBlogPosts: BlogPost[] = [
             <li><a href="/ru/routes/paphos-airport-to-ayia-napa/">Аэропорт Пафос (PFO) ↔ Айя-Напа</a>: <strong>€180</strong> (~120 мин)</li>
             <li><a href="/ru/routes/ayia-napa-to-paphos/">Айя-Напа ↔ Пафос</a>: <strong>€180</strong> (~120 мин)</li>
           </ul>
-          <p>А если вы прилетаете в Ларнаку (LCA) и направляетесь на юг или запад — бронируйте <a href="/ru/routes/larnaca-airport-to-limassol/">LCA → Лимассол (€75)</a> или <a href="/ru/routes/larnaca-airport-to-paphos/">LCA → Пафос (€135)</a>.</p>
+          <p>А если вы прилетаете в Ларнаку (LCA) и направляетесь на юг или запад — бронируйте <a href="/ru/routes/larnaca-airport-to-limassol/">LCA → Лимассол (€70)</a> или <a href="/ru/routes/larnaca-airport-to-paphos/">LCA → Пафос (€135)</a>.</p>
         </>
       )
     }
@@ -1018,7 +1018,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>A classic choice for a traditional fish meze. The service is excellent, and the location is unbeatable for sunset views.</p>
           <h2>3. Ocean Basket</h2>
           <p>For a more modern and affordable option, this popular chain offers great platters that are perfect for families.</p>
-          <p><strong>Dining in Paphos from Limassol?</strong> Book an intercity <a href="/routes/limassol-to-paphos/">Limassol ↔ Paphos private transfer (€75)</a> or arrive directly from <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport (€135)</a> without worrying about parking.</p>
+          <p><strong>Dining in Paphos from Limassol?</strong> Book an intercity <a href="/routes/limassol-to-paphos/">Limassol ↔ Paphos private transfer (€70)</a> or arrive directly from <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport (€135)</a> without worrying about parking.</p>
         </>
       ),
       ru: (
@@ -1030,7 +1030,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Классический выбор для традиционного рыбного мезе. Отличный сервис и непревзойденное расположение для наблюдения за закатом.</p>
           <h2>3. Ocean Basket</h2>
           <p>Для более современного и доступного варианта эта популярная сеть предлагает отличные сеты, которые идеально подходят для семей.</p>
-          <p><strong>Едете в Пафос из Лимассола?</strong> Закажите междугородний трансфер <a href="/ru/routes/limassol-to-paphos/">Лимассол ↔ Пафос за €75</a> или прямой рейс из <a href="/ru/routes/larnaca-airport-to-paphos/">аэропорта Ларнаки (€135)</a>.</p>
+          <p><strong>Едете в Пафос из Лимассола?</strong> Закажите междугородний трансфер <a href="/ru/routes/limassol-to-paphos/">Лимассол ↔ Пафос за €70</a> или прямой рейс из <a href="/ru/routes/larnaca-airport-to-paphos/">аэропорта Ларнаки (€135)</a>.</p>
         </>
       )
     }
@@ -1258,7 +1258,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Designed by Sir Nick Faldo, this course is known for its strategic layout and beautiful Mediterranean setting.</p>
           <h2>3. Minthis Golf Club</h2>
           <p>Located in the grounds of a 12th-century monastery, this course offers a unique and peaceful golfing experience.</p>
-          <p><strong>Golf Transfers:</strong> Arriving in Larnaca (LCA) or staying in Limassol? Book a <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport → Paphos transfer (€135)</a> or <a href="/routes/limassol-to-paphos/">Limassol → Paphos (€75)</a>; sedans comfortably hold up to 3 suitcases/bags (message us on WhatsApp if carrying oversized golf travel bags).</p>
+          <p><strong>Golf Transfers:</strong> Arriving in Larnaca (LCA) or staying in Limassol? Book a <a href="/routes/larnaca-airport-to-paphos/">Larnaca Airport → Paphos transfer (€135)</a> or <a href="/routes/limassol-to-paphos/">Limassol → Paphos (€70)</a>; sedans comfortably hold up to 3 suitcases/bags (message us on WhatsApp if carrying oversized golf travel bags).</p>
         </>
       ),
       ru: (
@@ -1270,7 +1270,7 @@ const legacyBlogPosts: BlogPost[] = [
           <p>Спроектированное сэром Ником Фалдо, это поле известно своей стратегической планировкой и красивым средиземноморским окружением.</p>
           <h2>3. Minthis Golf Club</h2>
           <p>Расположенное на территории монастыря 12-го века, это поле предлагает уникальный и спокойный опыт игры в гольф.</p>
-          <p><strong>Трансфер для гольфистов:</strong> Забронируйте прямой седан <a href="/ru/routes/larnaca-airport-to-paphos/">Аэропорт Ларнака → Пафос (€135)</a> или <a href="/ru/routes/limassol-to-paphos/">Лимассол → Пафос (€75)</a>. Если у вас нестандартные чехлы для гольфа, просто предупредите нас в WhatsApp.</p>
+          <p><strong>Трансфер для гольфистов:</strong> Забронируйте прямой седан <a href="/ru/routes/larnaca-airport-to-paphos/">Аэропорт Ларнака → Пафос (€135)</a> или <a href="/ru/routes/limassol-to-paphos/">Лимассол → Пафос (€70)</a>. Если у вас нестандартные чехлы для гольфа, просто предупредите нас в WhatsApp.</p>
         </>
       )
     }

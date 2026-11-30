@@ -31,7 +31,7 @@ const FEED_META: Record<Language, FeedMeta> = {
     localeTag: 'en-US',
     rssTitle: 'Cyprus Airport Transfers — Limassol, LCA & PFO Rates & Travel Guides',
     rssDesc:
-      'Fixed-price Cyprus airport & intercity transfer rates from Limassol (starting at €75) and practical travel guides for Larnaca (LCA) & Paphos (PFO).',
+      'Fixed-price Cyprus airport & intercity transfer rates from Limassol (starting at €70) and practical travel guides for Larnaca (LCA) & Paphos (PFO).',
     jsonTitle: 'Cyprus Airport Transfers (EN) — Routes & Travel Guides',
     jsonDesc:
       'Fixed-price private sedan transfers from Limassol, Larnaca Airport (LCA) & Paphos Airport (PFO).',
@@ -43,7 +43,7 @@ const FEED_META: Record<Language, FeedMeta> = {
     localeTag: 'ru-RU',
     rssTitle: 'Cyprus Airport Transfers — Тарифы из Лимассола (LCA/PFO) и статьи о Кипре',
     rssDesc:
-      'Официальная лента фиксированных тарифов трансфера по Кипру (от €75), маршрутов из аэропортов Ларнаки и Пафоса и полезных гидов для туристов.',
+      'Официальная лента фиксированных тарифов трансфера по Кипру (от €70), маршрутов из аэропортов Ларнаки и Пафоса и полезных гидов для туристов.',
     jsonTitle: 'Cyprus Airport Transfers (RU) — Трансферы и гиды',
     jsonDesc:
       'Фиксированные цены трансферов из Лимассола, аэропортов Ларнаки (LCA) и Пафоса (PFO).',

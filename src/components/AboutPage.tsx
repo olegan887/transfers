@@ -61,7 +61,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Transparent Pricing & Flight-Tracking Policy',
     pricingItems: [
-      'Fixed €75–€200 sedan fares across all 30 active routes—never metered or surge priced.',
+      'Fixed €70–€200 sedan fares across all 30 active routes—never metered or surge priced.',
       'Flat +€10 night supplement only for pickups between 23:00 and 07:00.',
       'Automatic 10% discount on the return leg when booking a round trip.',
       'Pay a €20 Stripe card deposit or full amount online, or cash/card to the driver; free cancellation up to 24 hours before pickup.',
@@ -100,7 +100,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Прозрачные тарифы и правила',
     pricingItems: [
-      'Фиксированные цены €75–€200 за автомобиль на всех 30 активных маршрутах — никаких счётчиков и скрытых надбавок.',
+      'Фиксированные цены €70–€200 за автомобиль на всех 30 активных маршрутах — никаких счётчиков и скрытых надбавок.',
       'Единый ночной тариф +€10 действует только с 23:00 до 07:00 независимо от дистанции.',
       'Автоматическая скидка 10% на обратную дорогу при оформлении поездки туда и обратно.',
       'Предоплата €20 через Stripe, полная оплата картой или расчёт с водителем; бесплатная отмена за 24 часа до подачи.',
@@ -139,7 +139,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Festpreise, Flugverfolgung & Stornierung',
     pricingItems: [
-      'Feste Preise von €75–€200 auf allen 30 aktiven Strecken — kein Taxameter.',
+      'Feste Preise von €70–€200 auf allen 30 aktiven Strecken — kein Taxameter.',
       'Pauschaler Nachtzuschlag von +€10 nur für Fahrten zwischen 23:00 und 07:00 Uhr.',
       'Automatisch 10 % Rabatt auf die Rückfahrt bei Hin- und Rückbuchung.',
       '€20 Stripe-Anzahlung oder Komplettzahlung online bzw. beim Fahrer; kostenlose Stornierung bis 24 Std. vorher.',
@@ -178,7 +178,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Przejrzyste ceny i zasady rezerwacji',
     pricingItems: [
-      'Stałe stawki €75–€200 na wszystkich 30 aktywnych trasach — zero taksometrów i ukrytych opłat.',
+      'Stałe stawki €70–€200 na wszystkich 30 aktywnych trasach — zero taksometrów i ukrytych opłat.',
       'Stała dopłata nocna +€10 wyłącznie w godzinach 23:00–07:00.',
       'Automatyczne 10% zniżki na kurs powrotny przy zamówieniu obu stron razem.',
       'Zaliczka €20 przez Stripe, pełna płatność online lub u kierowcy; bezpłatne odwołanie do 24 godz. przed odbiorem.',
@@ -217,7 +217,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Politique tarifaire & annulation',
     pricingItems: [
-      'Tarifs fixes de 75 € à 200 € sur les 30 itinéraires actifs — sans compteur ni supplément caché.',
+      'Tarifs fixes de 70 € à 200 € sur les 30 itinéraires actifs — sans compteur ni supplément caché.',
       'Forfait nuit unique de +10 € uniquement pour les départs entre 23h00 et 07h00.',
       "Remise automatique de 10 % sur le retour lors d'une réservation aller-retour.",
       'Acompte Stripe de 20 € ou paiement complet en ligne / au chauffeur ; annulation gratuite jusqu’à 24 h avant la prise en charge.',
@@ -256,7 +256,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Διαφανείς χρεώσεις & όροι',
     pricingItems: [
-      'Σταθερές τιμές €75–€200 και στις 30 ενεργές διαδρομές — χωρίς ταξίμετρο.',
+      'Σταθερές τιμές €70–€200 και στις 30 ενεργές διαδρομές — χωρίς ταξίμετρο.',
       'Ενιαίο νυχτερινό τέλος +€10 μόνο για παραλαβές από 23:00 έως 07:00.',
       'Αυτόματη έκπτωση 10% στην επιστροφή σε κρατήσεις μετ’ επιστροφής.',
       'Προκαταβολή €20 μέσω Stripe, εξόφληση online ή στον οδηγό· δωρεάν ακύρωση έως 24 ώρες πριν.',
@@ -295,7 +295,7 @@ const ABOUT_COPY: Record<Language, AboutCopy> = {
     ],
     pricingHeading: 'Tariffe chiare e cancellazione flessibile',
     pricingItems: [
-      'Prezzi bloccati da €75 a €200 su tutte le 30 tratte attive — niente tassametro.',
+      'Prezzi bloccati da €70 a €200 su tutte le 30 tratte attive — niente tassametro.',
       'Supplemento notturno fisso di +€10 solo tra le 23:00 e le 07:00.',
       'Sconto automatico del 10% sul ritorno prenotando andata e ritorno insieme.',
       'Acconto €20 con Stripe oppure saldo online o all’autista; cancellazione gratuita fino a 24 ore prima.',

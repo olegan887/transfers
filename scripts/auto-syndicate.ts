@@ -43,11 +43,11 @@ function buildPool(): SyndicationItem[] {
     enUrl: `${SITE_URL}/blog/${p.slug}/?utm_source=syndication&utm_medium=social`,
     ruUrl: `${SITE_URL}/ru/blog/${p.slug}/?utm_source=syndication&utm_medium=social`,
     highlightsEn: [
-      'Fixed sedan rates €75–€200 (up to 4 passengers & 3 suitcases)',
+      'Fixed sedan rates €70–€200 (up to 4 passengers & 3 suitcases)',
       'Limassol dispatch base, 24/7 airport meet & greet, −10% round trip',
     ],
     highlightsRu: [
-      'Фиксированные тарифы €75–€200 (до 4 пассажиров и 3 чемоданов)',
+      'Фиксированные тарифы €70–€200 (до 4 пассажиров и 3 чемоданов)',
       'База в Лимассоле, встреча 24/7 с табличкой, −10% на обратный путь',
     ],
   }));

@@ -192,33 +192,33 @@ export const vehicles: Array<{
 // Active fixed prices in EUR synced with Google Sheets (Limassol base & cross-island routes)
 export const basePrices: Record<string, Record<string, number>> = {
   lca: {
-    limassol: 75,
+    limassol: 70,
     'paphos-city': 135,
-    pfo: 140,
+    pfo: 135,
     'coral-bay': 150,
     peyia: 160,
-    polis: 180,
+    polis: 200,
   },
   pfo: {
-    limassol: 75,
+    limassol: 70,
     'larnaca-city': 135,
-    lca: 140,
+    lca: 135,
     nicosia: 150,
     'ayia-napa': 180,
     protaras: 190,
   },
   limassol: {
-    lca: 75,
-    pfo: 75,
-    'paphos-city': 75,
-    'larnaca-city': 75,
+    lca: 70,
+    pfo: 70,
+    'paphos-city': 70,
+    'larnaca-city': 70,
     'coral-bay': 110,
     peyia: 115,
     'ayia-napa': 115,
     nicosia: 120,
   },
   'larnaca-city': {
-    limassol: 75,
+    limassol: 70,
     pfo: 135,
     'paphos-city': 140,
     'coral-bay': 160,
@@ -227,7 +227,7 @@ export const basePrices: Record<string, Record<string, number>> = {
   },
   'paphos-city': {
     lca: 135,
-    limassol: 75,
+    limassol: 70,
     'larnaca-city': 140,
     nicosia: 150,
     'ayia-napa': 180,
@@ -250,7 +250,7 @@ export const basePrices: Record<string, Record<string, number>> = {
     protaras: 200,
   },
   polis: {
-    lca: 180,
+    lca: 200,
     'larnaca-city': 200,
   },
 };
@@ -265,10 +265,10 @@ export interface RouteItem {
 // Default 9 popular active cards rendered immediately (matches live Google Sheets table order)
 export const DEFAULT_FEATURED_ROUTES: RouteItem[] = [
   { from: 'lca', to: 'paphos-city', price: 135, available: true },
-  { from: 'pfo', to: 'limassol', price: 75, available: true },
+  { from: 'pfo', to: 'limassol', price: 70, available: true },
   { from: 'pfo', to: 'larnaca-city', price: 135, available: true },
-  { from: 'limassol', to: 'paphos-city', price: 75, available: true },
-  { from: 'limassol', to: 'lca', price: 75, available: true },
+  { from: 'limassol', to: 'paphos-city', price: 70, available: true },
+  { from: 'limassol', to: 'lca', price: 70, available: true },
   { from: 'pfo', to: 'nicosia', price: 150, available: true },
   { from: 'pfo', to: 'ayia-napa', price: 180, available: true },
   { from: 'limassol', to: 'ayia-napa', price: 115, available: true },

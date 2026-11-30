@@ -59,14 +59,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
     siblingHubs: ['pfo', 'limassol'],
     locales: {
       en: {
-        seoTitle: 'Larnaca Airport (LCA) Taxi & Private Transfers 24/7 | Fixed €75–€180',
+        seoTitle: 'Larnaca Airport (LCA) Taxi & Private Transfers 24/7 | Fixed €70–€200',
         metaDescription:
-          'Pre-booked private transfers from Larnaca International Airport (LCA) to Limassol (€75), Paphos (€135), Coral Bay (€150), Peyia (€160) & Polis (€180). 24/7 meet & greet.',
+          'Pre-booked private transfers from Larnaca International Airport (LCA) to Limassol (€70), Paphos (€135), Coral Bay (€150), Peyia (€160) & Polis (€200). 24/7 meet & greet.',
         breadcrumb: 'Larnaca Airport (LCA) Transfers',
         badge: 'Larnaca Airport (LCA) Hub · Fixed EUR',
         h1: 'Larnaca Airport (LCA) Private Transfers & Taxi',
         subtitle:
-          'Skip airport rank queues and Kapnos hub transfers. Direct private sedan pickups from LCA Arrivals Hall to Limassol (€75), Paphos (€135), Paphos Airport (€140), Coral Bay (€150), Peyia (€160), and Polis (€180).',
+          'Skip airport rank queues and Kapnos hub transfers. Direct private sedan pickups from LCA Arrivals Hall to Limassol (€70), Paphos (€135), Paphos Airport (€135), Coral Bay (€150), Peyia (€160), and Polis (€200).',
         tableTitle: 'All Active Fixed-Price Routes from Larnaca Airport (LCA)',
         guideHeading: 'Arrivals Hall Pickup at LCA & Comparison with Kapnos / Rank Taxis',
         guideParagraphs: [
@@ -79,7 +79,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Private Sedan (Fixed Pre-Booked)',
-            cost: '€75–€180 fixed per car (up to 4 pax)',
+            cost: '€70–€200 fixed per car (up to 4 pax)',
             duration: '50–120 min nonstop',
             pickup: 'Arrivals Hall name sign + door-to-door',
             nightRule: 'Flat +€10 (23:00–07:00)',
@@ -107,11 +107,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'How much is a fixed transfer from Larnaca Airport to Limassol?',
-            a: 'The daytime rate from Larnaca Airport (LCA) to any address in Limassol (Marina, Germasogeia, Agios Tychonas, Zakaki) is a fixed €75 per sedan (+€10 between 23:00 and 07:00).',
+            a: 'The daytime rate from Larnaca Airport (LCA) to any address in Limassol (Marina, Germasogeia, Agios Tychonas, Zakaki) is a fixed €70 per sedan (+€10 between 23:00 and 07:00).',
           },
           {
             q: 'Do you cover Larnaca Airport to Paphos, Coral Bay, Peyia, and Polis?',
-            a: 'Yes! We run direct highway transfers via Limassol to Paphos (€135), PFO Airport (€140), Coral Bay (€150), Peyia (€160), and Polis Chrysochous (€180).',
+            a: 'Yes! We run direct highway transfers via Limassol to Paphos (€135), PFO Airport (€135), Coral Bay (€150), Peyia (€160), and Polis Chrysochous (€200).',
           },
           {
             q: 'Why does the calculator exclude LCA → Ayia Napa, Protaras, or Larnaca City?',
@@ -122,14 +122,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Larnaca Airport (LCA) Transfers',
       },
       ru: {
-        seoTitle: 'Трансфер из аэропорта Ларнаки (LCA) 24/7 | Фиксированно €75–€180',
+        seoTitle: 'Трансфер из аэропорта Ларнаки (LCA) 24/7 | Фиксированно €70–€200',
         metaDescription:
-          'Заказ частного трансфера и такси из аэропорта Ларнаки (LCA) в Лимассол (€75), Пафос (€135), Корал Бэй (€150), Пейю (€160) и Полис (€180). Встреча с табличкой.',
+          'Заказ частного трансфера и такси из аэропорта Ларнаки (LCA) в Лимассол (€70), Пафос (€135), Корал Бэй (€150), Пейю (€160) и Полис (€200). Встреча с табличкой.',
         breadcrumb: 'Аэропорт Ларнака (LCA)',
         badge: 'Хаб аэропорта Ларнака (LCA) · Фикс в EUR',
         h1: 'Трансферы из аэропорта Ларнака (LCA)',
         subtitle:
-          'Прямая подача седана в зал прилёта LCA без очередей и пересадок с шаттла Kapnos: Лимассол (€75), Пафос (€135), аэропорт Пафоса (€140), Корал Бэй (€150), Пейя (€160) и Полис (€180).',
+          'Прямая подача седана в зал прилёта LCA без очередей и пересадок с шаттла Kapnos: Лимассол (€70), Пафос (€135), аэропорт Пафоса (€135), Корал Бэй (€150), Пейя (€160) и Полис (€200).',
         tableTitle: 'Все активные фиксированные маршруты из аэропорта Ларнака (LCA)',
         guideHeading: 'Встреча в зале прилёта Ларнаки и сравнение с Kapnos / обычным такси',
         guideParagraphs: [
@@ -142,7 +142,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Индивидуальный седан (Фикс)',
-            cost: '€75–€180 за весь автомобиль (до 4 чел.)',
+            cost: '€70–€200 за весь автомобиль (до 4 чел.)',
             duration: '50–120 мин без пересадок',
             pickup: 'Встреча в зале с табличкой до адреса',
             nightRule: 'Фиксированно +€10 (23:00–07:00)',
@@ -170,11 +170,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Сколько стоит фиксированный трансфер Ларнака (LCA) — Лимассол?',
-            a: 'Днём стоимость составляет €75 за весь седан в любой район Лимассола (Марина, Гермасойя, Агиос Тихонас, Закаки), ночью с 23:00 до 07:00 добавляется ровно +€10.',
+            a: 'Днём стоимость составляет €70 за весь седан в любой район Лимассола (Марина, Гермасойя, Агиос Тихонас, Закаки), ночью с 23:00 до 07:00 добавляется ровно +€10.',
           },
           {
             q: 'Возите ли вы из Ларнаки в Пафос, Корал Бэй, Пейю и Полис?',
-            a: 'Да, это наши регулярные маршруты через Лимассол: Пафос (€135), аэропорт PFO (€140), Корал Бэй (€150), Пейя (€160) и Полис/Лачи (€180).',
+            a: 'Да, это наши регулярные маршруты через Лимассол: Пафос (€135), аэропорт PFO (€135), Корал Бэй (€150), Пейя (€160) и Полис/Лачи (€200).',
           },
           {
             q: 'Почему нет маршрутов LCA → Айя-Напа, Протарас или город Ларнака?',
@@ -185,14 +185,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Аэропорт Ларнака (LCA)',
       },
       de: {
-        seoTitle: 'Flughafen Larnaka (LCA) Transfer & Taxi 24/7 | Festpreis €75–€180',
+        seoTitle: 'Flughafen Larnaka (LCA) Transfer & Taxi 24/7 | Festpreis €70–€200',
         metaDescription:
-          'Privater Transfer ab Flughafen Larnaka (LCA) nach Limassol (€75), Paphos (€135), Coral Bay (€150), Peyia (€160) & Polis (€180). Empfang in der Ankunftshalle 24/7.',
+          'Privater Transfer ab Flughafen Larnaka (LCA) nach Limassol (€70), Paphos (€135), Coral Bay (€150), Peyia (€160) & Polis (€200). Empfang in der Ankunftshalle 24/7.',
         breadcrumb: 'Flughafen Larnaka (LCA)',
         badge: 'LCA Airport Hub · Festpreise EUR',
         h1: 'Flughafen Larnaka (LCA) Privattransfer & Taxi',
         subtitle:
-          'Ohne Umstieg ab Ankunftshalle LCA: Limassol (€75), Paphos (€135), Flughafen Paphos (€140), Coral Bay (€150), Peyia (€160) und Polis (€180) zum garantierten Festpreis.',
+          'Ohne Umstieg ab Ankunftshalle LCA: Limassol (€70), Paphos (€135), Flughafen Paphos (€135), Coral Bay (€150), Peyia (€160) und Polis (€200) zum garantierten Festpreis.',
         tableTitle: 'Alle aktiven Festpreis-Strecken ab Flughafen Larnaka (LCA)',
         guideHeading: 'Abholung im Terminal Larnaka & Vergleich mit Bus/Taxameter',
         guideParagraphs: [
@@ -205,7 +205,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Privater Festpreis-Transfer',
-            cost: '€75–€180 pro Limousine (bis 4 Pers.)',
+            cost: '€70–€200 pro Limousine (bis 4 Pers.)',
             duration: '50–120 Min. nonstop',
             pickup: 'Namensschild in der Halle + Haustür',
             nightRule: 'Pauschal +€10 (23:00–07:00)',
@@ -233,11 +233,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Was kostet der Festpreis von LCA nach Limassol?',
-            a: 'Tagsüber €75 pro Fahrzeug in alle Stadtteile Limassols; zwischen 23:00 und 07:00 Uhr gilt lediglich ein pauschaler Nachtaufschlag von +€10.',
+            a: 'Tagsüber €70 pro Fahrzeug in alle Stadtteile Limassols; zwischen 23:00 und 07:00 Uhr gilt lediglich ein pauschaler Nachtaufschlag von +€10.',
           },
           {
             q: 'Fahren Sie auch nach Paphos, Coral Bay, Peyia und Polis?',
-            a: 'Ja: Paphos (€135), Paphos Airport (€140), Coral Bay (€150), Peyia (€160) und Polis (€180) direkt über Limassol.',
+            a: 'Ja: Paphos (€135), Paphos Airport (€135), Coral Bay (€150), Peyia (€160) und Polis (€200) direkt über Limassol.',
           },
           {
             q: 'Warum gibt es keine kurzen Fahrten von LCA nach Ayia Napa oder Protaras?',
@@ -248,14 +248,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Flughafen Larnaka (LCA)',
       },
       pl: {
-        seoTitle: 'Lotnisko Larnaka (LCA) Transfer i Taxi 24/7 | Stała cena €75–€180',
+        seoTitle: 'Lotnisko Larnaka (LCA) Transfer i Taxi 24/7 | Stała cena €70–€200',
         metaDescription:
-          'Prywatny transfer z lotniska Larnaka (LCA) do Limassol (€75), Pafos (€135), Coral Bay (€150), Peyi (€160) i Polis (€180). Powitanie na hali przylotów 24/7.',
+          'Prywatny transfer z lotniska Larnaka (LCA) do Limassol (€70), Pafos (€135), Coral Bay (€150), Peyi (€160) i Polis (€200). Powitanie na hali przylotów 24/7.',
         breadcrumb: 'Lotnisko Larnaka (LCA)',
         badge: 'Hub Lotnisko Larnaka (LCA) · Stałe EUR',
         h1: 'Transfer z lotniska Larnaka (LCA) — Stała cena',
         subtitle:
-          'Bezpośredni odbiór spod hali przylotów LCA bez przesiadek w autobusach Kapnos: Limassol (€75), Pafos (€135), Lotnisko Pafos (€140), Coral Bay (€150), Peyia (€160) i Polis (€180).',
+          'Bezpośredni odbiór spod hali przylotów LCA bez przesiadek w autobusach Kapnos: Limassol (€70), Pafos (€135), Lotnisko Pafos (€135), Coral Bay (€150), Peyia (€160) i Polis (€200).',
         tableTitle: 'Wszystkie aktywne trasy w stałej cenie z lotniska Larnaka (LCA)',
         guideHeading: 'Odbiór w hali przylotów LCA oraz porównanie z Kapnos i taksówką',
         guideParagraphs: [
@@ -268,7 +268,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Prywatny sedan (Stała cena)',
-            cost: '€75–€180 za auto (do 4 osób)',
+            cost: '€70–€200 za auto (do 4 osób)',
             duration: '50–120 min bez przesiadek',
             pickup: 'Tabliczka w hali przylotów + adres',
             nightRule: 'Płaskie +€10 (23:00–07:00)',
@@ -296,11 +296,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Ile kosztuje transfer z lotniska Larnaka do Limassol?',
-            a: 'W dzień obowiązuje stała stawka €75 za cały samochód niezależnie od dzielnicy Limassol; w nocy (23:00–07:00) dopłata wynosi jedynie +€10.',
+            a: 'W dzień obowiązuje stała stawka €70 za cały samochód niezależnie od dzielnicy Limassol; w nocy (23:00–07:00) dopłata wynosi jedynie +€10.',
           },
           {
             q: 'Czy kursujecie z LCA także do Pafos, Coral Bay, Peyi i Polis?',
-            a: 'Tak: Pafos (€135), lotnisko PFO (€140), Coral Bay (€150), Peyia (€160) oraz Polis (€180) bezpośrednio przez Limassol.',
+            a: 'Tak: Pafos (€135), lotnisko PFO (€135), Coral Bay (€150), Peyia (€160) oraz Polis (€200) bezpośrednio przez Limassol.',
           },
           {
             q: 'Dlaczego kalkulator nie obejmuje przejazdów LCA → Ayia Napa czy Protaras?',
@@ -311,14 +311,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Lotnisko Larnaka (LCA)',
       },
       fr: {
-        seoTitle: 'Transfert Aéroport Larnaca (LCA) 24/7 | Tarif fixe 75 €–180 €',
+        seoTitle: 'Transfert Aéroport Larnaca (LCA) 24/7 | Tarif fixe 70 €–200 €',
         metaDescription:
-          'Transfert privé depuis Larnaca (LCA) vers Limassol (75 €), Paphos (135 €), Coral Bay (150 €), Peyia (160 €) et Polis (180 €). Accueil avec pancarte 24/7.',
+          'Transfert privé depuis Larnaca (LCA) vers Limassol (70 €), Paphos (135 €), Coral Bay (150 €), Peyia (160 €) et Polis (200 €). Accueil avec pancarte 24/7.',
         breadcrumb: 'Aéroport de Larnaca (LCA)',
         badge: 'Hub Aéroport Larnaca (LCA) · Prix fixe EUR',
         h1: 'Transferts privés depuis Larnaca (LCA)',
         subtitle:
-          "Évitez files d'attente et correspondances Kapnos : prise en charge directe au hall des arrivées LCA vers Limassol (75 €), Paphos (135 €), aéroport PFO (140 €), Coral Bay (150 €), Peyia (160 €) et Polis (180 €).",
+          "Évitez files d'attente et correspondances Kapnos : prise en charge directe au hall des arrivées LCA vers Limassol (70 €), Paphos (135 €), aéroport PFO (135 €), Coral Bay (150 €), Peyia (160 €) et Polis (200 €).",
         tableTitle: 'Tous les trajets actifs à tarif fixe depuis Larnaca (LCA)',
         guideHeading: 'Accueil en salle des arrivées LCA & comparatif bus / taxi',
         guideParagraphs: [
@@ -331,7 +331,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berline privée à prix fixe',
-            cost: '75 €–180 € par voiture (jusqu’à 4 pers.)',
+            cost: '70 €–200 € par voiture (jusqu’à 4 pers.)',
             duration: '50–120 min sans arrêt',
             pickup: 'Pancarte aux arrivées + porte-à-porte',
             nightRule: 'Forfait +10 € (23h00–07h00)',
@@ -359,11 +359,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Combien coûte le trajet LCA → Limassol en berline privée ?',
-            a: 'Le forfait jour est de 75 € par véhicule vers tous les quartiers de Limassol (+10 € fixes entre 23h00 et 07h00).',
+            a: 'Le forfait jour est de 70 € par véhicule vers tous les quartiers de Limassol (+10 € fixes entre 23h00 et 07h00).',
           },
           {
             q: 'Desservez-vous Paphos, Coral Bay, Peyia et Polis depuis Larnaca ?',
-            a: 'Oui : Paphos (135 €), aéroport PFO (140 €), Coral Bay (150 €), Peyia (160 €) et Polis (180 €).',
+            a: 'Oui : Paphos (135 €), aéroport PFO (135 €), Coral Bay (150 €), Peyia (160 €) et Polis (200 €).',
           },
           {
             q: 'Pourquoi les petits trajets LCA → Ayia Napa ou Larnaca Ville sont-ils exclus ?',
@@ -374,14 +374,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Aéroport Larnaca (LCA)',
       },
       el: {
-        seoTitle: 'Μεταφορά Αεροδρόμιο Λάρνακας (LCA) 24/7 | Σταθερά €75–€180',
+        seoTitle: 'Μεταφορά Αεροδρόμιο Λάρνακας (LCA) 24/7 | Σταθερά €70–€200',
         metaDescription:
-          'Ιδιωτικές μεταφορές από το Αεροδρόμιο Λάρνακας (LCA) προς Λεμεσό (€75), Πάφο (€135), Coral Bay (€150), Πέγεια (€160) & Πόλις (€180). Υποδοχή 24/7.',
+          'Ιδιωτικές μεταφορές από το Αεροδρόμιο Λάρνακας (LCA) προς Λεμεσό (€70), Πάφο (€135), Coral Bay (€150), Πέγεια (€160) & Πόλις (€200). Υποδοχή 24/7.',
         breadcrumb: 'Αεροδρόμιο Λάρνακας (LCA)',
         badge: 'Κόμβος Λάρνακας (LCA) · Σταθερό EUR',
         h1: 'Μεταφορές Αεροδρομίου Λάρνακας (LCA)',
         subtitle:
-          'Χωρίς ουρές και αλλαγές λεωφορείων Kapnos: απευθείας παραλαβή από τις Αφίξεις LCA για Λεμεσό (€75), Πάφο (€135), Αεροδρόμιο Πάφου (€140), Coral Bay (€150), Πέγεια (€160) και Πόλις (€180).',
+          'Χωρίς ουρές και αλλαγές λεωφορείων Kapnos: απευθείας παραλαβή από τις Αφίξεις LCA για Λεμεσό (€70), Πάφο (€135), Αεροδρόμιο Πάφου (€135), Coral Bay (€150), Πέγεια (€160) και Πόλις (€200).',
         tableTitle: 'Όλες οι ενεργές διαδρομές σταθερής τιμής από LCA',
         guideHeading: 'Υποδοχή στις αφίξεις Λάρνακας & σύγκριση με λεωφορείο / ταξίμετρο',
         guideParagraphs: [
@@ -394,7 +394,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Ιδιωτικό Sedan (Σταθερή τιμή)',
-            cost: '€75–€180 ανά όχημα (έως 4 άτομα)',
+            cost: '€70–€200 ανά όχημα (έως 4 άτομα)',
             duration: '50–120 λεπτά απευθείας',
             pickup: 'Ταμπέλα στις αφίξεις + πόρτα-πόρτα',
             nightRule: 'Ενιαίο +€10 (23:00–07:00)',
@@ -422,11 +422,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Πόσο κοστίζει η μεταφορά Λάρνακα (LCA) – Λεμεσός;',
-            a: 'Η σταθερή ημερήσια χρέωση είναι €75 για όλο το sedan σε κάθε περιοχή της Λεμεσού (+€10 νυχτερινό τέλος 23:00–07:00).',
+            a: 'Η σταθερή ημερήσια χρέωση είναι €70 για όλο το sedan σε κάθε περιοχή της Λεμεσού (+€10 νυχτερινό τέλος 23:00–07:00).',
           },
           {
             q: 'Εξυπηρετείτε από Λάρνακα προς Πάφο, Coral Bay, Πέγεια και Πόλις;',
-            a: 'Ναι: Πάφος (€135), Αεροδρόμιο Πάφου (€140), Coral Bay (€150), Πέγεια (€160) και Πόλις Χρυσοχούς (€180).',
+            a: 'Ναι: Πάφος (€135), Αεροδρόμιο Πάφου (€135), Coral Bay (€150), Πέγεια (€160) και Πόλις Χρυσοχούς (€200).',
           },
           {
             q: 'Γιατί δεν εμφανίζονται διαδρομές LCA → Αγία Νάπα ή Πρωταράς;',
@@ -437,14 +437,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Αεροδρόμιο Λάρνακας (LCA)',
       },
       it: {
-        seoTitle: 'Transfer Aeroporto di Larnaca (LCA) 24/7 | Prezzo fisso €75–€180',
+        seoTitle: 'Transfer Aeroporto di Larnaca (LCA) 24/7 | Prezzo fisso €70–€200',
         metaDescription:
-          'Transfer privato dall’aeroporto di Larnaca (LCA) a Limassol (€75), Paphos (€135), Coral Bay (€150), Peyia (€160) e Polis (€180). Accoglienza 24/7 agli arrivi.',
+          'Transfer privato dall’aeroporto di Larnaca (LCA) a Limassol (€70), Paphos (€135), Coral Bay (€150), Peyia (€160) e Polis (€200). Accoglienza 24/7 agli arrivi.',
         breadcrumb: 'Aeroporto di Larnaca (LCA)',
         badge: 'Hub Aeroporto Larnaca (LCA) · Tariffe fisse',
         h1: 'Transfer privati dall’Aeroporto di Larnaca (LCA)',
         subtitle:
-          'Evita code e cambi navetta Kapnos: accoglienza diretta agli arrivi LCA verso Limassol (€75), Paphos (€135), Aeroporto PFO (€140), Coral Bay (€150), Peyia (€160) e Polis (€180).',
+          'Evita code e cambi navetta Kapnos: accoglienza diretta agli arrivi LCA verso Limassol (€70), Paphos (€135), Aeroporto PFO (€135), Coral Bay (€150), Peyia (€160) e Polis (€200).',
         tableTitle: 'Tutte le tratte attive a tariffa fissa da Larnaca (LCA)',
         guideHeading: 'Accoglienza agli arrivi LCA e confronto con bus / tassametro',
         guideParagraphs: [
@@ -457,7 +457,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berlina privata a tariffa fissa',
-            cost: '€75–€180 per auto (fino a 4 pax)',
+            cost: '€70–€200 per auto (fino a 4 pax)',
             duration: '50–120 min diretti',
             pickup: 'Cartello in sala arrivi + porta a porta',
             nightRule: '+€10 fisso (23:00–07:00)',
@@ -485,11 +485,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Quanto costa il transfer da LCA a Limassol?',
-            a: 'La tariffa diurna è €75 fissi a berlina per tutta Limassol (+€10 fissi di notte tra le 23:00 e le 07:00).',
+            a: 'La tariffa diurna è €70 fissi a berlina per tutta Limassol (+€10 fissi di notte tra le 23:00 e le 07:00).',
           },
           {
             q: 'Coprite anche Paphos, Coral Bay, Peyia e Polis da Larnaca?',
-            a: 'Sì: Paphos (€135), Aeroporto PFO (€140), Coral Bay (€150), Peyia (€160) e Polis (€180).',
+            a: 'Sì: Paphos (€135), Aeroporto PFO (€135), Coral Bay (€150), Peyia (€160) e Polis (€200).',
           },
           {
             q: 'Perché non offrite brevi tratte LCA → Ayia Napa o Larnaca Città?',
@@ -519,14 +519,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
     siblingHubs: ['lca', 'limassol'],
     locales: {
       en: {
-        seoTitle: 'Paphos Airport (PFO) Taxi & Private Transfers 24/7 | Fixed €75–€190',
+        seoTitle: 'Paphos Airport (PFO) Taxi & Private Transfers 24/7 | Fixed €70–€190',
         metaDescription:
-          'Pre-booked private transfers from Paphos Airport (PFO) to Limassol (€75), Larnaca (€135), LCA Airport (€140), Nicosia (€150), Ayia Napa (€180) & Protaras (€190).',
+          'Pre-booked private transfers from Paphos Airport (PFO) to Limassol (€70), Larnaca (€135), LCA Airport (€135), Nicosia (€150), Ayia Napa (€180) & Protaras (€190).',
         breadcrumb: 'Paphos Airport (PFO) Transfers',
         badge: 'Paphos Airport (PFO) Hub · Fixed EUR',
         h1: 'Paphos Airport (PFO) Private Transfers & Taxi',
         subtitle:
-          'Direct 24/7 sedans from PFO’s compact terminal straight along the A6 coastal highway: Limassol (€75), Larnaca City (€135), Larnaca Airport (€140), Nicosia (€150), Ayia Napa (€180), and Protaras (€190).',
+          'Direct 24/7 sedans from PFO’s compact terminal straight along the A6 coastal highway: Limassol (€70), Larnaca City (€135), Larnaca Airport (€135), Nicosia (€150), Ayia Napa (€180), and Protaras (€190).',
         tableTitle: 'All Active Fixed-Price Routes from Paphos Airport (PFO)',
         guideHeading: 'Meeting Your Driver at Paphos Airport & Beating Evening Bus Gaps',
         guideParagraphs: [
@@ -539,7 +539,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Private Sedan (Fixed Pre-Booked)',
-            cost: '€75–€190 fixed per car (up to 4 pax)',
+            cost: '€70–€190 fixed per car (up to 4 pax)',
             duration: '45–130 min direct A6/A1',
             pickup: 'Terminal Arrivals meet & greet',
             nightRule: 'Flat +€10 (23:00–07:00)',
@@ -563,11 +563,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'How fast is the drive from Paphos Airport (PFO) to Limassol?',
-            a: 'Via the B6 link and A6 coastal motorway past Petra tou Romiou, arrival in Limassol takes ~45 minutes (63 km) for a fixed €75 per sedan.',
+            a: 'Via the B6 link and A6 coastal motorway past Petra tou Romiou, arrival in Limassol takes ~45 minutes (63 km) for a fixed €70 per sedan.',
           },
           {
             q: 'Do you drive from Paphos Airport to Ayia Napa, Protaras, and Nicosia?',
-            a: 'Yes! Direct cross-island sedans operate 24/7 via Limassol to Nicosia (€150), Ayia Napa (€180), Protaras (€190), Larnaca City (€135), and LCA Airport (€140).',
+            a: 'Yes! Direct cross-island sedans operate 24/7 via Limassol to Nicosia (€150), Ayia Napa (€180), Protaras (€190), Larnaca City (€135), and LCA Airport (€135).',
           },
           {
             q: 'What if my budget flight into Paphos lands after 23:00?',
@@ -582,14 +582,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Paphos Airport (PFO) Transfers',
       },
       ru: {
-        seoTitle: 'Трансфер из аэропорта Пафоса (PFO) 24/7 | Фиксированно €75–€190',
+        seoTitle: 'Трансфер из аэропорта Пафоса (PFO) 24/7 | Фиксированно €70–€190',
         metaDescription:
-          'Частный трансфер из аэропорта Пафоса (PFO) в Лимассол (€75), Ларнаку (€135), аэропорт LCA (€140), Никосию (€150), Айя-Напу (€180) и Протарас (€190).',
+          'Частный трансфер из аэропорта Пафоса (PFO) в Лимассол (€70), Ларнаку (€135), аэропорт LCA (€135), Никосию (€150), Айя-Напу (€180) и Протарас (€190).',
         breadcrumb: 'Аэропорт Пафос (PFO)',
         badge: 'Хаб аэропорта Пафос (PFO) · Фикс в EUR',
         h1: 'Трансферы из аэропорта Пафос (PFO)',
         subtitle:
-          'Круглосуточная встреча в терминале PFO и прямой выезд на трассу A6 без ожидания вечерних автобусов: Лимассол (€75), Ларнака (€135), аэропорт LCA (€140), Никосия (€150), Айя-Напа (€180) и Протарас (€190).',
+          'Круглосуточная встреча в терминале PFO и прямой выезд на трассу A6 без ожидания вечерних автобусов: Лимассол (€70), Ларнака (€135), аэропорт LCA (€135), Никосия (€150), Айя-Напа (€180) и Протарас (€190).',
         tableTitle: 'Все активные фиксированные маршруты из аэропорта Пафос (PFO)',
         guideHeading: 'Встреча в аэропорту Пафос (PFO) и отсутствие вечерних автобусов',
         guideParagraphs: [
@@ -602,7 +602,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Индивидуальный седан (Фикс)',
-            cost: '€75–€190 за автомобиль (до 4 мест)',
+            cost: '€70–€190 за автомобиль (до 4 мест)',
             duration: '45–130 мин напрямую по A6/A1',
             pickup: 'Встреча с табличкой в зале прилёта',
             nightRule: 'Единая доплата +€10 (23:00–07:00)',
@@ -626,11 +626,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Сколько времени занимает дорога из аэропорта Пафоса в Лимассол?',
-            a: 'Около 45 минут (63 км) по скоростной прибрежной магистрали A6 мимо скалы Афродиты (Петра ту Ромиу); фиксированная цена — €75.',
+            a: 'Около 45 минут (63 км) по скоростной прибрежной магистрали A6 мимо скалы Афродиты (Петра ту Ромиу); фиксированная цена — €70.',
           },
           {
             q: 'Есть ли прямые трансферы из Пафоса в Айя-Напу, Протарас и Никосию?',
-            a: 'Да, круглосуточно через Лимассол: Никосия (€150), Айя-Напа (€180), Протарас (€190), Ларнака город (€135) и аэропорт LCA (€140).',
+            a: 'Да, круглосуточно через Лимассол: Никосия (€150), Айя-Напа (€180), Протарас (€190), Ларнака город (€135) и аэропорт LCA (€135).',
           },
           {
             q: 'Сколько стоит встреча ночного лоукост-рейса после 23:00?',
@@ -645,14 +645,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Аэропорт Пафос (PFO)',
       },
       de: {
-        seoTitle: 'Flughafen Paphos (PFO) Transfer & Taxi 24/7 | Festpreis €75–€190',
+        seoTitle: 'Flughafen Paphos (PFO) Transfer & Taxi 24/7 | Festpreis €70–€190',
         metaDescription:
-          'Privater Transfer ab Flughafen Paphos (PFO) nach Limassol (€75), Larnaka (€135), LCA (€140), Nikosia (€150), Ayia Napa (€180) & Protaras (€190).',
+          'Privater Transfer ab Flughafen Paphos (PFO) nach Limassol (€70), Larnaka (€135), LCA (€135), Nikosia (€150), Ayia Napa (€180) & Protaras (€190).',
         breadcrumb: 'Flughafen Paphos (PFO)',
         badge: 'PFO Airport Hub · Festpreise EUR',
         h1: 'Flughafen Paphos (PFO) Privattransfer & Taxi',
         subtitle:
-          '24/7 Direktanbindung über die Küstenautobahn A6: Limassol (€75), Larnaka (€135), Flughafen LCA (€140), Nikosia (€150), Ayia Napa (€180) & Protaras (€190).',
+          '24/7 Direktanbindung über die Küstenautobahn A6: Limassol (€70), Larnaka (€135), Flughafen LCA (€135), Nikosia (€150), Ayia Napa (€180) & Protaras (€190).',
         tableTitle: 'Alle aktiven Festpreis-Strecken ab Flughafen Paphos (PFO)',
         guideHeading: 'Abholung am Flughafen Paphos & Alternativen bei Nachtflügen',
         guideParagraphs: [
@@ -665,7 +665,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Privater Festpreis-Transfer',
-            cost: '€75–€190 pro Fahrzeug (bis 4 Pers.)',
+            cost: '€70–€190 pro Fahrzeug (bis 4 Pers.)',
             duration: '45–130 Min. nonstop',
             pickup: 'Empfang in der Ankunftshalle',
             nightRule: 'Pauschal +€10 (23:00–07:00)',
@@ -689,11 +689,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Wie schnell fährt man vom Flughafen Paphos nach Limassol?',
-            a: 'Über B6 und A6 vorbei an Petra tou Romiou in ca. 45 Minuten (63 km) für fest €75 pro Limousine.',
+            a: 'Über B6 und A6 vorbei an Petra tou Romiou in ca. 45 Minuten (63 km) für fest €70 pro Limousine.',
           },
           {
             q: 'Fahren Sie von PFO auch nach Ayia Napa, Protaras und Nikosia?',
-            a: 'Ja, rund um die Uhr über Limassol nach Nikosia (€150), Ayia Napa (€180), Protaras (€190), Larnaka (€135) und LCA (€140).',
+            a: 'Ja, rund um die Uhr über Limassol nach Nikosia (€150), Ayia Napa (€180), Protaras (€190), Larnaka (€135) und LCA (€135).',
           },
           {
             q: 'Was gilt bei späten Ankünften nach 23:00 Uhr in Paphos?',
@@ -708,14 +708,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Flughafen Paphos (PFO)',
       },
       pl: {
-        seoTitle: 'Lotnisko Pafos (PFO) Transfer i Taxi 24/7 | Stała cena €75–€190',
+        seoTitle: 'Lotnisko Pafos (PFO) Transfer i Taxi 24/7 | Stała cena €70–€190',
         metaDescription:
-          'Prywatny transfer z lotniska Pafos (PFO) do Limassol (€75), Larnaki (€135), lotniska LCA (€140), Nikozji (€150), Ayia Napy (€180) i Protaras (€190).',
+          'Prywatny transfer z lotniska Pafos (PFO) do Limassol (€70), Larnaki (€135), lotniska LCA (€135), Nikozji (€150), Ayia Napy (€180) i Protaras (€190).',
         breadcrumb: 'Lotnisko Pafos (PFO)',
         badge: 'Hub Lotnisko Pafos (PFO) · Stałe EUR',
         h1: 'Transfer z lotniska Pafos (PFO) — Stała cena',
         subtitle:
-          'Odbiór 24/7 prosto z terminalu PFO trasą A6: Limassol (€75), Larnaka (€135), Lotnisko LCA (€140), Nikozja (€150), Ayia Napa (€180) i Protaras (€190).',
+          'Odbiór 24/7 prosto z terminalu PFO trasą A6: Limassol (€70), Larnaka (€135), Lotnisko LCA (€135), Nikozja (€150), Ayia Napa (€180) i Protaras (€190).',
         tableTitle: 'Wszystkie aktywne trasy w stałej cenie z lotniska Pafos (PFO)',
         guideHeading: 'Odbiór na lotnisku Pafos i przejazd bez wieczornych luk w rozkładzie',
         guideParagraphs: [
@@ -728,7 +728,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Prywatny sedan (Stała cena)',
-            cost: '€75–€190 za samochód (do 4 os.)',
+            cost: '€70–€190 za samochód (do 4 os.)',
             duration: '45–130 min bezpośrednio A6/A1',
             pickup: 'Tabliczka na przylotach + pod drzwi',
             nightRule: 'Stałe +€10 (23:00–07:00)',
@@ -752,11 +752,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Ile trwa przejazd z lotniska Pafos do Limassol?',
-            a: 'Około 45 minut (63 km) trasą A6 w pobliżu Petra tou Romiou za stałe €75 za auto.',
+            a: 'Około 45 minut (63 km) trasą A6 w pobliżu Petra tou Romiou za stałe €70 za auto.',
           },
           {
             q: 'Czy organizujecie transfery z PFO do Ayia Napy, Protaras i Nikozji?',
-            a: 'Tak, całodobowo przez Limassol: Nikozja (€150), Ayia Napa (€180), Protaras (€190), Larnaka (€135) i lotnisko LCA (€140).',
+            a: 'Tak, całodobowo przez Limassol: Nikozja (€150), Ayia Napa (€180), Protaras (€190), Larnaka (€135) i lotnisko LCA (€135).',
           },
           {
             q: 'Jak wygląda nocny odbiór na PFO po 23:00?',
@@ -771,14 +771,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Lotnisko Pafos (PFO)',
       },
       fr: {
-        seoTitle: 'Transfert Aéroport Paphos (PFO) 24/7 | Tarif fixe 75 €–190 €',
+        seoTitle: 'Transfert Aéroport Paphos (PFO) 24/7 | Tarif fixe 70 €–190 €',
         metaDescription:
-          'Transfert privé depuis Paphos (PFO) vers Limassol (75 €), Larnaca (135 €), aéroport LCA (140 €), Nicosie (150 €), Ayia Napa (180 €) et Protaras (190 €).',
+          'Transfert privé depuis Paphos (PFO) vers Limassol (70 €), Larnaca (135 €), aéroport LCA (135 €), Nicosie (150 €), Ayia Napa (180 €) et Protaras (190 €).',
         breadcrumb: 'Aéroport de Paphos (PFO)',
         badge: 'Hub Aéroport Paphos (PFO) · Prix fixe EUR',
         h1: 'Transferts privés depuis Paphos (PFO)',
         subtitle:
-          'Départs directs 24/7 par la côte A6 : Limassol (75 €), Larnaca Ville (135 €), aéroport LCA (140 €), Nicosie (150 €), Ayia Napa (180 €) et Protaras (190 €).',
+          'Départs directs 24/7 par la côte A6 : Limassol (70 €), Larnaca Ville (135 €), aéroport LCA (135 €), Nicosie (150 €), Ayia Napa (180 €) et Protaras (190 €).',
         tableTitle: 'Tous les trajets actifs à tarif fixe depuis Paphos (PFO)',
         guideHeading: 'Prise en charge à PFO & absences de bus en soirée',
         guideParagraphs: [
@@ -791,7 +791,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berline privée à tarif fixe',
-            cost: '75 €–190 € par voiture (4 pax)',
+            cost: '70 €–190 € par voiture (4 pax)',
             duration: '45–130 min directs via A6/A1',
             pickup: 'Accueil en salle des arrivées',
             nightRule: 'Forfait +10 € (23h00–07h00)',
@@ -815,11 +815,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Combien de temps faut-il entre Paphos Airport et Limassol ?',
-            a: 'Environ 45 minutes (63 km) par l’autoroute A6 près de Petra tou Romiou pour 75 € fixes par berline.',
+            a: 'Environ 45 minutes (63 km) par l’autoroute A6 près de Petra tou Romiou pour 70 € fixes par berline.',
           },
           {
             q: 'Desservez-vous Ayia Napa, Protaras et Nicosie depuis PFO ?',
-            a: 'Oui, 24h/24 via Limassol : Nicosie (150 €), Ayia Napa (180 €), Protaras (190 €), Larnaca (135 €) et LCA (140 €).',
+            a: 'Oui, 24h/24 via Limassol : Nicosie (150 €), Ayia Napa (180 €), Protaras (190 €), Larnaca (135 €) et LCA (135 €).',
           },
           {
             q: 'Quel supplément s’applique pour un vol atterrissant après 23h00 à PFO ?',
@@ -834,14 +834,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Aéroport Paphos (PFO)',
       },
       el: {
-        seoTitle: 'Μεταφορά Αεροδρόμιο Πάφου (PFO) 24/7 | Σταθερά €75–€190',
+        seoTitle: 'Μεταφορά Αεροδρόμιο Πάφου (PFO) 24/7 | Σταθερά €70–€190',
         metaDescription:
-          'Ιδιωτικές μεταφορές από το Αεροδρόμιο Πάφου (PFO) προς Λεμεσό (€75), Λάρνακα (€135), Αεροδρόμιο LCA (€140), Λευκωσία (€150), Αγία Νάπα (€180) & Πρωταρά (€190).',
+          'Ιδιωτικές μεταφορές από το Αεροδρόμιο Πάφου (PFO) προς Λεμεσό (€70), Λάρνακα (€135), Αεροδρόμιο LCA (€135), Λευκωσία (€150), Αγία Νάπα (€180) & Πρωταρά (€190).',
         breadcrumb: 'Αεροδρόμιο Πάφου (PFO)',
         badge: 'Κόμβος Πάφου (PFO) · Σταθερό EUR',
         h1: 'Μεταφορές Αεροδρομίου Πάφου (PFO)',
         subtitle:
-          'Απευθείας ιδιωτικές μεταφορές 24/7 μέσω παραλιακού A6: Λεμεσός (€75), Πόλη Λάρνακας (€135), Αεροδρόμιο LCA (€140), Λευκωσία (€150), Αγία Νάπα (€180) και Πρωταράς (€190).',
+          'Απευθείας ιδιωτικές μεταφορές 24/7 μέσω παραλιακού A6: Λεμεσός (€70), Πόλη Λάρνακας (€135), Αεροδρόμιο LCA (€135), Λευκωσία (€150), Αγία Νάπα (€180) και Πρωταράς (€190).',
         tableTitle: 'Όλες οι ενεργές διαδρομές σταθερής τιμής από PFO',
         guideHeading: 'Παραλαβή στο Αεροδρόμιο Πάφου (PFO) & νυχτερινά δρομολόγια',
         guideParagraphs: [
@@ -854,7 +854,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Ιδιωτικό Sedan (Σταθερή τιμή)',
-            cost: '€75–€190 ανά όχημα (έως 4 άτομα)',
+            cost: '€70–€190 ανά όχημα (έως 4 άτομα)',
             duration: '45–130 λεπτά μέσω A6/A1',
             pickup: 'Υποδοχή στις αφίξεις PFO',
             nightRule: 'Ενιαίο +€10 (23:00–07:00)',
@@ -878,11 +878,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Πόσο διαρκεί η μεταφορά από το PFO στη Λεμεσό;',
-            a: 'Περίπου 45 λεπτά (63 χλμ) μέσω B6 και A6 κοντά στην Πέτρα του Ρωμιού με σταθερή τιμή €75.',
+            a: 'Περίπου 45 λεπτά (63 χλμ) μέσω B6 και A6 κοντά στην Πέτρα του Ρωμιού με σταθερή τιμή €70.',
           },
           {
             q: 'Εκτελείτε μεταφορές από Πάφο σε Αγία Νάπα, Πρωταρά και Λευκωσία;',
-            a: 'Ναι, 24/7 μέσω Λεμεσού: Λευκωσία (€150), Αγία Νάπα (€180), Πρωταράς (€190), Λάρνακα (€135) και LCA (€140).',
+            a: 'Ναι, 24/7 μέσω Λεμεσού: Λευκωσία (€150), Αγία Νάπα (€180), Πρωταράς (€190), Λάρνακα (€135) και LCA (€135).',
           },
           {
             q: 'Τι ισχύει αν φτάνει η πτήση μου στο PFO μετά τις 23:00;',
@@ -897,14 +897,14 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         shortLabel: 'Αεροδρόμιο Πάφου (PFO)',
       },
       it: {
-        seoTitle: 'Transfer Aeroporto di Paphos (PFO) 24/7 | Prezzo fisso €75–€190',
+        seoTitle: 'Transfer Aeroporto di Paphos (PFO) 24/7 | Prezzo fisso €70–€190',
         metaDescription:
-          'Transfer privato da Paphos Airport (PFO) a Limassol (€75), Larnaca (€135), Aeroporto LCA (€140), Nicosia (€150), Ayia Napa (€180) e Protaras (€190).',
+          'Transfer privato da Paphos Airport (PFO) a Limassol (€70), Larnaca (€135), Aeroporto LCA (€135), Nicosia (€150), Ayia Napa (€180) e Protaras (€190).',
         breadcrumb: 'Aeroporto di Paphos (PFO)',
         badge: 'Hub Aeroporto Paphos (PFO) · Tariffe fisse',
         h1: 'Transfer privati dall’Aeroporto di Paphos (PFO)',
         subtitle:
-          'Corsa diretta 24/7 sulla costiera A6: Limassol (€75), Larnaca (€135), Aeroporto LCA (€140), Nicosia (€150), Ayia Napa (€180) e Protaras (€190).',
+          'Corsa diretta 24/7 sulla costiera A6: Limassol (€70), Larnaca (€135), Aeroporto LCA (€135), Nicosia (€150), Ayia Napa (€180) e Protaras (€190).',
         tableTitle: 'Tutte le tratte attive a tariffa fissa da Paphos (PFO)',
         guideHeading: 'Accoglienza a Paphos Airport e collegamenti serali garantiti',
         guideParagraphs: [
@@ -917,7 +917,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berlina privata a prezzo fisso',
-            cost: '€75–€190 a veicolo (fino a 4 pax)',
+            cost: '€70–€190 a veicolo (fino a 4 pax)',
             duration: '45–130 min diretti via A6/A1',
             pickup: 'Cartello agli arrivi PFO + porta a porta',
             nightRule: '+€10 fisso (23:00–07:00)',
@@ -941,11 +941,11 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         faqs: [
           {
             q: 'Quanto si impiega dall’aeroporto di Paphos a Limassol?',
-            a: 'Circa 45 minuti (63 km) su B6 e A6 oltre Petra tou Romiou al prezzo bloccato di €75.',
+            a: 'Circa 45 minuti (63 km) su B6 e A6 oltre Petra tou Romiou al prezzo bloccato di €70.',
           },
           {
             q: 'Collegate Paphos Airport con Ayia Napa, Protaras e Nicosia?',
-            a: 'Sì, 24/7 via Limassol: Nicosia (€150), Ayia Napa (€180), Protaras (€190), Larnaca (€135) e LCA (€140).',
+            a: 'Sì, 24/7 via Limassol: Nicosia (€150), Ayia Napa (€180), Protaras (€190), Larnaca (€135) e LCA (€135).',
           },
           {
             q: 'Come funziona un arrivo notturno a PFO dopo le 23:00?',
@@ -981,19 +981,19 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
     siblingHubs: ['lca', 'pfo'],
     locales: {
       en: {
-        seoTitle: 'Limassol Transfers & Airport Taxi 24/7 | LCA €75 · PFO €75 · Intercity',
+        seoTitle: 'Limassol Transfers & Airport Taxi 24/7 | LCA €70 · PFO €70 · Intercity',
         metaDescription:
-          'Local Limassol dispatch base (The Oval, Krinou 3): private transfers to Larnaca Airport (€75), Paphos Airport (€75), Paphos (€75), Larnaca (€75), Ayia Napa (€115) & Nicosia (€120).',
+          'Local Limassol dispatch base (The Oval, Krinou 3): private transfers to Larnaca Airport (€70), Paphos Airport (€70), Paphos (€70), Larnaca (€70), Ayia Napa (€115) & Nicosia (€120).',
         breadcrumb: 'Limassol Transfers Hub',
         badge: 'Limassol Dispatch Base · The Oval',
         h1: 'Limassol Private Transfers & Airport Taxi Hub',
         subtitle:
-          'Dispatched directly from Agios Athanasios, Limassol: fixed €75 airport runs to both LCA and PFO, plus nonstop intercity rides to Paphos (€75), Larnaca City (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115), and Nicosia (€120).',
+          'Dispatched directly from Agios Athanasios, Limassol: fixed €70 airport runs to both LCA and PFO, plus nonstop intercity rides to Paphos (€70), Larnaca City (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115), and Nicosia (€120).',
         tableTitle: 'All Active Fixed-Price Routes from Limassol',
         guideHeading: '10-Minute Early Pickup Across Limassol Hotels, Marina & Business Towers',
         guideParagraphs: [
           'With our operations office located at The Oval, Krinou 3, Agios Athanasios, 4103 Limassol, our chauffeurs reach Limassol Marina, Germasogeia, Agios Tychonas beachfront resorts, and Zakaki within minutes—always arriving 10 minutes early to help load luggage.',
-          'Because Limassol sits almost halfway between Larnaca International Airport (67 km east) and Paphos International Airport (63 km west), both airport transfers share an identical fixed €75 daytime sedan rate (€135 round trip with our automatic 10% return discount).',
+          'Because Limassol sits almost halfway between Larnaca International Airport (67 km east) and Paphos International Airport (63 km west), both airport transfers share an identical fixed €70 daytime sedan rate (€135 round trip with our automatic 10% return discount).',
         ],
         boundariesNote:
           'Return & round-trip tip: all 8 Limassol routes run identically in both directions. Choose Round trip in the calculator above to unlock 10% off your return ride back to Limassol.',
@@ -1001,7 +1001,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Limassol Private Sedan (Fixed)',
-            cost: '€75 airport / €75–€120 intercity',
+            cost: '€70 airport / €70–€120 intercity',
             duration: '45–75 min door-to-door',
             pickup: 'Hotel, Marina, villa or office 10 min early',
             nightRule: 'Flat +€10 (23:00–07:00)',
@@ -1028,8 +1028,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'Our dispatch base is at The Oval, Krinou 3, Agios Athanasios, 4103 Limassol, serving all Limassol hotels, Limassol Marina, Germasogeia, Agios Tychonas, and Zakaki 24/7.',
           },
           {
-            q: 'Does a transfer from Limassol cost €75 to both Larnaca (LCA) and Paphos (PFO) airports?',
-            a: 'Yes! Daytime sedan transfers from Limassol to LCA (67 km) and PFO (63 km) are both fixed at €75 (+€10 flat night rate between 23:00 and 07:00).',
+            q: 'Does a transfer from Limassol cost €70 to both Larnaca (LCA) and Paphos (PFO) airports?',
+            a: 'Yes! Daytime sedan transfers from Limassol to LCA (67 km) and PFO (63 km) are both fixed at €70 (+€10 flat night rate between 23:00 and 07:00).',
           },
           {
             q: 'How early should I schedule Limassol departure pickup for my flight?',
@@ -1037,26 +1037,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Do you cover intercity rides from Limassol to Nicosia, Paphos, and Ayia Napa?',
-            a: 'Yes: direct door-to-door sedans run 24/7 to Paphos (€75), Larnaca City (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115), and Nicosia (€120).',
+            a: 'Yes: direct door-to-door sedans run 24/7 to Paphos (€70), Larnaca City (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115), and Nicosia (€120).',
           },
         ],
         siblingHeading: 'Explore Cyprus Airport Transfer Hubs',
         shortLabel: 'Limassol Transfers Hub',
       },
       ru: {
-        seoTitle: 'Трансфер и такси из Лимассола 24/7 | LCA €75 · PFO €75 · Межгород',
+        seoTitle: 'Трансфер и такси из Лимассола 24/7 | LCA €70 · PFO €70 · Межгород',
         metaDescription:
-          'База в Лимассоле (The Oval, Krinou 3): трансфер в аэропорт Ларнака €75, Пафос PFO €75, город Пафос €75, Ларнака €75, Айя-Напа €115, Никосия €120.',
+          'База в Лимассоле (The Oval, Krinou 3): трансфер в аэропорт Ларнака €70, Пафос PFO €70, город Пафос €70, Ларнака €70, Айя-Напа €115, Никосия €120.',
         breadcrumb: 'Лимассол (База)',
         badge: 'Диспетчерская в Лимассоле · The Oval',
         h1: 'Трансферы и такси из Лимассола 24/7',
         subtitle:
-          'Прямая подача с нашей базы в Агиос Афанасиос (Лимассол): оба аэропорта LCA и PFO по €75, а также межгород в Пафос (€75), Ларнаку (€75), Корал Бэй (€110), Пейю (€115), Айя-Напу (€115) и Никосию (€120).',
+          'Прямая подача с нашей базы в Агиос Афанасиос (Лимассол): оба аэропорта LCA и PFO по €70, а также межгород в Пафос (€70), Ларнаку (€70), Корал Бэй (€110), Пейю (€115), Айя-Напу (€115) и Никосию (€120).',
         tableTitle: 'Все активные фиксированные маршруты из Лимассола',
         guideHeading: 'Подача за 10 минут до времени к отелям, Марине и бизнес-центрам Лимассола',
         guideParagraphs: [
           'Наш диспетчерский офис находится по адресу The Oval, Krinou 3, Agios Athanasios, 4103 Limassol. Водитель подаёт седан за 10 минут до назначенного времени к Лимассол Марине, курортам Агиос Тихонас, в Гермасойю или Закаки и помогает с багажом.',
-          'Лимассол расположен посередине между аэропортами Ларнаки (67 км на восток) и Пафоса (63 км на запад), поэтому оба аэропортовых маршрута стоят одинаково — €75 днём (или €135 за обе стороны с учётом скидки 10% на возврат).',
+          'Лимассол расположен посередине между аэропортами Ларнаки (67 км на восток) и Пафоса (63 км на запад), поэтому оба аэропортовых маршрута стоят одинаково — €70 днём (или €135 за обе стороны с учётом скидки 10% на возврат).',
         ],
         boundariesNote:
           'Выгоднее туда-обратно: все 8 лимассольских направлений работают в обе стороны, а выбор опции «Туда и обратно» автоматически даёт скидку 10% на обратный путь.',
@@ -1064,7 +1064,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Частный седан из Лимассола (Фикс)',
-            cost: '€75 аэропорты / €75–€120 межгород',
+            cost: '€70 аэропорты / €70–€120 межгород',
             duration: '45–75 мин от подъезда до двери',
             pickup: 'Подача к дому, отелю или офису за 10 мин',
             nightRule: 'Фикс +€10 (23:00–07:00)',
@@ -1091,8 +1091,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'Наш офис расположен в центре The Oval, Krinou 3, Agios Athanasios, 4103 Limassol; обслуживаем все районы от Марины и Гермасойи до Агиос Тихонас и Закаки.',
           },
           {
-            q: 'Стоит ли дорога из Лимассола €75 в оба аэропорта — и в Ларнаку, и в Пафос?',
-            a: 'Да: в дневное время оба аэропортовых направления (LCA 67 км и PFO 63 км) стоят €75 за седан (+€10 с 23:00 до 07:00).',
+            q: 'Стоит ли дорога из Лимассола €70 в оба аэропорта — и в Ларнаку, и в Пафос?',
+            a: 'Да: в дневное время оба аэропортовых направления (LCA 67 км и PFO 63 км) стоят €70 за седан (+€10 с 23:00 до 07:00).',
           },
           {
             q: 'За сколько часов до вылета лучше выезжать из Лимассола?',
@@ -1100,26 +1100,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Выполняете ли вы междугородние поездки из Лимассола в Никосию, Пафос и Айя-Напу?',
-            a: 'Да: круглосуточно от двери до двери в Пафос (€75), Ларнаку (€75), Корал Бэй (€110), Пейю (€115), Айя-Напу (€115) и Никосию (€120).',
+            a: 'Да: круглосуточно от двери до двери в Пафос (€70), Ларнаку (€70), Корал Бэй (€110), Пейю (€115), Айя-Напу (€115) и Никосию (€120).',
           },
         ],
         siblingHeading: 'Хабы аэропортов Ларнака и Пафос',
         shortLabel: 'Лимассол (все направления)',
       },
       de: {
-        seoTitle: 'Limassol Transfer & Flughafentaxi 24/7 | LCA €75 · PFO €75',
+        seoTitle: 'Limassol Transfer & Flughafentaxi 24/7 | LCA €70 · PFO €70',
         metaDescription:
-          'Zentrale Basis in Limassol (The Oval, Krinou 3): Festpreis €75 nach Larnaka (LCA) & Paphos (PFO), Paphos Stadt €75, Larnaka €75, Ayia Napa €115 & Nikosia €120.',
+          'Zentrale Basis in Limassol (The Oval, Krinou 3): Festpreis €70 nach Larnaka (LCA) & Paphos (PFO), Paphos Stadt €70, Larnaka €70, Ayia Napa €115 & Nikosia €120.',
         breadcrumb: 'Limassol Transfers',
         badge: 'Basis Limassol · The Oval, Krinou 3',
         h1: 'Limassol Privattransfers & Flughafentaxi-Hub',
         subtitle:
-          'Direkt ab Agios Athanasios (Limassol): Festpreis €75 zu beiden Flughäfen (LCA & PFO) sowie nach Paphos (€75), Larnaka (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) und Nikosia (€120).',
+          'Direkt ab Agios Athanasios (Limassol): Festpreis €70 zu beiden Flughäfen (LCA & PFO) sowie nach Paphos (€70), Larnaka (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) und Nikosia (€120).',
         tableTitle: 'Alle aktiven Festpreis-Strecken ab Limassol',
         guideHeading: 'Abholung 10 Minuten vor Abfahrt an Hotels, Marina & Büros in Limassol',
         guideParagraphs: [
           'Von unserem Büro in The Oval, Krinou 3, Agios Athanasios erreichen unsere Fahrer Limassol Marina, Germasogeia, Agios Tychonas und Zakaki in wenigen Minuten und stehen 10 Minuten vor Abfahrt bereit.',
-          'Da Limassol genau zwischen Larnaka (67 km östlich) und Paphos (63 km westlich) liegt, kosten beide Flughafentransfers tagsüber einheitlich €75 (€135 gesamt mit 10 % Rückfahrtrabatt).',
+          'Da Limassol genau zwischen Larnaka (67 km östlich) und Paphos (63 km westlich) liegt, kosten beide Flughafentransfers tagsüber einheitlich €70 (€135 gesamt mit 10 % Rückfahrtrabatt).',
         ],
         boundariesNote:
           'Tipp: Alle 8 Strecken ab Limassol gelten in beide Richtungen — bei Buchung von Hin- und Rückfahrt sparen Sie automatisch 10 % auf die Rückfahrt.',
@@ -1127,7 +1127,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Privat-Limousine ab Limassol',
-            cost: '€75 Flughafen / €75–€120 Inselweit',
+            cost: '€70 Flughafen / €70–€120 Inselweit',
             duration: '45–75 Min. direkt',
             pickup: 'Abholung an Hotel, Marina oder Büro',
             nightRule: 'Pauschal +€10 (23:00–07:00)',
@@ -1154,8 +1154,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'The Oval, Krinou 3, Agios Athanasios, 4103 Limassol — mit schneller Anfahrt zu Marina, Altstadt, Germasogeia, Agios Tychonas und Zakaki.',
           },
           {
-            q: 'Kosten Transfers ab Limassol nach LCA und PFO wirklich jeweils €75?',
-            a: 'Ja, tagsüber gilt der Festpreis €75 sowohl für Larnaka (67 km) als auch für Paphos (63 km); nachts (23:00–07:00) kommen +€10 hinzu.',
+            q: 'Kosten Transfers ab Limassol nach LCA und PFO wirklich jeweils €70?',
+            a: 'Ja, tagsüber gilt der Festpreis €70 sowohl für Larnaka (67 km) als auch für Paphos (63 km); nachts (23:00–07:00) kommen +€10 hinzu.',
           },
           {
             q: 'Wann sollte ich in Limassol zum Flughafen abfahren?',
@@ -1163,26 +1163,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Fahren Sie ab Limassol auch nach Nikosia, Ayia Napa und Paphos?',
-            a: 'Ja: rund um die Uhr Tür-zu-Tür nach Paphos (€75), Larnaka (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) und Nikosia (€120).',
+            a: 'Ja: rund um die Uhr Tür-zu-Tür nach Paphos (€70), Larnaka (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) und Nikosia (€120).',
           },
         ],
         siblingHeading: 'Flughafen-Transfer-Hubs entdecken',
         shortLabel: 'Limassol Transfers',
       },
       pl: {
-        seoTitle: 'Transfery Limassol i Taxi na Lotniska 24/7 | LCA €75 · PFO €75',
+        seoTitle: 'Transfery Limassol i Taxi na Lotniska 24/7 | LCA €70 · PFO €70',
         metaDescription:
-          'Baza w Limassol (The Oval, Krinou 3): stałe ceny na lotnisko Larnaka €75, lotnisko Pafos €75, do Pafos €75, Larnaki €75, Ayia Napy €115 i Nikozji €120.',
+          'Baza w Limassol (The Oval, Krinou 3): stałe ceny na lotnisko Larnaka €70, lotnisko Pafos €70, do Pafos €70, Larnaki €70, Ayia Napy €115 i Nikozji €120.',
         breadcrumb: 'Transfery z Limassol',
         badge: 'Baza w Limassol · The Oval',
         h1: 'Transfery prywatne z Limassol i na lotniska 24/7',
         subtitle:
-          'Bezpośredni wyjazd z Agios Athanasios (Limassol): oba lotniska LCA i PFO po €75 oraz trasy międzymiastowe do Pafos (€75), Larnaki (€75), Coral Bay (€110), Peyi (€115), Ayia Napy (€115) i Nikozji (€120).',
+          'Bezpośredni wyjazd z Agios Athanasios (Limassol): oba lotniska LCA i PFO po €70 oraz trasy międzymiastowe do Pafos (€70), Larnaki (€70), Coral Bay (€110), Peyi (€115), Ayia Napy (€115) i Nikozji (€120).',
         tableTitle: 'Wszystkie aktywne trasy w stałej cenie z Limassol',
         guideHeading: 'Odbiór 10 minut przed czasem w hotelach, marinie i biurach Limassol',
         guideParagraphs: [
           'Z naszej bazy przy The Oval, Krinou 3, Agios Athanasios kierowcy w kilka minut docierają do Limassol Marina, Germasogeii, hoteli w Agios Tychonas i Zakaki — zawsze podjeżdżając 10 minut wcześniej.',
-          'Ponieważ Limassol leży w połowie drogi między Larnaką (67 km) a Pafos (63 km), przejazdy na oba lotniska kosztują tyle samo: €75 w dzień (lub €135 w obie strony z 10% zniżką na powrót).',
+          'Ponieważ Limassol leży w połowie drogi między Larnaką (67 km) a Pafos (63 km), przejazdy na oba lotniska kosztują tyle samo: €70 w dzień (lub €135 w obie strony z 10% zniżką na powrót).',
         ],
         boundariesNote:
           'Wskazówka: wszystkie 8 tras z Limassol działa w obie strony; wybierając wariant „W obie strony”, automatycznie zyskujesz 10% rabatu na powrót.',
@@ -1190,7 +1190,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Prywatny sedan z Limassol (Stała cena)',
-            cost: '€75 lotniska / €75–€120 miasta',
+            cost: '€70 lotniska / €70–€120 miasta',
             duration: '45–75 min spod drzwi do drzwi',
             pickup: 'Podjazd 10 min wcześniej pod adres',
             nightRule: 'Stałe +€10 (23:00–07:00)',
@@ -1217,8 +1217,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'Przy The Oval, Krinou 3, Agios Athanasios, 4103 Limassol — obsługujemy Marinę, Germasogeię, Agios Tychonas i Zakaki całą dobę.',
           },
           {
-            q: 'Czy wyjazd z Limassol kosztuje €75 zarówno na LCA, jak i na PFO?',
-            a: 'Tak, w dzień przejazdy na oba lotniska kosztują równo €75 za cały sedan (+€10 między 23:00 a 07:00).',
+            q: 'Czy wyjazd z Limassol kosztuje €70 zarówno na LCA, jak i na PFO?',
+            a: 'Tak, w dzień przejazdy na oba lotniska kosztują równo €70 za cały sedan (+€10 między 23:00 a 07:00).',
           },
           {
             q: 'Z jakim wyprzedzeniem zamówić odbiór z Limassol przed wylotem?',
@@ -1226,26 +1226,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Czy kursujecie z Limassol do Nikozji, Ayia Napy i Pafos?',
-            a: 'Tak: Pafos (€75), Larnaka (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) oraz Nikozja (€120) pod sam adres.',
+            a: 'Tak: Pafos (€70), Larnaka (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) oraz Nikozja (€120) pod sam adres.',
           },
         ],
         siblingHeading: 'Sprawdź huby lotnisk Larnaka i Pafos',
         shortLabel: 'Transfery Limassol',
       },
       fr: {
-        seoTitle: 'Transferts Limassol & Taxi Aéroports 24/7 | LCA 75 € · PFO 75 €',
+        seoTitle: 'Transferts Limassol & Taxi Aéroports 24/7 | LCA 70 € · PFO 70 €',
         metaDescription:
-          'Base à Limassol (The Oval, Krinou 3) : tarifs fixes Larnaca LCA (75 €), Paphos PFO (75 €), Paphos (75 €), Larnaca (75 €), Ayia Napa (115 €) & Nicosie (120 €).',
+          'Base à Limassol (The Oval, Krinou 3) : tarifs fixes Larnaca LCA (70 €), Paphos PFO (70 €), Paphos (70 €), Larnaca (70 €), Ayia Napa (115 €) & Nicosie (120 €).',
         breadcrumb: 'Transferts Limassol',
         badge: 'Base de Limassol · The Oval',
         h1: 'Transferts privés depuis Limassol & Aéroports 24/7',
         subtitle:
-          'Départ depuis Agios Athanasios (Limassol) : 75 € fixes vers les deux aéroports (LCA & PFO), plus trajets directs vers Paphos (75 €), Larnaca (75 €), Coral Bay (110 €), Peyia (115 €), Ayia Napa (115 €) et Nicosie (120 €).',
+          'Départ depuis Agios Athanasios (Limassol) : 70 € fixes vers les deux aéroports (LCA & PFO), plus trajets directs vers Paphos (70 €), Larnaca (70 €), Coral Bay (110 €), Peyia (115 €), Ayia Napa (115 €) et Nicosie (120 €).',
         tableTitle: 'Tous les trajets actifs à prix fixe au départ de Limassol',
         guideHeading: 'Prise en charge 10 min en avance devant hôtels, Marina et bureaux',
         guideParagraphs: [
           'Depuis notre bureau situé à The Oval, Krinou 3, Agios Athanasios, nos chauffeurs rejoignent en quelques minutes Limassol Marina, Germasogeia, Agios Tychonas et Zakaki, avec une arrivée 10 minutes avant l’horaire prévu.',
-          'Située à mi-distance entre Larnaca (67 km) et Paphos (63 km), Limassol bénéficie du même tarif unique de 75 € vers les deux aéroports (135 € aller-retour en journée avec −10 % sur le retour).',
+          'Située à mi-distance entre Larnaca (67 km) et Paphos (63 km), Limassol bénéficie du même tarif unique de 70 € vers les deux aéroports (135 € aller-retour en journée avec −10 % sur le retour).',
         ],
         boundariesNote:
           'Astuce aller-retour : nos 8 liaisons depuis Limassol fonctionnent dans les deux sens avec −10 % automatiques sur le trajet retour.',
@@ -1253,7 +1253,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berline privée depuis Limassol',
-            cost: '75 € aéroports / 75 €–120 € villes',
+            cost: '70 € aéroports / 70 €–120 € villes',
             duration: '45–75 min porte-à-porte',
             pickup: 'Devant hôtel, Marina ou bureau (10 min avant)',
             nightRule: 'Forfait +10 € (23h00–07h00)',
@@ -1280,8 +1280,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'À The Oval, Krinou 3, Agios Athanasios, 4103 Limassol, desservant 24h/24 la Marina, Germasogeia, Agios Tychonas et Zakaki.',
           },
           {
-            q: 'Le tarif depuis Limassol est-il de 75 € pour LCA et PFO ?',
-            a: 'Oui, en journée les deux transferts aéroport (Larnaca 67 km et Paphos 63 km) sont fixés à 75 € (+10 € la nuit entre 23h00 et 07h00).',
+            q: 'Le tarif depuis Limassol est-il de 70 € pour LCA et PFO ?',
+            a: 'Oui, en journée les deux transferts aéroport (Larnaca 67 km et Paphos 63 km) sont fixés à 70 € (+10 € la nuit entre 23h00 et 07h00).',
           },
           {
             q: 'Combien de temps avant mon vol dois-je partir de Limassol ?',
@@ -1289,26 +1289,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Assurez-vous aussi Nicosie, Ayia Napa et Paphos depuis Limassol ?',
-            a: 'Oui : Paphos (75 €), Larnaca (75 €), Coral Bay (110 €), Peyia (115 €), Ayia Napa (115 €) et Nicosie (120 €).',
+            a: 'Oui : Paphos (70 €), Larnaca (70 €), Coral Bay (110 €), Peyia (115 €), Ayia Napa (115 €) et Nicosie (120 €).',
           },
         ],
         siblingHeading: 'Voir les hubs aéroports Larnaca & Paphos',
         shortLabel: 'Transferts Limassol',
       },
       el: {
-        seoTitle: 'Μεταφορές Λεμεσός & Ταξί Αεροδρομίου 24/7 | LCA €75 · PFO €75',
+        seoTitle: 'Μεταφορές Λεμεσός & Ταξί Αεροδρομίου 24/7 | LCA €70 · PFO €70',
         metaDescription:
-          'Βάση στη Λεμεσό (The Oval, Krinou 3): σταθερές τιμές για Αεροδρόμιο Λάρνακας €75, Πάφου PFO €75, Πάφο €75, Λάρνακα €75, Αγία Νάπα €115 & Λευκωσία €120.',
+          'Βάση στη Λεμεσό (The Oval, Krinou 3): σταθερές τιμές για Αεροδρόμιο Λάρνακας €70, Πάφου PFO €70, Πάφο €70, Λάρνακα €70, Αγία Νάπα €115 & Λευκωσία €120.',
         breadcrumb: 'Μεταφορές Λεμεσός',
         badge: 'Έδρα Λεμεσού · The Oval',
         h1: 'Ιδιωτικές Μεταφορές & Ταξί Αεροδρομίου Λεμεσού',
         subtitle:
-          'Απευθείας από τον Άγιο Αθανάσιο (Λεμεσός): €75 προς τα δύο αεροδρόμια (LCA & PFO) και υπεραστικές μεταφορές σε Πάφο (€75), Λάρνακα (€75), Coral Bay (€110), Πέγεια (€115), Αγία Νάπα (€115) και Λευκωσία (€120).',
+          'Απευθείας από τον Άγιο Αθανάσιο (Λεμεσός): €70 προς τα δύο αεροδρόμια (LCA & PFO) και υπεραστικές μεταφορές σε Πάφο (€70), Λάρνακα (€70), Coral Bay (€110), Πέγεια (€115), Αγία Νάπα (€115) και Λευκωσία (€120).',
         tableTitle: 'Όλες οι ενεργές διαδρομές σταθερής τιμής από Λεμεσό',
         guideHeading: 'Άφιξη 10 λεπτά νωρίτερα σε ξενοδοχεία, Μαρίνα και γραφεία Λεμεσού',
         guideParagraphs: [
           'Με έδρα το The Oval, Krinou 3, Άγιος Αθανάσιος, 4103 Λεμεσός, οι οδηγοί μας φτάνουν άμεσα σε Μαρίνα Λεμεσού, Γερμασόγεια, Άγιο Τύχωνα και Ζακάκι, 10 λεπτά πριν από την ώρα αναχώρησης.',
-          'Επειδή η Λεμεσός απέχει σχεδόν εξίσου από τη Λάρνακα (67 χλμ) και την Πάφο (63 χλμ), και τα δύο αεροδρόμια κοστίζουν €75 την ημέρα (€135 μετ’ επιστροφής με έκπτωση 10% στην επιστροφή).',
+          'Επειδή η Λεμεσός απέχει σχεδόν εξίσου από τη Λάρνακα (67 χλμ) και την Πάφο (63 χλμ), και τα δύο αεροδρόμια κοστίζουν €70 την ημέρα (€135 μετ’ επιστροφής με έκπτωση 10% στην επιστροφή).',
         ],
         boundariesNote:
           'Συμβουλή επιστροφής: και οι 8 διαδρομές της Λεμεσού ισχύουν αμφίδρομα — επιλέξτε «Μετ’ επιστροφής» για αυτόματη έκπτωση 10% στην επιστροφή.',
@@ -1316,7 +1316,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Ιδιωτικό Sedan Λεμεσού (Σταθερό)',
-            cost: '€75 αεροδρόμια / €75–€120 πόλεις',
+            cost: '€70 αεροδρόμια / €70–€120 πόλεις',
             duration: '45–75 λεπτά πόρτα-πόρτα',
             pickup: 'Άφιξη 10 λεπτά νωρίτερα στη διεύθυνση',
             nightRule: 'Ενιαίο +€10 (23:00–07:00)',
@@ -1343,8 +1343,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'Στο The Oval, Krinou 3, Άγιος Αθανάσιος, 4103 Λεμεσός, καλύπτοντας 24/7 Μαρίνα, Γερμασόγεια, Άγιο Τύχωνα και Ζακάκι.',
           },
           {
-            q: 'Κοστίζει €75 από Λεμεσό τόσο προς Λάρνακα (LCA) όσο και προς Πάφο (PFO);',
-            a: 'Ναι, την ημέρα και τα δύο αεροδρόμια (LCA 67 χλμ, PFO 63 χλμ) κοστίζουν €75 (+€10 τη νύχτα 23:00–07:00).',
+            q: 'Κοστίζει €70 από Λεμεσό τόσο προς Λάρνακα (LCA) όσο και προς Πάφο (PFO);',
+            a: 'Ναι, την ημέρα και τα δύο αεροδρόμια (LCA 67 χλμ, PFO 63 χλμ) κοστίζουν €70 (+€10 τη νύχτα 23:00–07:00).',
           },
           {
             q: 'Πόση ώρα πριν την πτήση να κλείσω αναχώρηση από Λεμεσό;',
@@ -1352,26 +1352,26 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Καλύπτετε διαδρομές από Λεμεσό προς Λευκωσία, Αγία Νάπα και Πάφο;',
-            a: 'Ναι: Πάφος (€75), Λάρνακα (€75), Coral Bay (€110), Πέγεια (€115), Αγία Νάπα (€115) και Λευκωσία (€120).',
+            a: 'Ναι: Πάφος (€70), Λάρνακα (€70), Coral Bay (€110), Πέγεια (€115), Αγία Νάπα (€115) και Λευκωσία (€120).',
           },
         ],
         siblingHeading: 'Δείτε τους κόμβους αεροδρομίων LCA & PFO',
         shortLabel: 'Μεταφορές Λεμεσός',
       },
       it: {
-        seoTitle: 'Transfer Limassol & Taxi Aeroporti 24/7 | LCA €75 · PFO €75',
+        seoTitle: 'Transfer Limassol & Taxi Aeroporti 24/7 | LCA €70 · PFO €70',
         metaDescription:
-          'Sede operativa a Limassol (The Oval, Krinou 3): tariffe fisse Larnaca LCA €75, Paphos PFO €75, Paphos €75, Larnaca €75, Ayia Napa €115 & Nicosia €120.',
+          'Sede operativa a Limassol (The Oval, Krinou 3): tariffe fisse Larnaca LCA €70, Paphos PFO €70, Paphos €70, Larnaca €70, Ayia Napa €115 & Nicosia €120.',
         breadcrumb: 'Transfer Limassol',
         badge: 'Base di Limassol · The Oval',
         h1: 'Transfer privati e Taxi Aeroporti da Limassol 24/7',
         subtitle:
-          'In partenza da Agios Athanasios (Limassol): €75 fissi verso entrambi gli aeroporti (LCA e PFO) e collegamenti diretti per Paphos (€75), Larnaca (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) e Nicosia (€120).',
+          'In partenza da Agios Athanasios (Limassol): €70 fissi verso entrambi gli aeroporti (LCA e PFO) e collegamenti diretti per Paphos (€70), Larnaca (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) e Nicosia (€120).',
         tableTitle: 'Tutte le tratte attive a tariffa fissa da Limassol',
         guideHeading: 'Ritiro con 10 minuti d’anticipo presso hotel, Marina e uffici a Limassol',
         guideParagraphs: [
           'Dalla sede presso The Oval, Krinou 3, Agios Athanasios raggiungiamo rapidamente Limassol Marina, Germasogeia, Agios Tychonas e Zakaki arrivando con 10 minuti di anticipo rispetto all’orario concordato.',
-          'Trovandosi a metà strada fra Larnaca (67 km) e Paphos (63 km), Limassol gode della stessa tariffa fissa diurna di €75 verso entrambi gli aeroporti (€135 totali andata e ritorno con lo sconto del 10%).',
+          'Trovandosi a metà strada fra Larnaca (67 km) e Paphos (63 km), Limassol gode della stessa tariffa fissa diurna di €70 verso entrambi gli aeroporti (€135 totali andata e ritorno con lo sconto del 10%).',
         ],
         boundariesNote:
           'Consiglio sul rientro: tutte le 8 tratte di Limassol operano in entrambe le direzioni e applicano lo sconto automatico del 10% prenotando andata e ritorno.',
@@ -1379,7 +1379,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
         comparisonRows: [
           {
             option: 'Berlina privata da Limassol (Fisso)',
-            cost: '€75 aeroporti / €75–€120 intercity',
+            cost: '€70 aeroporti / €70–€120 intercity',
             duration: '45–75 min porta a porta',
             pickup: 'Ritiro sotto hotel, Marina o ufficio',
             nightRule: '+€10 fisso (23:00–07:00)',
@@ -1406,8 +1406,8 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
             a: 'Presso The Oval, Krinou 3, Agios Athanasios, 4103 Limassol, coprendo 24/7 Marina, Germasogeia, Agios Tychonas e Zakaki.',
           },
           {
-            q: 'Il prezzo da Limassol è davvero €75 sia per Larnaca (LCA) che per Paphos (PFO)?',
-            a: 'Sì, di giorno entrambi gli aeroporti (67 km LCA, 63 km PFO) costano €75 fissi a berlina (+€10 notturni dalle 23:00 alle 07:00).',
+            q: 'Il prezzo da Limassol è davvero €70 sia per Larnaca (LCA) che per Paphos (PFO)?',
+            a: 'Sì, di giorno entrambi gli aeroporti (67 km LCA, 63 km PFO) costano €70 fissi a berlina (+€10 notturni dalle 23:00 alle 07:00).',
           },
           {
             q: 'Quanto prima del volo conviene partire da Limassol?',
@@ -1415,7 +1415,7 @@ export const HUB_PAGES: Record<HubId, HubConfig> = {
           },
           {
             q: 'Collegate Limassol anche a Nicosia, Ayia Napa e Paphos?',
-            a: 'Sì: corse porta a porta 24/7 per Paphos (€75), Larnaca (€75), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) e Nicosia (€120).',
+            a: 'Sì: corse porta a porta 24/7 per Paphos (€70), Larnaca (€70), Coral Bay (€110), Peyia (€115), Ayia Napa (€115) e Nicosia (€120).',
           },
         ],
         siblingHeading: 'Esplora gli hub aeroportuali LCA e PFO',

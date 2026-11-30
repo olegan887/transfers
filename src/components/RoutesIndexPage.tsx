@@ -94,17 +94,17 @@ export default function RoutesIndexPage() {
                 {
                   view: 'hub-lca' as const,
                   label: (HUB_STRIP_LABELS[language] || HUB_STRIP_LABELS.en).lca,
-                  price: '€75–€180',
+                  price: '€70–€200',
                 },
                 {
                   view: 'hub-pfo' as const,
                   label: (HUB_STRIP_LABELS[language] || HUB_STRIP_LABELS.en).pfo,
-                  price: '€75–€190',
+                  price: '€70–€190',
                 },
                 {
                   view: 'hub-limassol' as const,
                   label: (HUB_STRIP_LABELS[language] || HUB_STRIP_LABELS.en).limassol,
-                  price: '€75–€120',
+                  price: '€70–€120',
                 },
               ]
             ).map((hub) => (
