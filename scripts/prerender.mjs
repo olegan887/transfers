@@ -192,6 +192,14 @@ function injectHeadTags(template, seo) {
     );
   }
 
+  if (seo.ogImage && /^https:\/\/cyprus-airport-transfer\.co\/images\/[^"]+\.webp$/i.test(seo.ogImage)) {
+    const localImgPath = seo.ogImage.replace('https://cyprus-airport-transfer.co', '');
+    html = html.replace(
+      '</head>',
+      `    <link rel="preload" as="image" href="${escapeHtmlAttr(localImgPath)}" fetchpriority="high" />\n  </head>`
+    );
+  }
+
   return html;
 }
 

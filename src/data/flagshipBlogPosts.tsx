@@ -1857,6 +1857,7 @@ export const flagshipBlogPosts = ALL_FLAGSHIP_DEFINITIONS.map((def) => {
     id: def.id,
     slug: def.slug,
     date: def.date,
+    updatedDate: '2026-11-30',
     image: def.image,
     isMultilingual: true,
     supportedLanguages: CORE_LANGUAGES,

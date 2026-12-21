@@ -18,6 +18,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: string;
     bylinePrefix: string;
     bylineTeam: string;
+    updatedLabel: string;
   }
 > = {
   en: {
@@ -27,6 +28,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Choose a direct route below to view fixed prices and book online:',
     bylinePrefix: 'Verified by',
     bylineTeam: 'Cyprus Airport Transfers Dispatch Team (Limassol)',
+    updatedLabel: 'Updated',
   },
   ru: {
     notFound: 'Статья не найдена',
@@ -35,6 +37,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Выберите популярный маршрут и зафиксируйте стоимость поездки онлайн:',
     bylinePrefix: 'Подготовлено:',
     bylineTeam: 'Диспетчерской службой Cyprus Airport Transfers (Лимассол)',
+    updatedLabel: 'Обновлено',
   },
   de: {
     notFound: 'Artikel nicht gefunden',
@@ -43,6 +46,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Wählen Sie eine direkte Strecke für Festpreise und Online-Buchung:',
     bylinePrefix: 'Geprüft von',
     bylineTeam: 'Cyprus Airport Transfers Dispo-Team (Limassol)',
+    updatedLabel: 'Aktualisiert',
   },
   pl: {
     notFound: 'Nie znaleziono artykułu',
@@ -51,6 +55,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Wybierz popularną trasę poniżej, aby zobaczyć cenę i zarezerwować online:',
     bylinePrefix: 'Sprawdzone przez',
     bylineTeam: 'Zespół dyspozytorów Cyprus Airport Transfers (Limassol)',
+    updatedLabel: 'Zaktualizowano',
   },
   fr: {
     notFound: 'Article introuvable',
@@ -59,6 +64,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Sélectionnez un trajet direct pour consulter le tarif fixe et réserver :',
     bylinePrefix: 'Rédigé et vérifié par',
     bylineTeam: 'Équipe Dispatch Cyprus Airport Transfers (Limassol)',
+    updatedLabel: 'Mis à jour',
   },
   el: {
     notFound: 'Το άρθρο δεν βρέθηκε',
@@ -67,6 +73,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Επιλέξτε μια απευθείας διαδρομή παρακάτω για τιμή και online κράτηση:',
     bylinePrefix: 'Επιμέλεια:',
     bylineTeam: 'Ομάδα Συντονισμού Cyprus Airport Transfers (Λεμεσός)',
+    updatedLabel: 'Ενημερώθηκε',
   },
   it: {
     notFound: 'Articolo non trovato',
@@ -75,6 +82,7 @@ const BLOG_UI_COPY: Record<
     routesSubtitle: 'Scegli una tratta diretta per visualizzare il prezzo fisso e prenotare online:',
     bylinePrefix: 'A cura di',
     bylineTeam: 'Team Operativo Cyprus Airport Transfers (Limassol)',
+    updatedLabel: 'Aggiornato',
   },
 };
 
@@ -283,6 +291,11 @@ export default function BlogPost({ slug }: BlogPostProps) {
             <span className="inline-flex items-center gap-2 tabular-nums">
               <Calendar className="w-4 h-4 text-black" />
               <time dateTime={post.date}>{post.date}</time>
+              {post.updatedDate && post.updatedDate !== post.date && (
+                <span className="text-xs font-bold text-gray-600">
+                  ({ui.updatedLabel}: <time dateTime={post.updatedDate}>{post.updatedDate}</time>)
+                </span>
+              )}
             </span>
             <span aria-hidden="true" className="text-gray-400">·</span>
             <span>

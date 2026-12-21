@@ -1051,7 +1051,7 @@ function buildPageSeo(
           description: meta?.description || postExcerpt,
           ...(meta?.keywords?.length ? { keywords: meta.keywords.join(', ') } : {}),
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updatedDate || post.date,
           image: postImage,
           inLanguage: activeLang,
           mainEntityOfPage: canonicalUrl,

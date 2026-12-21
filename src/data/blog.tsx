@@ -6,6 +6,7 @@ export interface BlogPost {
   id: string;
   slug: string;
   date: string;
+  updatedDate?: string;
   image: string;
   isMultilingual?: boolean;
   supportedLanguages?: Language[];
