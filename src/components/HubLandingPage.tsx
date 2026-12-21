@@ -11,7 +11,7 @@ interface HubLandingPageProps {
 }
 
 interface HubUiCopy {
-  from75: string;
+  from70: string;
   meetGreet: string;
   nightFlat: string;
   roundTrip: string;
@@ -31,7 +31,7 @@ interface HubUiCopy {
 
 const HUB_UI_COPY: Record<Language, HubUiCopy> = {
   en: {
-    from75: 'From €70 fixed',
+    from70: 'From €70 fixed',
     meetGreet: '24/7 Arrivals Meet & Greet',
     nightFlat: '+€10 flat night (23:00–07:00)',
     roundTrip: '−10% Round Trip',
@@ -49,7 +49,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'All 30 Cyprus Routes →',
   },
   ru: {
-    from75: 'От €70 фикс',
+    from70: 'От €70 фикс',
     meetGreet: 'Встреча с табличкой 24/7',
     nightFlat: '+€10 ночью (23:00–07:00)',
     roundTrip: '−10% туда-обратно',
@@ -67,7 +67,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Все 30 маршрутов Кипра →',
   },
   de: {
-    from75: 'Ab €70 Festpreis',
+    from70: 'Ab €70 Festpreis',
     meetGreet: '24/7 Empfang mit Schild',
     nightFlat: '+€10 pauschal nachts (23:00–07:00)',
     roundTrip: '−10 % Hin & Zurück',
@@ -85,7 +85,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Alle 30 Zypern-Strecken →',
   },
   pl: {
-    from75: 'Od €70 stała cena',
+    from70: 'Od €70 stała cena',
     meetGreet: 'Powitanie 24/7 na hali',
     nightFlat: '+€10 nocą (23:00–07:00)',
     roundTrip: '−10% w obie strony',
@@ -103,7 +103,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Wszystkie 30 tras Cypr →',
   },
   fr: {
-    from75: 'Dès 70 € fixes',
+    from70: 'Dès 70 € fixes',
     meetGreet: 'Accueil pancarte 24/7',
     nightFlat: '+10 € nuit (23h–07h)',
     roundTrip: '−10 % Aller-retour',
@@ -121,7 +121,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Les 30 trajets Chypre →',
   },
   el: {
-    from75: 'Από €70 σταθερά',
+    from70: 'Από €70 σταθερά',
     meetGreet: 'Υποδοχή 24/7 με ταμπέλα',
     nightFlat: '+€10 νύχτα (23:00–07:00)',
     roundTrip: '−10% Μετ’ επιστροφής',
@@ -139,7 +139,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
     viewAllRoutes: 'Όλες οι 30 διαδρομές →',
   },
   it: {
-    from75: 'Da €70 fissi',
+    from70: 'Da €70 fissi',
     meetGreet: 'Accoglienza 24/7',
     nightFlat: '+€10 notte (23:00–07:00)',
     roundTrip: '−10% Andata/Ritorno',
@@ -207,7 +207,7 @@ export default function HubLandingPage({ hubId }: HubLandingPageProps) {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm font-black uppercase">
               <div className="bg-yellow-400 border-2 border-black p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                {ui.from75}
+                {ui.from70}
               </div>
               <div className="bg-white border-2 border-black p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                 {ui.meetGreet}

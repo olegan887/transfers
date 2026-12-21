@@ -17,31 +17,31 @@ This document defines the exact operational scope, 30 active bidirectional trans
 | **Email** | `info@cyprus-airport-transfer.co` |
 | **Office Address** | The Oval, Krinou 3, Agios Athanasios, 4103 Limassol, Cyprus |
 | **Fleet** | Comfortable Sedans (Mercedes E-Class, Opel Insignia, Toyota Camry or similar, up to 4 pax & 3 bags) |
-| **Price Range** | €75 – €200 one way (+€10 night tariff 23:00–07:00; −10% round-trip discount) |
-| **Languages** | English (`/`), Russian (`/ru/`) |
+| **Price Range** | €70 – €200 one way (+€10 night tariff 23:00–07:00; −10% round-trip discount) |
+| **Languages** | English (`/`), Russian (`/ru/`), German (`/de/`), Polish (`/pl/`), French (`/fr/`), Greek (`/el/`), Italian (`/it/`) |
 
 ---
 
 ## Active Transfer Matrix (30 Bidirectional Routes — Fixed EUR Sedan Rates)
 
 ### 1. Larnaca Airport (LCA) Active Routes
-* **Larnaca Airport (LCA) ↔ Limassol**: €75 (~50 min)
+* **Larnaca Airport (LCA) ↔ Limassol**: €70 (~50 min)
 * **Larnaca Airport (LCA) ↔ Paphos City**: €135 (~90 min)
-* **Larnaca Airport (LCA) ↔ Paphos Airport (PFO)**: €140 (~85 min)
+* **Larnaca Airport (LCA) ↔ Paphos Airport (PFO)**: €135 (~85 min)
 * **Larnaca Airport (LCA) ↔ Coral Bay**: €150 (~100 min)
-* **Larnaca Airport (LCA) ↔ Peyia**: €155 (LCA → Peyia €155 / Peyia → LCA €160, ~105 min)
-* **Larnaca Airport (LCA) ↔ Polis Chrysochous**: €180 (LCA → Polis €180 / Polis → LCA €200, ~120 min)
+* **Larnaca Airport (LCA) ↔ Peyia**: €160 (~105 min)
+* **Larnaca Airport (LCA) ↔ Polis Chrysochous**: €200 (~120 min)
 
 ### 2. Paphos Airport (PFO) Active Routes
-* **Paphos Airport (PFO) ↔ Limassol**: €75 (~45 min)
+* **Paphos Airport (PFO) ↔ Limassol**: €70 (~45 min)
 * **Paphos Airport (PFO) ↔ Larnaca City**: €135 (~90 min)
 * **Paphos Airport (PFO) ↔ Nicosia**: €150 (~100 min)
 * **Paphos Airport (PFO) ↔ Ayia Napa**: €180 (~120 min)
 * **Paphos Airport (PFO) ↔ Protaras**: €190 (~130 min)
 
 ### 3. Limassol Intercity Active Routes
-* **Limassol ↔ Paphos City**: €75 (~45 min)
-* **Limassol ↔ Larnaca City**: €75 (~50 min)
+* **Limassol ↔ Paphos City**: €70 (~45 min)
+* **Limassol ↔ Larnaca City**: €70 (~50 min)
 * **Limassol ↔ Coral Bay**: €110 (~60 min)
 * **Limassol ↔ Peyia**: €115 (~65 min)
 * **Limassol ↔ Ayia Napa**: €115 (~75 min)

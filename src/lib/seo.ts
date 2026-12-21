@@ -90,7 +90,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Limassol, LCA & PFO)',
     orgDesc:
       'Fixed-price private transfers based in Limassol serving Larnaca Airport (LCA), Paphos Airport (PFO), and intercity Cyprus routes. 24/7 arrivals meet & greet and live flight tracking.',
-    homeTitle: 'Cyprus Transfers: Limassol, Larnaca (LCA) & Paphos (PFO) Airport Taxi 24/7',
+    homeTitle: 'Cyprus Airport Transfers: Larnaca, Paphos & Limassol | €70+',
     homeDesc:
       'Fixed-price private transfers based in Limassol: Larnaca Airport (LCA), Paphos Airport (PFO), Paphos, Nicosia, Ayia Napa & Protaras. From €70, 10% off return.',
     offerCatalogName: 'Cyprus Airport & Intercity Transfer Rates (Limassol, LCA & PFO)',
@@ -98,7 +98,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     routesIndexDesc:
       'All 30 active fixed-price transfer routes operated from Limassol: Larnaca Airport (LCA), Paphos Airport (PFO), Limassol, Paphos, Coral Bay, Nicosia, Ayia Napa, and Protaras.',
     routesIndexCollectionName: 'Cyprus Airport & Intercity Transfer Routes',
-    widgetTitle: 'Free Cyprus Airport Transfer Calculator Widget for Websites & Hotels',
+    widgetTitle: 'Free Cyprus Transfer Calculator Widget (LCA, PFO)',
     widgetDesc:
       'Embed a free instant Cyprus airport transfer fare calculator (LCA, PFO & Limassol) on your hotel, villa rental, or travel blog in 60 seconds.',
     widgetAppName: 'Cyprus Airport Transfer Fare Calculator Widget',
@@ -111,10 +111,10 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     blogListDesc:
       'Helpful Cyprus travel guides: getting from Larnaca (LCA) and Paphos (PFO) airports, fixed transfer rates, night arrival rules, and resort comparisons.',
     blogName: 'Cyprus Airport Transfers Blog',
-    aboutTitle: 'About Us | Limassol Base & Fleet Standards — Cyprus Airport Transfers',
+    aboutTitle: 'About Us | Limassol Base & Fleet — Cyprus Transfers',
     aboutDesc:
       'Learn about our Limassol dispatch office (The Oval, Krinou 3), licensed Mercedes/Opel/Toyota sedans, fixed EUR tariffs, 24/7 flight tracking, and 30 active Cyprus routes.',
-    contactTitle: 'Contact 24/7 Limassol Dispatch | WhatsApp, Phone & Booking Support',
+    contactTitle: 'Contact 24/7 Dispatch | Limassol & WhatsApp Support',
     contactDesc:
       'Contact Cyprus Airport Transfers 24/7 via WhatsApp (+357 96 867289), phone, or email for 5+ group quotes, child seats, flight changes, and Limassol pickup support.',
     privacyTitle: 'Privacy Policy & GDPR Notice | Cyprus Airport Transfers',
@@ -131,7 +131,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers — Лимассол, LCA и PFO',
     orgDesc:
       'Индивидуальные трансферы из Лимассола и аэропортов Ларнаки (LCA) и Пафоса (PFO) по всему Кипру по фиксированным ценам. Встреча с табличкой 24/7, бесплатное отслеживание рейсов.',
-    homeTitle: 'Трансфер на Кипре: Лимассол, аэропорты Ларнаки (LCA) и Пафоса (PFO) 24/7',
+    homeTitle: 'Трансфер на Кипре: Ларнака, Пафос и Лимассол от €70',
     homeDesc:
       'Индивидуальные трансферы с базой в Лимассоле: аэропорты Ларнака (LCA) и Пафос (PFO), Пафос, Никосия, Айя-Напа и Протарас. Фиксированные цены от €70, -10% обратно.',
     offerCatalogName: 'Тарифы на трансфер по Кипру (Лимассол, LCA и PFO)',
@@ -143,15 +143,15 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     widgetDesc:
       'Установите бесплатный онлайн-калькулятор цен такси из аэропортов Ларнаки (LCA) и Пафоса (PFO) на сайт отеля, виллы или блога о Кипре за 1 минуту.',
     widgetAppName: 'Виджет расчёта стоимости трансфера по Кипру',
-    embedTitle: 'Калькулятор трансфера по Кипру (Виджет) | Cyprus Airport Transfers',
+    embedTitle: 'Калькулятор трансфера по Кипру (Виджет)',
     embedDesc: 'Мгновенный расчёт фиксированной стоимости трансфера из аэропортов LCA и PFO.',
     successTitle: 'Бронирование подтверждено | Cyprus Airport Transfers',
     successDesc: 'Статус и подтверждение вашего бронирования трансфера из аэропортов Кипра.',
-    blogListTitle: 'Блог о путешествиях и трансферах на Кипре | Cyprus Airport Transfers',
+    blogListTitle: 'Блог о трансферах на Кипре | Гиды LCA и PFO',
     blogListDesc:
       'Полезные гиды для туристов на Кипре: как добраться из аэропортов Ларнака и Пафос, ночной тариф, межгородские маршруты и сравнение с такси.',
     blogName: 'Блог Cyprus Airport Transfers',
-    aboutTitle: 'О компании | База в Лимассоле и автопарк — Cyprus Airport Transfers',
+    aboutTitle: 'О компании | База в Лимассоле и автопарк',
     aboutDesc:
       'Информация о диспетчерской службе в Лимассоле (The Oval, Krinou 3), автопарке седанов, фиксированных тарифах от €70, отслеживании рейсов 24/7 и 30 маршрутах по Кипру.',
     contactTitle: 'Контакты 24/7 | WhatsApp, телефон и диспетчерская в Лимассоле',
@@ -171,7 +171,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Limassol, LCA & PFO)',
     orgDesc:
       'Private Flughafentransfers zum Festpreis ab Limassol zu den Flughäfen Larnaka (LCA) und Paphos (PFO) sowie inselweit auf Zypern. 24/7 Empfang mit Namensschild und Flugverfolgung.',
-    homeTitle: 'Zypern Transfer: Limassol, Flughafen Larnaka (LCA) & Paphos (PFO) 24/7',
+    homeTitle: 'Zypern Flughafentransfer: Larnaka, Paphos & Limassol €70+',
     homeDesc:
       'Private Festpreis-Transfers ab Limassol: Flughafen Larnaka (LCA), Paphos (PFO), Nikosia, Ayia Napa & Protaras. Ab €70, 10 % Rabatt auf Rückfahrt.',
     offerCatalogName: 'Zypern Transferpreise & Strecken (Limassol, LCA & PFO)',
@@ -211,7 +211,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Limassol, LCA i PFO)',
     orgDesc:
       'Prywatne transfery w stałej cenie z bazy w Limassol na lotniska Larnaka (LCA) i Pafos (PFO) oraz trasy międzymiastowe na Cyprze. Powitanie 24/7 i śledzenie lotu.',
-    homeTitle: 'Transfery Cypr: Limassol, Lotnisko Larnaka (LCA) i Pafos (PFO) 24/7',
+    homeTitle: 'Transfer lotniskowy Cypr: Larnaka, Pafos & Limassol €70+',
     homeDesc:
       'Prywatne transfery ze stałą ceną z Limassol: Lotnisko Larnaka (LCA), Pafos (PFO), Nikozja, Ayia Napa i Protaras. Od €70, -10% na powrót.',
     offerCatalogName: 'Cennik transferów na Cyprze (Limassol, LCA i PFO)',
@@ -219,7 +219,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     routesIndexDesc:
       'Wszystkie 30 aktywnych tras ze stałą ceną z bazy w Limassol: Lotnisko Larnaka (LCA), Pafos (PFO), Coral Bay, Nikozja, Ayia Napa i Protaras.',
     routesIndexCollectionName: 'Wszystkie trasy transferowe na Cyprze',
-    widgetTitle: 'Darmowy widżet kalkulatora transferów na Cyprze dla hoteli i blogów',
+    widgetTitle: 'Darmowy widżet kalkulatora transferów Cypr (LCA, PFO)',
     widgetDesc:
       'Osadź bezpłatny kalkulator stałych cen taxi z lotnisk Larnaka (LCA) i Pafos (PFO) na stronie hotelu, willi lub blogu w 60 sekund.',
     widgetAppName: 'Widżet kalkulatora transferów Cypr',
@@ -251,15 +251,15 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Limassol, LCA & PFO)',
     orgDesc:
       'Transferts privés à tarif fixe basés à Limassol desservant les aéroports de Larnaca (LCA), Paphos (PFO) et toute l’île de Chypre. Accueil 24/7 avec suivi de vol.',
-    homeTitle: 'Transfert Chypre : Limassol, Aéroport Larnaca (LCA) & Paphos (PFO) 24/7',
+    homeTitle: 'Transfert Chypre : Larnaca, Paphos & Limassol dès 70 €',
     homeDesc:
       'Transferts privés à prix fixe depuis Limassol : Aéroport Larnaca (LCA), Paphos (PFO), Nicosie, Ayia Napa & Protaras. Dès €70, −10 % aller-retour.',
     offerCatalogName: 'Tarifs transferts aéroport Chypre (Limassol, LCA & PFO)',
-    routesIndexTitle: 'Tous les trajets & tarifs de transfert à Chypre (LCA, PFO, Limassol)',
+    routesIndexTitle: '30 trajets & tarifs de transfert Chypre (LCA, PFO)',
     routesIndexDesc:
       'Les 30 itinéraires actifs à prix fixe opérés depuis Limassol : Larnaca (LCA), Paphos (PFO), Coral Bay, Nicosie, Ayia Napa et Protaras.',
     routesIndexCollectionName: 'Tous les itinéraires de transfert à Chypre',
-    widgetTitle: 'Widget calculateur de transfert Chypre gratuit pour hôtels & sites',
+    widgetTitle: 'Widget calculateur transfert Chypre gratuit (LCA, PFO)',
     widgetDesc:
       'Intégrez un calculateur de tarifs fixes Larnaca (LCA), Paphos (PFO) et Limassol sur votre site d’hôtel, villa ou blog voyage en 60 secondes.',
     widgetAppName: 'Widget Calculateur Transfert Chypre',
@@ -267,7 +267,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     embedDesc: 'Calculateur de tarif fixe immédiat depuis LCA, PFO et Limassol.',
     successTitle: 'Réservation confirmée | Cyprus Airport Transfers',
     successDesc: 'Détails et confirmation de votre transfert aéroport à Chypre.',
-    blogListTitle: 'Blog Transferts Chypre & Guides Aéroports Larnaca (LCA) / Paphos (PFO)',
+    blogListTitle: 'Blog Transferts Chypre | Guides Aéroports LCA & PFO',
     blogListDesc:
       'Guides pratiques pour vos arrivées à Chypre : tarifs fixes depuis Larnaca (LCA) et Paphos (PFO) vers Limassol, Ayia Napa, Protaras et transferts de nuit.',
     blogName: 'Blog Cyprus Airport Transfers (FR)',
@@ -291,11 +291,11 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Λεμεσός, LCA & PFO)',
     orgDesc:
       'Ιδιωτικές μεταφορές σταθερής τιμής με βάση τη Λεμεσό για τα αεροδρόμια Λάρνακας (LCA) και Πάφου (PFO) και όλη την Κύπρο. Υποδοχή 24/7 και παρακολούθηση πτήσης.',
-    homeTitle: 'Μεταφορές Κύπρος: Λεμεσός, Αεροδρόμιο Λάρνακας (LCA) & Πάφου (PFO) 24/7',
+    homeTitle: 'Μεταφορές Κύπρος: Λάρνακα, Πάφος & Λεμεσός από €70',
     homeDesc:
       'Ιδιωτικά ταξί σταθερής τιμής από Λεμεσό: Αεροδρόμιο Λάρνακας (LCA), Πάφος (PFO), Λευκωσία, Αγία Νάπα & Πρωταράς. Από €70, −10% μετ’ επιστροφής.',
     offerCatalogName: 'Τιμοκατάλογος μεταφορών Κύπρου (Λεμεσός, LCA & PFO)',
-    routesIndexTitle: 'Όλες οι διαδρομές & τιμές μεταφοράς στην Κύπρο (LCA, PFO, Λεμεσός)',
+    routesIndexTitle: '30 διαδρομές & τιμές μεταφοράς στην Κύπρο (LCA, PFO)',
     routesIndexDesc:
       'Και οι 30 ενεργές διαδρομές σταθερής τιμής από τη βάση μας στη Λεμεσό: Λάρνακα (LCA), Πάφος (PFO), Κόλπος Κοραλλιών, Λευκωσία, Αγία Νάπα και Πρωταράς.',
     routesIndexCollectionName: 'Όλες οι διαδρομές μεταφοράς στην Κύπρο',
@@ -307,11 +307,11 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     embedDesc: 'Άμεσος υπολογισμός σταθερής τιμής από Λάρνακα (LCA), Πάφο (PFO) και Λεμεσό.',
     successTitle: 'Η κράτηση επιβεβαιώθηκε | Cyprus Airport Transfers',
     successDesc: 'Επιβεβαίωση και στοιχεία της κράτησής σας στην Κύπρο.',
-    blogListTitle: 'Οδηγοί Μεταφορών Κύπρου & Αεροδρομίων Λάρνακας (LCA) / Πάφου (PFO)',
+    blogListTitle: 'Οδηγοί Μεταφορών Κύπρου | Αεροδρόμια LCA & PFO',
     blogListDesc:
       'Χρήσιμοι οδηγοί για Κύπρο: σταθερές τιμές από LCA και PFO προς Λεμεσό, Αγία Νάπα, Πρωταρά, Λευκωσία και κανόνες νυχτερινών αφίξεων.',
     blogName: 'Blog Cyprus Airport Transfers (EL)',
-    aboutTitle: 'Σχετικά με εμάς | Βάση Λεμεσού & Στόλος — Cyprus Airport Transfers',
+    aboutTitle: 'Σχετικά με εμάς | Βάση Λεμεσού & Στόλος',
     aboutDesc:
       'Γνωρίστε το γραφείο μας στη Λεμεσό (The Oval, Krinou 3), τον στόλο sedan, τις σταθερές χρεώσεις σε EUR, την παρακολούθηση πτήσεων 24/7 και τις 30 διαδρομές μας.',
     contactTitle: 'Επικοινωνία 24/7 | WhatsApp, τηλέφωνο & βάση Λεμεσού',
@@ -331,7 +331,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     orgName: 'Cyprus Airport Transfers (Limassol, LCA & PFO)',
     orgDesc:
       'Transfer privati a tariffa fissa con base a Limassol per gli aeroporti di Larnaca (LCA), Paphos (PFO) e tutta Cipro. Accoglienza 24/7 con monitoraggio del volo.',
-    homeTitle: 'Transfer Cipro: Limassol, Aeroporto Larnaca (LCA) & Paphos (PFO) 24/7',
+    homeTitle: 'Transfer Cipro: Larnaca, Paphos e Limassol da €70',
     homeDesc:
       'Transfer privati a prezzo fisso da Limassol: Aeroporto Larnaca (LCA), Paphos (PFO), Nicosia, Ayia Napa & Protaras. Da €70, −10% sul ritorno.',
     offerCatalogName: 'Tariffe transfer aeroportuali Cipro (Limassol, LCA & PFO)',
@@ -347,7 +347,7 @@ const SEO_COPY: Record<Language, LocalizedSeoCopy> = {
     embedDesc: 'Calcolo immediato della tariffa fissa da LCA, PFO e Limassol.',
     successTitle: 'Prenotazione confermata | Cyprus Airport Transfers',
     successDesc: 'Conferma e dettagli della tua prenotazione transfer a Cipro.',
-    blogListTitle: 'Blog Transfer Cipro & Guide Aeroporti Larnaca (LCA) e Paphos (PFO)',
+    blogListTitle: 'Blog Transfer Cipro | Guide Aeroporti LCA e PFO',
     blogListDesc:
       'Guide pratiche per Cipro: tariffe fisse da Larnaca (LCA) e Paphos (PFO) a Limassol, Ayia Napa, Protaras, Nicosia e regole per arrivi notturni.',
     blogName: 'Blog Cyprus Airport Transfers (IT)',
@@ -624,6 +624,7 @@ function buildPageSeo(
                 priceCurrency: 'EUR',
                 availability: 'https://schema.org/InStock',
                 url: canonicalUrl,
+                description: trans.booking.nightTariffNotice,
               },
             },
             {
@@ -786,7 +787,19 @@ function buildPageSeo(
           {
             '@type': 'CollectionPage',
             name: copy.routesIndexCollectionName,
+            description: copy.routesIndexDesc,
             url: canonicalUrl,
+            mainEntity: {
+              '@type': 'OfferCatalog',
+              name: copy.offerCatalogName,
+              itemListElement: airportRoutes.map((route) => ({
+                '@type': 'Offer',
+                name: getRouteContentForLanguage(route, lang).h1,
+                price: String(route.basePrice),
+                priceCurrency: 'EUR',
+                url: `${SITE_URL}${buildLocalizedPath('route', lang, route.slug)}`,
+              })),
+            },
           },
           {
             '@type': 'BreadcrumbList',

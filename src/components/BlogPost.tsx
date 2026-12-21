@@ -78,6 +78,143 @@ const BLOG_UI_COPY: Record<
   },
 };
 
+const DEFAULT_RELATED_ROUTE_SLUGS = [
+  'larnaca-airport-to-limassol',
+  'paphos-airport-to-limassol',
+  'larnaca-airport-to-paphos',
+  'paphos-airport-to-ayia-napa',
+];
+
+const POST_RELATED_ROUTE_SLUGS: Record<string, string[]> = {
+  'larnaca-paphos-airport-to-limassol-transfer-guide': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'limassol-to-paphos',
+    'limassol-to-larnaca-city',
+  ],
+  'paphos-airport-to-ayia-napa-protaras-nicosia-transfer': [
+    'paphos-airport-to-ayia-napa',
+    'paphos-airport-to-protaras',
+    'paphos-airport-to-nicosia',
+    'paphos-airport-to-larnaca-city',
+  ],
+  'cyprus-night-airport-transfer-flight-delays-guide': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-paphos-airport',
+    'larnaca-airport-to-paphos',
+  ],
+  'cyprus-taxi-transfer-prices-2026-guide': DEFAULT_RELATED_ROUTE_SLUGS,
+  'larnaca-vs-paphos-airport-which-to-choose': [
+    'larnaca-airport-to-paphos-airport',
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'paphos-airport-to-protaras',
+  ],
+  'cyprus-airport-transfer-with-kids-luggage-guide': [
+    'larnaca-airport-to-coral-bay',
+    'larnaca-city-to-peyia',
+    'paphos-airport-to-ayia-napa',
+    'paphos-airport-to-protaras',
+  ],
+  'larnaca-airport-to-paphos-transfer': [
+    'larnaca-airport-to-paphos',
+    'larnaca-airport-to-paphos-airport',
+    'larnaca-city-to-paphos',
+    'larnaca-airport-to-coral-bay',
+  ],
+  'top-5-places-to-visit-in-paphos': [
+    'larnaca-airport-to-paphos',
+    'limassol-to-paphos',
+    'larnaca-airport-to-coral-bay',
+    'larnaca-airport-to-polis',
+  ],
+  'private-transfer-vs-taxi-cyprus': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-paphos',
+    'limassol-to-nicosia',
+  ],
+  'cyprus-travel-guide-best-time-to-visit': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'limassol-to-ayia-napa',
+    'larnaca-city-to-polis',
+  ],
+  'how-to-choose-airport-transfer-cyprus': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'paphos-airport-to-larnaca-city',
+    'larnaca-airport-to-polis',
+  ],
+  'top-things-to-do-in-limassol': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'limassol-to-nicosia',
+    'limassol-to-ayia-napa',
+  ],
+  'best-beaches-in-ayia-napa': [
+    'limassol-to-ayia-napa',
+    'paphos-airport-to-ayia-napa',
+    'ayia-napa-to-paphos',
+    'peyia-to-protaras',
+  ],
+  'cyprus-traditional-food-guide': [
+    'limassol-to-paphos',
+    'limassol-to-nicosia',
+    'nicosia-to-paphos',
+    'peyia-to-nicosia',
+  ],
+  'traveling-to-cyprus-with-kids': [
+    'larnaca-airport-to-coral-bay',
+    'paphos-airport-to-ayia-napa',
+    'limassol-to-coral-bay',
+    'limassol-to-peyia',
+  ],
+  'what-to-see-in-larnaca': [
+    'limassol-to-larnaca-city',
+    'paphos-airport-to-larnaca-city',
+    'larnaca-city-to-paphos',
+    'larnaca-city-to-coral-bay',
+  ],
+  'troodos-mountains-guide': [
+    'limassol-to-nicosia',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-limassol',
+    'nicosia-to-paphos',
+  ],
+  'coral-bay-paphos-guide': [
+    'larnaca-airport-to-coral-bay',
+    'limassol-to-coral-bay',
+    'coral-bay-to-nicosia',
+    'coral-bay-to-protaras',
+  ],
+  'cyprus-visa-entry-requirements': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-paphos',
+    'paphos-airport-to-nicosia',
+  ],
+  'best-luxury-hotels-cyprus': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-peyia',
+    'protaras-to-paphos',
+  ],
+  'taxi-costs-in-cyprus': [
+    'larnaca-airport-to-limassol',
+    'paphos-airport-to-limassol',
+    'larnaca-airport-to-paphos',
+    'paphos-airport-to-protaras',
+  ],
+  'larnaca-to-ayia-napa-taxi-vs-bus': [
+    'limassol-to-ayia-napa',
+    'paphos-airport-to-ayia-napa',
+    'ayia-napa-to-paphos',
+    'peyia-to-ayia-napa',
+  ],
+};
+
 export default function BlogPost({ slug }: BlogPostProps) {
   const { language, t } = useLanguage();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -230,15 +367,9 @@ export default function BlogPost({ slug }: BlogPostProps) {
           <h2 className="text-xl font-black text-black uppercase mb-3">{ui.routesTitle}</h2>
           <p className="text-sm font-bold text-black mb-4">{ui.routesSubtitle}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {airportRoutes
-              .filter((r) =>
-                [
-                  'larnaca-airport-to-limassol',
-                  'paphos-airport-to-limassol',
-                  'larnaca-airport-to-paphos',
-                  'paphos-airport-to-ayia-napa',
-                ].includes(r.slug)
-              )
+            {(POST_RELATED_ROUTE_SLUGS[post.slug] || DEFAULT_RELATED_ROUTE_SLUGS)
+              .map((routeSlug) => airportRoutes.find((r) => r.slug === routeSlug))
+              .filter((r): r is NonNullable<typeof r> => Boolean(r))
               .map((r) => (
                 <a
                   key={r.slug}
