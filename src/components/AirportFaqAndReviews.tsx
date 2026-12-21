@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Star, ArrowRight } from 'lucide-react';
+import { ChevronDown, Star, ArrowRight, Moon } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { globalAirportFaqs, passengerReviews } from '../data/seoContent';
 import { airportRoutes, getRouteContentForLanguage } from '../data/routes';
@@ -115,7 +115,7 @@ export default function AirportFaqAndReviews() {
 
           {/* Clean Internal Links to All 30 Active Route Pages */}
           <div className="mt-14 bg-white border-4 border-black p-6 md:p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <h3 className="text-xl font-black text-black uppercase tracking-tight">
                 {t('reviewsSection.all30Title')}
               </h3>
@@ -125,6 +125,10 @@ export default function AirportFaqAndReviews() {
               >
                 {t('reviewsSection.filterByDir')}
               </a>
+            </div>
+            <div className="mb-5 inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 border-2 border-black text-xs sm:text-sm font-bold text-black">
+              <Moon className="w-4 h-4 shrink-0 text-black" />
+              <span>{t('booking.nightTariffNotice')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {airportRoutes.map((route) => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Moon } from 'lucide-react';
 import { locations, getRouteTime, DEFAULT_FEATURED_ROUTES } from '../data/pricing';
 import { airportRoutes } from '../data/routes';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -80,6 +80,10 @@ export default function Destinations() {
           <p className="text-base md:text-lg text-black font-bold mt-2">
             {t('destinations.subtitle')}
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-xs sm:text-sm font-bold text-black">
+            <Moon className="w-4 h-4 shrink-0 text-black" />
+            <span>{t('booking.nightTariffNotice')}</span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">

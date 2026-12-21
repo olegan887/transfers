@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, MapPin, Plane } from 'lucide-react';
+import { ArrowRight, MapPin, Plane, Moon } from 'lucide-react';
 import { airportRoutes, getRouteContentForLanguage, RouteCategory } from '../data/routes';
 import { useLanguage } from '../i18n/LanguageContext';
 import { buildLocalizedPath, Language } from '../lib/routing';
@@ -81,6 +81,10 @@ export default function RoutesIndexPage() {
           <p className="text-base sm:text-lg text-gray-800 font-medium">
             {t('routesPage.subtitle')}
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 bg-amber-50 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-xs sm:text-sm font-bold text-black">
+            <Moon className="w-4 h-4 shrink-0 text-black" />
+            <span>{t('booking.nightTariffNotice')}</span>
+          </div>
         </div>
 
         {/* 3 Commercial Hub Cards */}

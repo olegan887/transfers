@@ -170,9 +170,15 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
           </div>
         </div>
 
-        <div className="mb-6 p-3.5 bg-yellow-100 border-2 border-black text-black font-bold text-sm flex items-start gap-3">
-          <Clock className="w-5 h-5 shrink-0 text-black mt-0.5" />
-          <p>{t('booking.notice24h')}</p>
+        <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="p-3.5 bg-yellow-100 border-2 border-black text-black font-bold text-sm flex items-start gap-3">
+            <Clock className="w-5 h-5 shrink-0 text-black mt-0.5" />
+            <p>{t('booking.notice24h')}</p>
+          </div>
+          <div className="p-3.5 bg-amber-50 border-2 border-black text-black font-bold text-sm flex items-start gap-3">
+            <Moon className="w-5 h-5 shrink-0 text-black mt-0.5" />
+            <p>{t('booking.nightTariffNotice')}</p>
+          </div>
         </div>
 
         <form onSubmit={handleSearch} onInvalid={handleInvalid} className="grid grid-cols-1 md:grid-cols-5 gap-4">

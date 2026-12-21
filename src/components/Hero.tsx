@@ -1,7 +1,7 @@
 import React from 'react';
 import BookingWidget from './BookingWidget';
 import { useLanguage } from '../i18n/LanguageContext';
-import { Star, ShieldCheck, Clock } from 'lucide-react';
+import { Star, ShieldCheck, Clock, Moon } from 'lucide-react';
 
 interface HeroProps {
   defaultFrom?: string;
@@ -23,6 +23,10 @@ export default function Hero({ defaultFrom = '', defaultTo = '' }: HeroProps) {
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
               <ShieldCheck className="w-4 h-4 text-black" />
               {t('hero.badgeFixed')}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+              <Moon className="w-4 h-4 text-black" />
+              {t('booking.nightTariffBadge')}
             </span>
           </div>
 

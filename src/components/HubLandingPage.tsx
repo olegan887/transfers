@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, Clock, MapPin, Plane, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ChevronDown, Clock, MapPin, Moon, Plane, ShieldCheck } from 'lucide-react';
 import { getHubConfig, getHubLocalized, HubId } from '../data/hubPages';
 import { getAirportRouteBySlug, getRouteContentForLanguage } from '../data/routes';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -69,7 +69,7 @@ const HUB_UI_COPY: Record<Language, HubUiCopy> = {
   de: {
     from75: 'Ab €70 Festpreis',
     meetGreet: '24/7 Empfang mit Schild',
-    nightFlat: '+€10 pauschal nachts',
+    nightFlat: '+€10 pauschal nachts (23:00–07:00)',
     roundTrip: '−10 % Hin & Zurück',
     colRoute: 'Direktstrecke',
     colOneWay: 'Einfach',
@@ -275,6 +275,10 @@ export default function HubLandingPage({ hubId }: HubLandingPageProps) {
               </tbody>
             </table>
           </div>
+          <p className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-xs sm:text-sm font-bold text-black">
+            <Moon className="w-4 h-4 shrink-0 text-black" />
+            <span>{t('booking.nightTariffNotice')}</span>
+          </p>
         </div>
       </section>
 
