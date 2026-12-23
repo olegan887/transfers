@@ -490,6 +490,22 @@ function buildPageSeo(
   const trans = getLoadedTranslation(lang);
   const localeAndFeed = buildLocaleAndFeedMeta(lang, alternates);
 
+  if (view === 'map-sandbox') {
+    return {
+      lang,
+      title: 'Private Map Sandbox',
+      description: '',
+      canonicalUrl: '',
+      alternates: {},
+      xDefaultUrl: '',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ...buildLocaleAndFeedMeta(lang, {}),
+      robots: 'noindex, nofollow, noarchive',
+      jsonLd: null,
+    };
+  }
+
   if (view === 'not-found') {
     return {
       lang,

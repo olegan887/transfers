@@ -27,6 +27,7 @@ const LegalPage = lazy(() => import('./components/LegalPage'));
 const WidgetBuilderPage = lazy(() => import('./components/WidgetBuilderPage'));
 const EmbedCalculator = lazy(() => import('./components/EmbedCalculator'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+const MapTestPage = lazy(() => import('./components/MapTestPage'));
 const ExitIntentPopup = lazy(() => import('./components/ExitIntentPopup'));
 
 interface AppProps {
@@ -141,6 +142,13 @@ function AppContent({ initialPath, initialSearch }: AppProps) {
   }
 
   const renderContent = () => {
+    if (parsed.view === 'map-sandbox') {
+      return (
+        <Suspense fallback={<div className="min-h-[60vh] bg-white" />}>
+          <MapTestPage />
+        </Suspense>
+      );
+    }
     if (parsed.view === 'widget') {
       return (
         <Suspense fallback={<div className="min-h-[60vh] bg-white" />}>

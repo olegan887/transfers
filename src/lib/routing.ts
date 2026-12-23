@@ -64,7 +64,10 @@ export type RouteView =
   | 'widget'
   | 'embed'
   | 'success'
+  | 'map-sandbox'
   | 'not-found';
+
+export const SECRET_MAP_SANDBOX_SLUG = 'sandbox-map-7k9x2m';
 
 export interface ParsedRoute {
   lang: Language;
@@ -120,6 +123,18 @@ export function parseRoute(pathname: string, search = ''): ParsedRoute {
 
   if (hasSuccess) {
     return { lang: detectedLang, view: 'success', cleanPath: `${prefix}/success/` };
+  }
+
+  const isMapSandbox =
+    params.has(SECRET_MAP_SANDBOX_SLUG) ||
+    subPath === `/${SECRET_MAP_SANDBOX_SLUG}`;
+
+  if (isMapSandbox) {
+    return {
+      lang: detectedLang,
+      view: 'map-sandbox',
+      cleanPath: `${prefix}/${SECRET_MAP_SANDBOX_SLUG}/`,
+    };
   }
 
   if (subPath === '/widget') {
@@ -256,6 +271,8 @@ export function buildLocalizedPath(view: RouteView, lang: Language, slug?: strin
       return `${prefix}/embed/`;
     case 'success':
       return `${prefix}/success/`;
+    case 'map-sandbox':
+      return `${prefix}/?${SECRET_MAP_SANDBOX_SLUG}`;
   }
 }
 
@@ -269,6 +286,7 @@ export function getAlternatePaths(
     parsed.view === 'not-found' ||
     parsed.view === 'embed' ||
     parsed.view === 'success' ||
+    parsed.view === 'map-sandbox' ||
     (parsed.view === 'blog-post' && isNoindexBlogSlug(parsed.slug))
   ) {
     return {};
