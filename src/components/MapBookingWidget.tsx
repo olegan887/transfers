@@ -55,7 +55,6 @@ export default function MapBookingWidget({
 
   const [isCalculating, setIsCalculating] = useState(false);
   const [evaluation, setEvaluation] = useState<RouteEvaluationResult | null>(null);
-  const [directionsResult, setDirectionsResult] = useState<any>(null);
   const [routePolyline, setRoutePolyline] = useState<[number, number][] | null>(null);
   const [showResults, setShowResults] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -87,66 +86,74 @@ export default function MapBookingWidget({
 
   useEffect(() => {
     const win = window as any;
-    if (!showResults || !evaluation?.available || !previewMapRef.current) {
+    if (
+      !showResults ||
+      !evaluation?.available ||
+      !previewMapRef.current ||
+      !routePolyline ||
+      routePolyline.length < 2
+    ) {
       return;
     }
 
-    // Google Maps DirectionsRenderer preview
-    if (mapsReady && directionsResult && win?.google?.maps) {
+    // Google Maps Polyline preview (works with Routes API New!)
+    if (mapsReady && win?.google?.maps?.Map) {
+      const path = routePolyline.map(([lat, lng]) => ({ lat, lng }));
       const map = new win.google.maps.Map(previewMapRef.current, {
         mapTypeControl: false,
         streetViewControl: false,
         fullscreenControl: false,
       });
 
-      const renderer = new win.google.maps.DirectionsRenderer({
+      new win.google.maps.Polyline({
+        path,
+        strokeColor: '#000000',
+        strokeWeight: 5,
+        strokeOpacity: 0.9,
         map,
-        directions: directionsResult,
-        polylineOptions: {
-          strokeColor: '#000000',
-          strokeWeight: 5,
-        },
       });
 
-      return () => {
-        renderer.setMap(null);
-      };
+      new win.google.maps.Marker({ position: path[0], map, label: 'A' });
+      new win.google.maps.Marker({ position: path[path.length - 1], map, label: 'B' });
+
+      const bounds = new win.google.maps.LatLngBounds();
+      path.forEach((p) => bounds.extend(p));
+      map.fitBounds(bounds, 32);
+      return;
     }
 
     // Free Leaflet + OSRM polyline preview
-    if (routePolyline && routePolyline.length > 1) {
-      let cancelled = false;
-      let leafletMap: any = null;
+    let cancelled = false;
+    let leafletMap: any = null;
 
-      loadLeaflet()
-        .then((L) => {
-          if (cancelled || !previewMapRef.current) return;
-          leafletMap = L.map(previewMapRef.current, {
-            scrollWheelZoom: false,
-          });
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap',
-            maxZoom: 18,
-          }).addTo(leafletMap);
+    loadLeaflet()
+      .then((L) => {
+        if (cancelled || !previewMapRef.current) return;
+        leafletMap = L.map(previewMapRef.current, {
+          scrollWheelZoom: false,
+        });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 18,
+        }).addTo(leafletMap);
 
-          const line = L.polyline(routePolyline, {
-            color: '#000000',
-            weight: 5,
-            opacity: 0.9,
-          }).addTo(leafletMap);
+        const line = L.polyline(routePolyline, {
+          color: '#000000',
+          weight: 5,
+          opacity: 0.9,
+        }).addTo(leafletMap);
 
-          L.marker(routePolyline[0]).addTo(leafletMap);
-          L.marker(routePolyline[routePolyline.length - 1]).addTo(leafletMap);
-          leafletMap.fitBounds(line.getBounds(), { padding: [24, 24] });
-        })
-        .catch(() => {});
+        L.marker(routePolyline[0]).addTo(leafletMap);
+        L.marker(routePolyline[routePolyline.length - 1]).addTo(leafletMap);
+        leafletMap.fitBounds(line.getBounds(), { padding: [24, 24] });
+      })
+      .catch(() => {});
 
-      return () => {
-        cancelled = true;
-        if (leafletMap) leafletMap.remove();
-      };
-    }
-  }, [showResults, evaluation, mapsReady, directionsResult, routePolyline]);
+    return () => {
+      cancelled = true;
+      if (leafletMap) leafletMap.remove();
+    };
+  }, [showResults, evaluation, mapsReady, routePolyline]);
 
   const isFixedRouteDisabled = (fromId: string, toId: string): boolean => {
     const dynamicRoute = routes.find(
@@ -162,12 +169,10 @@ export default function MapBookingWidget({
   ) => {
     setIsCalculating(true);
     setShowResults(false);
-    setDirectionsResult(null);
     setRoutePolyline(null);
 
     try {
       const road = await calculateRoadRoute(from.coords, to.coords);
-      setDirectionsResult(road.directionsResult || null);
       setRoutePolyline(road.polylineLatLngs || null);
 
       const result = evaluateTransferRoute({
@@ -564,7 +569,7 @@ export default function MapBookingWidget({
                 </div>
               )}
 
-              {((mapsReady && directionsResult) || (routePolyline && routePolyline.length > 1)) && (
+              {routePolyline && routePolyline.length > 1 && (
                 <div className="border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden bg-white">
                   <div ref={previewMapRef} className="w-full h-56 sm:h-64 z-0" />
                 </div>

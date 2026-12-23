@@ -13,10 +13,12 @@ import {
   matchPresetHub,
 } from '../lib/geoPricing';
 import {
+  PlaceSuggestion,
+  fetchGooglePlaceCoords,
   loadGoogleMapsApi,
   loadLeaflet,
   reverseGeocode,
-  searchCyprusPlacesOsm,
+  searchCyprusPlaces,
 } from '../lib/googleMaps';
 
 interface LocationPickerInputProps {
@@ -28,15 +30,6 @@ interface LocationPickerInputProps {
   mapsReady: boolean;
   mapsError: string | null;
   required?: boolean;
-}
-
-interface PlacePrediction {
-  id: string;
-  description: string;
-  main_text: string;
-  secondary_text: string;
-  source: 'google' | 'osm';
-  coords?: LatLng;
 }
 
 export default function LocationPickerInput({
@@ -51,13 +44,14 @@ export default function LocationPickerInput({
   const isRu = language === 'ru';
   const [inputText, setInputText] = useState(value?.label || '');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [predictions, setPredictions] = useState<PlacePrediction[]>([]);
+  const [predictions, setPredictions] = useState<PlaceSuggestion[]>([]);
   const [isSearchingPlaces, setIsSearchingPlaces] = useState(false);
   const [isMapModalOpen, setIsMapModalOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const autocompleteServiceRef = useRef<any>(null);
-  const sessionTokenRef = useRef<any>(null);
+  const sessionTokenRef = useRef<string>(
+    typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())
+  );
   const searchTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -76,18 +70,6 @@ export default function LocationPickerInput({
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, [value]);
-
-  const getAutocompleteService = () => {
-    const win = window as any;
-    if (!win?.google?.maps?.places) return null;
-    if (!autocompleteServiceRef.current) {
-      autocompleteServiceRef.current = new win.google.maps.places.AutocompleteService();
-    }
-    if (!sessionTokenRef.current) {
-      sessionTokenRef.current = new win.google.maps.places.AutocompleteSessionToken();
-    }
-    return autocompleteServiceRef.current;
-  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const text = e.target.value;
@@ -110,53 +92,11 @@ export default function LocationPickerInput({
     }
 
     searchTimeoutRef.current = window.setTimeout(async () => {
-      if (mapsReady) {
-        const service = getAutocompleteService();
-        if (service) {
-          setIsSearchingPlaces(true);
-          service.getPlacePredictions(
-            {
-              input: text,
-              componentRestrictions: { country: 'cy' },
-              language,
-              sessionToken: sessionTokenRef.current,
-            },
-            (results: any[] | null, status: string) => {
-              setIsSearchingPlaces(false);
-              if (status === 'OK' && results) {
-                setPredictions(
-                  results.slice(0, 5).map((r) => ({
-                    id: r.place_id,
-                    description: r.description,
-                    main_text: r.structured_formatting?.main_text || r.description,
-                    secondary_text: r.structured_formatting?.secondary_text || '',
-                    source: 'google',
-                  }))
-                );
-              } else {
-                setPredictions([]);
-              }
-            }
-          );
-          return;
-        }
-      }
-
-      // Free OpenStreetMap Nominatim search fallback (no API key needed)
       setIsSearchingPlaces(true);
-      const osmResults = await searchCyprusPlacesOsm(text, language);
+      const results = await searchCyprusPlaces(text, language, sessionTokenRef.current);
       setIsSearchingPlaces(false);
-      setPredictions(
-        osmResults.map((r) => ({
-          id: r.id,
-          description: r.description,
-          main_text: r.main_text,
-          secondary_text: r.secondary_text,
-          source: 'osm',
-          coords: r.coords,
-        }))
-      );
-    }, 300);
+      setPredictions(results);
+    }, 280);
   };
 
   const handleSelectPreset = (presetId: string) => {
@@ -169,7 +109,7 @@ export default function LocationPickerInput({
     }
   };
 
-  const handleSelectPrediction = (pred: PlacePrediction) => {
+  const handleSelectPrediction = async (pred: PlaceSuggestion) => {
     if (pred.source === 'osm' && pred.coords) {
       const matchedHub = matchPresetHub(pred.coords);
       onChange({
@@ -183,29 +123,26 @@ export default function LocationPickerInput({
       return;
     }
 
-    const win = window as any;
-    if (!win?.google?.maps?.Geocoder) return;
-
-    const geocoder = new win.google.maps.Geocoder();
-    geocoder.geocode({ placeId: pred.id }, (results: any[], status: string) => {
-      if (status === 'OK' && results?.[0]?.geometry?.location) {
-        const loc = results[0].geometry.location;
-        const coords: LatLng = { lat: loc.lat(), lng: loc.lng() };
-        const matchedHub = matchPresetHub(coords);
-        const cleanLabel = pred.description.replace(/,\s*(Cyprus|Кипр)$/i, '');
-
+    if (pred.source === 'google-new') {
+      const details = await fetchGooglePlaceCoords(pred.id, language, sessionTokenRef.current);
+      if (details) {
+        const matchedHub = matchPresetHub(details.coords);
+        const label = details.label || pred.description;
         onChange({
           presetId: matchedHub,
-          label: cleanLabel,
-          coords,
+          label,
+          coords: details.coords,
           placeId: pred.id,
         });
-        setInputText(cleanLabel);
+        setInputText(label);
         setPredictions([]);
         setIsDropdownOpen(false);
-        sessionTokenRef.current = null;
+        sessionTokenRef.current =
+          typeof crypto !== 'undefined' && crypto.randomUUID
+            ? crypto.randomUUID()
+            : String(Date.now());
       }
-    });
+    }
   };
 
   const filteredPresets = locations.filter((loc) => {
@@ -396,7 +333,6 @@ function MapPickerModal({
   const leafletMarkerRef = useRef<any>(null);
   const googleMapRef = useRef<any>(null);
   const googleMarkerRef = useRef<any>(null);
-  const modalAutocompleteRef = useRef<any>(null);
   const modalSearchTimerRef = useRef<number | null>(null);
 
   const [pickedCoords, setPickedCoords] = useState<LatLng>(
@@ -414,9 +350,12 @@ function MapPickerModal({
 
   // Search state inside map modal
   const [mapQuery, setMapQuery] = useState('');
-  const [mapResults, setMapResults] = useState<PlacePrediction[]>([]);
+  const [mapResults, setMapResults] = useState<PlaceSuggestion[]>([]);
   const [isMapSearching, setIsMapSearching] = useState(false);
   const [showMapResults, setShowMapResults] = useState(false);
+  const modalSessionTokenRef = useRef<string>(
+    typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())
+  );
 
   const movePinToCoords = (coords: LatLng, labelOverride?: string) => {
     setPickedCoords(coords);
@@ -459,55 +398,14 @@ function MapPickerModal({
     }
 
     modalSearchTimerRef.current = window.setTimeout(async () => {
-      const win = window as any;
-      if (mapsReady && win?.google?.maps?.places) {
-        if (!modalAutocompleteRef.current) {
-          modalAutocompleteRef.current = new win.google.maps.places.AutocompleteService();
-        }
-        setIsMapSearching(true);
-        modalAutocompleteRef.current.getPlacePredictions(
-          {
-            input: text,
-            componentRestrictions: { country: 'cy' },
-            language,
-          },
-          (results: any[] | null, status: string) => {
-            setIsMapSearching(false);
-            if (status === 'OK' && results) {
-              setMapResults(
-                results.slice(0, 5).map((r) => ({
-                  id: r.place_id,
-                  description: r.description,
-                  main_text: r.structured_formatting?.main_text || r.description,
-                  secondary_text: r.structured_formatting?.secondary_text || '',
-                  source: 'google',
-                }))
-              );
-            } else {
-              setMapResults([]);
-            }
-          }
-        );
-        return;
-      }
-
       setIsMapSearching(true);
-      const osm = await searchCyprusPlacesOsm(text, language);
+      const results = await searchCyprusPlaces(text, language, modalSessionTokenRef.current);
       setIsMapSearching(false);
-      setMapResults(
-        osm.map((r) => ({
-          id: r.id,
-          description: r.description,
-          main_text: r.main_text,
-          secondary_text: r.secondary_text,
-          source: 'osm',
-          coords: r.coords,
-        }))
-      );
-    }, 300);
+      setMapResults(results);
+    }, 280);
   };
 
-  const handleSelectMapResult = (pred: PlacePrediction) => {
+  const handleSelectMapResult = async (pred: PlaceSuggestion) => {
     setShowMapResults(false);
     setMapQuery(pred.main_text);
 
@@ -516,16 +414,15 @@ function MapPickerModal({
       return;
     }
 
-    const win = window as any;
-    if (win?.google?.maps?.Geocoder) {
-      const geocoder = new win.google.maps.Geocoder();
-      geocoder.geocode({ placeId: pred.id }, (results: any[], status: string) => {
-        if (status === 'OK' && results?.[0]?.geometry?.location) {
-          const loc = results[0].geometry.location;
-          const cleanLabel = pred.description.replace(/,\s*(Cyprus|Кипр)$/i, '');
-          movePinToCoords({ lat: loc.lat(), lng: loc.lng() }, cleanLabel);
-        }
-      });
+    if (pred.source === 'google-new') {
+      const details = await fetchGooglePlaceCoords(pred.id, language, modalSessionTokenRef.current);
+      if (details) {
+        movePinToCoords(details.coords, details.label || pred.description);
+        modalSessionTokenRef.current =
+          typeof crypto !== 'undefined' && crypto.randomUUID
+            ? crypto.randomUUID()
+            : String(Date.now());
+      }
     }
   };
 

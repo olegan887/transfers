@@ -33,7 +33,7 @@ export function loadGoogleMapsApi(apiKeyOverride?: string): Promise<any> {
   }
 
   const win = window as any;
-  if (win.google && win.google.maps && win.google.maps.Map && win.google.maps.places) {
+  if (win.google && win.google.maps && win.google.maps.Map) {
     return Promise.resolve(win.google);
   }
 
@@ -79,8 +79,8 @@ export function loadGoogleMapsApi(apiKeyOverride?: string): Promise<any> {
 }
 
 /**
- * Loads Leaflet (OpenStreetMap) CSS & JS once from CDN so the interactive map works
- * out-of-the-box with zero API key when VITE_GOOGLE_MAPS_API_KEY is not configured.
+ * Loads Leaflet (OpenStreetMap) CSS & JS once from CDN as a free fallback
+ * when VITE_GOOGLE_MAPS_API_KEY is not configured.
  */
 export function loadLeaflet(): Promise<any> {
   if (typeof window === 'undefined') {
@@ -126,21 +126,132 @@ export function loadLeaflet(): Promise<any> {
   return leafletLoadPromise;
 }
 
-export interface OsmPlaceResult {
+export interface PlaceSuggestion {
   id: string;
   main_text: string;
   secondary_text: string;
   description: string;
-  coords: LatLng;
+  source: 'google-new' | 'osm';
+  coords?: LatLng;
 }
 
 /**
- * Free Cyprus place/address search via OpenStreetMap Nominatim (used when Google Maps key is absent).
+ * Searches Cyprus places using Google Places API (New) when API key is set,
+ * falling back cleanly to OpenStreetMap Nominatim.
  */
+export async function searchCyprusPlaces(
+  query: string,
+  language: Language,
+  sessionToken?: string
+): Promise<PlaceSuggestion[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+
+  const apiKey = getGoogleMapsApiKey();
+  if (apiKey) {
+    try {
+      const body: Record<string, any> = {
+        input: trimmed,
+        includedRegionCodes: ['cy'],
+        languageCode: language,
+      };
+      if (sessionToken) {
+        body.sessionToken = sessionToken;
+      }
+
+      const res = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': apiKey,
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const suggestions = (data?.suggestions || [])
+          .filter((s: any) => s.placePrediction)
+          .slice(0, 5)
+          .map((s: any) => {
+            const p = s.placePrediction;
+            const fullText: string = p.text?.text || '';
+            const mainText: string =
+              p.structuredFormat?.mainText?.text || fullText;
+            const secondaryText: string =
+              p.structuredFormat?.secondaryText?.text || '';
+            return {
+              id: p.placeId,
+              main_text: mainText,
+              secondary_text: secondaryText,
+              description: fullText.replace(
+                /,\s*(Cyprus|Κύπρος|Кипр|Zypern|Chypre|Cipro|Cypr)$/i,
+                ''
+              ),
+              source: 'google-new' as const,
+            };
+          });
+        return suggestions;
+      }
+    } catch (err) {
+      console.warn('Google Places API (New) failed, falling back to OSM:', err);
+    }
+  }
+
+  return searchCyprusPlacesOsm(trimmed, language);
+}
+
+/**
+ * Resolves exact coordinates for a Google Places API (New) placeId.
+ */
+export async function fetchGooglePlaceCoords(
+  placeId: string,
+  language: Language,
+  sessionToken?: string
+): Promise<{ coords: LatLng; label?: string } | null> {
+  const apiKey = getGoogleMapsApiKey();
+  if (!apiKey) return null;
+
+  try {
+    const params = new URLSearchParams({ languageCode: language });
+    if (sessionToken) params.set('sessionToken', sessionToken);
+
+    const res = await fetch(
+      `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?${params.toString()}`,
+      {
+        headers: {
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'location,formattedAddress,displayName',
+        },
+      }
+    );
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.location && typeof data.location.latitude === 'number') {
+        const addr: string | undefined = data.formattedAddress || data.displayName?.text;
+        return {
+          coords: {
+            lat: data.location.latitude,
+            lng: data.location.longitude,
+          },
+          label: addr
+            ? addr.replace(/,\s*(Cyprus|Κύπρος|Кипр|Zypern|Chypre|Cipro|Cypr)$/i, '')
+            : undefined,
+        };
+      }
+    }
+  } catch (err) {
+    console.warn('Failed to fetch Google Place details:', err);
+  }
+
+  return null;
+}
+
 export async function searchCyprusPlacesOsm(
   query: string,
   language: Language
-): Promise<OsmPlaceResult[]> {
+): Promise<PlaceSuggestion[]> {
   if (!query.trim() || query.trim().length < 2) return [];
   try {
     const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=cy&addressdetails=1&limit=5&accept-language=${encodeURIComponent(
@@ -162,6 +273,7 @@ export async function searchCyprusPlacesOsm(
         main_text: parts[0] || displayName,
         secondary_text: parts.slice(1, 3).join(', '),
         description: parts.slice(0, 3).join(', '),
+        source: 'osm' as const,
         coords: { lat: parseFloat(item.lat), lng: parseFloat(item.lon) },
       };
     });
@@ -170,55 +282,95 @@ export async function searchCyprusPlacesOsm(
   }
 }
 
+/**
+ * Decodes Google's encoded polyline format into [lat, lng][] points.
+ */
+function decodeEncodedPolyline(encoded: string): [number, number][] {
+  const points: [number, number][] = [];
+  let index = 0;
+  let lat = 0;
+  let lng = 0;
+
+  while (index < encoded.length) {
+    let shift = 0;
+    let result = 0;
+    let byte: number;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lat += result & 1 ? ~(result >> 1) : result >> 1;
+
+    shift = 0;
+    result = 0;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lng += result & 1 ? ~(result >> 1) : result >> 1;
+
+    points.push([lat / 1e5, lng / 1e5]);
+  }
+  return points;
+}
+
 export interface RoadRouteResult {
   distanceKm: number;
   durationMin: number;
   usedFallbackEstimate: boolean;
-  provider: 'google' | 'osrm' | 'haversine';
-  directionsResult?: any;
-  /** Polyline coordinates [lat, lng][] for Leaflet preview */
+  provider: 'google-routes' | 'osrm' | 'haversine';
+  /** Polyline coordinates [lat, lng][] for rendering on either Google Maps or Leaflet */
   polylineLatLngs?: [number, number][];
 }
 
 /**
- * Calculates real driving distance & time:
- * 1. Google Maps DirectionsService (if Google Maps API is loaded)
- * 2. Free OSRM public router on Cyprus roads (zero API key required)
+ * Calculates real driving distance, duration & route geometry:
+ * 1. Google Routes API (New) when VITE_GOOGLE_MAPS_API_KEY is configured
+ * 2. Free OSRM public router on Cyprus roads
  * 3. Haversine * 1.25 fallback if offline
  */
 export async function calculateRoadRoute(from: LatLng, to: LatLng): Promise<RoadRouteResult> {
-  const win = typeof window !== 'undefined' ? (window as any) : null;
+  const apiKey = getGoogleMapsApiKey();
 
-  if (win?.google?.maps?.DirectionsService) {
+  if (apiKey) {
     try {
-      const service = new win.google.maps.DirectionsService();
-      const result = await new Promise<any>((resolve, reject) => {
-        service.route(
-          {
-            origin: from,
-            destination: to,
-            travelMode: win.google.maps.TravelMode.DRIVING,
+      const res = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'routes.distanceMeters,routes.duration,routes.polyline.encodedPolyline',
+        },
+        body: JSON.stringify({
+          origin: {
+            location: { latLng: { latitude: from.lat, longitude: from.lng } },
           },
-          (response: any, status: string) => {
-            if (status === 'OK' && response?.routes?.[0]?.legs?.[0]) {
-              resolve(response);
-            } else {
-              reject(new Error(`DirectionsService status: ${status}`));
-            }
-          }
-        );
+          destination: {
+            location: { latLng: { latitude: to.lat, longitude: to.lng } },
+          },
+          travelMode: 'DRIVE',
+        }),
       });
 
-      const leg = result.routes[0].legs[0];
-      return {
-        distanceKm: (leg.distance?.value || 0) / 1000,
-        durationMin: (leg.duration?.value || 0) / 60,
-        usedFallbackEstimate: false,
-        provider: 'google',
-        directionsResult: result,
-      };
+      if (res.ok) {
+        const data = await res.json();
+        const route = data?.routes?.[0];
+        if (route && typeof route.distanceMeters === 'number') {
+          const durationSec = parseInt(String(route.duration || '0').replace('s', ''), 10) || 0;
+          const encoded = route.polyline?.encodedPolyline;
+          return {
+            distanceKm: route.distanceMeters / 1000,
+            durationMin: durationSec / 60,
+            usedFallbackEstimate: false,
+            provider: 'google-routes',
+            polylineLatLngs: encoded ? decodeEncodedPolyline(encoded) : undefined,
+          };
+        }
+      }
     } catch (err) {
-      console.warn('Google DirectionsService failed, trying OSRM:', err);
+      console.warn('Google Routes API failed, falling back to OSRM:', err);
     }
   }
 
@@ -259,7 +411,7 @@ export async function calculateRoadRoute(from: LatLng, to: LatLng): Promise<Road
 }
 
 /**
- * Reverse-geocodes coordinates using Google Geocoder if loaded, or free Nominatim otherwise.
+ * Reverse-geocodes coordinates using Google Maps JS Geocoder (if loaded), or free Nominatim fallback.
  */
 export async function reverseGeocode(coords: LatLng, language: Language): Promise<string> {
   const win = typeof window !== 'undefined' ? (window as any) : null;
