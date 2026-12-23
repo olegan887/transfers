@@ -9,7 +9,6 @@ import {
   Route,
   AlertTriangle,
   MessageCircle,
-  ArrowLeftRight,
   Moon,
 } from 'lucide-react';
 import { vehicles } from '../data/pricing';
@@ -23,7 +22,7 @@ import {
   SelectedLocation,
   RouteEvaluationResult,
   evaluateTransferRoute,
-  getGoogleMapsLink,
+  getGoogleMapsRouteLink,
 } from '../lib/geoPricing';
 import { calculateRoadRoute, loadLeaflet } from '../lib/googleMaps';
 import LocationPickerInput from './LocationPickerInput';
@@ -187,20 +186,21 @@ export default function MapBookingWidget({
 
       if (logLead) {
         const GOOGLE_SCRIPT_URL = getGoogleScriptUrl();
+        const routeUrl = getGoogleMapsRouteLink(from.coords, to.coords);
         safeFetchGoogleScript(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           body: {
             action: 'log_lead',
             status: result.available
-              ? 'Searched Map Route (Sandbox)'
+              ? 'Searched Map Route'
               : `Blocked Map Route (${result.reason})`,
-            pickup: `${from.label} (${getGoogleMapsLink(from.coords)})`,
-            dropoff: `${to.label} (${getGoogleMapsLink(to.coords)})`,
+            pickup: from.label,
+            dropoff: to.label,
             date,
             time,
             passengers: pax,
             price: result.priceEur ?? 0,
-            comments: `RoundTrip: ${isRoundTrip} | ${result.distanceKm} km, ${result.durationMin} min | Source: ${result.pricingSource}`,
+            comments: `RoundTrip: ${isRoundTrip} | ${result.distanceKm} km, ${result.durationMin} min | Source: ${result.pricingSource} | Map: ${routeUrl}`,
           },
         }).catch(() => {});
       }
@@ -255,13 +255,6 @@ export default function MapBookingWidget({
     }
 
     await runRouteCalculation(fromLoc, toLoc, true);
-  };
-
-  const handleSwap = () => {
-    const prevFrom = fromLoc;
-    setFromLoc(toLoc);
-    setToLoc(prevFrom);
-    setShowResults(false);
   };
 
   const getPaxText = (n: number) => {
@@ -346,13 +339,15 @@ export default function MapBookingWidget({
           </div>
         </div>
 
-        <div className="mb-6 p-4 bg-yellow-100 border-2 border-black text-black font-bold text-sm flex items-start gap-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          <Clock className="w-5 h-5 shrink-0 text-black" />
-          <p>
-            {isRu
-              ? 'Выберите аэропорт, город, введите любой адрес или укажите точную виллу прямо на карте Google.'
-              : 'Pick an airport, city, type any hotel/village, or drop a pin directly on Google Maps.'}
-          </p>
+        <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="p-3.5 bg-yellow-100 border-2 border-black text-black font-bold text-sm flex items-start gap-3">
+            <Clock className="w-5 h-5 shrink-0 text-black mt-0.5" />
+            <p>{t('booking.notice24h')}</p>
+          </div>
+          <div className="p-3.5 bg-amber-50 border-2 border-black text-black font-bold text-sm flex items-start gap-3">
+            <Moon className="w-5 h-5 shrink-0 text-black mt-0.5" />
+            <p>{t('booking.nightTariffNotice')}</p>
+          </div>
         </div>
 
         <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-5 gap-4">
@@ -373,33 +368,21 @@ export default function MapBookingWidget({
             />
           </div>
 
-          <div className="md:col-span-2 relative">
-            <div className="flex items-end gap-2">
-              <button
-                type="button"
-                onClick={handleSwap}
-                title={isRu ? 'Поменять местами' : 'Swap locations'}
-                className="hidden md:flex mb-0.5 h-14 w-10 shrink-0 items-center justify-center bg-white hover:bg-yellow-200 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-              >
-                <ArrowLeftRight className="w-4 h-4" />
-              </button>
-              <div className="flex-1 min-w-0">
-                <LocationPickerInput
-                  label={t('booking.to')}
-                  placeholder={
-                    isRu ? 'Пригород, село, отель или карта...' : 'Suburb, village, hotel, or map...'
-                  }
-                  value={toLoc}
-                  onChange={(loc) => {
-                    setToLoc(loc);
-                    setShowResults(false);
-                  }}
-                  language={language}
-                  mapsReady={mapsReady}
-                  mapsError={mapsError}
-                />
-              </div>
-            </div>
+          <div className="md:col-span-2">
+            <LocationPickerInput
+              label={t('booking.to')}
+              placeholder={
+                isRu ? 'Пригород, село, отель или карта...' : 'Suburb, village, hotel, or map...'
+              }
+              value={toLoc}
+              onChange={(loc) => {
+                setToLoc(loc);
+                setShowResults(false);
+              }}
+              language={language}
+              mapsReady={mapsReady}
+              mapsError={mapsError}
+            />
           </div>
 
           <div className="relative">
@@ -676,8 +659,9 @@ export default function MapBookingWidget({
             bookingData={{
               from: fromLoc.presetId || 'custom-map',
               to: toLoc.presetId || 'custom-map',
-              fromName: `${fromLoc.label} [${getGoogleMapsLink(fromLoc.coords)}]`,
-              toName: `${toLoc.label} [${getGoogleMapsLink(toLoc.coords)}]`,
+              fromName: fromLoc.label,
+              toName: toLoc.label,
+              routeMapUrl: getGoogleMapsRouteLink(fromLoc.coords, toLoc.coords),
               date,
               time,
               pax,

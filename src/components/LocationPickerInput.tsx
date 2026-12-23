@@ -521,6 +521,12 @@ function MapPickerModal({
             const pos = marker.getLatLng();
             handleCoordsUpdate({ lat: pos.lat, lng: pos.lng });
           });
+
+          window.setTimeout(() => {
+            if (!cancelled && leafletMap) {
+              leafletMap.invalidateSize();
+            }
+          }, 120);
         })
         .catch(() => {
           if (!cancelled) setIsMapLoading(false);
@@ -548,34 +554,34 @@ function MapPickerModal({
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full max-w-3xl flex flex-col max-h-[90vh] overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 bg-yellow-400 border-b-4 border-black">
-          <div className="flex items-center gap-2">
-            <MapIcon className="w-5 h-5" />
-            <h3 className="font-black uppercase text-sm sm:text-base">
+    <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-2 sm:p-4">
+      <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full max-w-3xl h-[min(88dvh,680px)] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-yellow-400 border-b-4 border-black shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <MapIcon className="w-5 h-5 shrink-0" />
+            <h3 className="font-black uppercase text-sm sm:text-base truncate">
               {isRu ? 'Выберите точку на карте Кипра' : 'Pick a location on Cyprus map'}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 bg-white border-2 border-black hover:bg-black hover:text-white transition-colors"
+            className="p-1 bg-white border-2 border-black hover:bg-black hover:text-white transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] bg-gray-100">
+        <div className="relative flex-1 min-h-0 bg-gray-100">
           {isMapLoading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-100/80">
               <Loader2 className="w-8 h-8 animate-spin text-black" />
             </div>
           )}
 
-          <div ref={mapContainerRef} className="w-full h-full min-h-[340px] sm:min-h-[420px] z-0" />
+          <div ref={mapContainerRef} className="w-full h-full z-0" />
 
-          <div className="absolute top-3 right-3 z-[400] bg-white/95 border-2 border-black px-2.5 py-1.5 text-[11px] font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] pointer-events-none">
+          <div className="absolute top-3 right-3 z-[400] bg-white/95 border-2 border-black px-2.5 py-1 text-[11px] font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] pointer-events-none">
             <span className="inline-block w-2.5 h-2.5 bg-green-500/40 border border-green-700 mr-1.5 align-middle" />
             {isRu
               ? 'Зелёная зона — Республика Кипр'
@@ -583,20 +589,20 @@ function MapPickerModal({
           </div>
         </div>
 
-        <div className="p-4 border-t-4 border-black bg-white space-y-3">
+        <div className="p-3 sm:p-4 border-t-4 border-black bg-white space-y-2.5 shrink-0">
           {!inArea && (
-            <div className="p-3 bg-red-100 border-2 border-red-600 text-red-800 text-xs sm:text-sm font-bold flex items-start gap-2">
-              <AlertTriangle className="w-5 h-5 shrink-0 text-red-600" />
+            <div className="p-2.5 bg-red-100 border-2 border-red-600 text-red-800 text-xs font-bold flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
               <span>
                 {isRu
-                  ? 'Выбранная точка находится за пределами зоны обслуживания (Северный Кипр или море). Пожалуйста, выберите точку на территории Республики Кипр.'
+                  ? 'Точка за пределами зоны обслуживания (Северный Кипр или море). Выберите точку в Республике Кипр.'
                   : 'Selected point is outside our service area (Northern Cyprus or sea). Please pick a point inside the Republic of Cyprus.'}
               </span>
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="min-w-0 flex-1">
               <div className="text-[10px] font-black uppercase text-gray-500">
                 {isRu ? 'Выбранное место' : 'Selected location'}
               </div>
@@ -615,11 +621,11 @@ function MapPickerModal({
               </div>
             </div>
 
-            <div className="flex gap-2 shrink-0">
+            <div className="flex gap-2 shrink-0 justify-end">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 border-2 border-black bg-white hover:bg-gray-100 font-black text-xs uppercase"
+                className="px-4 py-2 border-2 border-black bg-white hover:bg-gray-100 font-black text-xs uppercase"
               >
                 {isRu ? 'Отмена' : 'Cancel'}
               </button>
@@ -627,7 +633,7 @@ function MapPickerModal({
                 type="button"
                 disabled={!inArea || isResolvingAddress}
                 onClick={handleConfirm}
-                className="brutal-btn px-5 py-2.5 text-xs uppercase flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="brutal-btn px-5 py-2 text-xs uppercase flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Check className="w-4 h-4" />
                 <span>{isRu ? 'Выбрать точку' : 'Confirm location'}</span>

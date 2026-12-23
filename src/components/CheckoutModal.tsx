@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Loader2 } from 'lucide-react';
+import { X, Loader2, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getGoogleScriptUrl, safeFetchGoogleScript } from '../lib/utils';
@@ -25,6 +25,7 @@ interface CheckoutModalProps {
     returnTime: string;
     nightFee?: number;
     nightLegsCount?: number;
+    routeMapUrl?: string;
   };
   price: number;
   baseFare?: number;
@@ -79,7 +80,7 @@ export default function CheckoutModal({
           passengers: bookingData.pax,
           vehicle: vehicleName,
           price: price,
-          comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''}`
+          comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''}${bookingData.routeMapUrl ? ` | Map: ${bookingData.routeMapUrl}` : ''}`
         }
       }).catch(err => console.error('Failed to log abandoned lead directly', err));
     }
@@ -159,7 +160,7 @@ export default function CheckoutModal({
         passengers: bookingData.pax,
         vehicle: vehicleName,
         price: finalPrice,
-        comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''}`
+        comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''}${bookingData.routeMapUrl ? ` | Map: ${bookingData.routeMapUrl}` : ''}`
       }
     }).catch(err => console.error('Failed to log checkout lead directly', err));
 
@@ -179,7 +180,7 @@ export default function CheckoutModal({
           vehicle: vehicleName,
           price: finalPrice,
           type: bookingData.isRoundTrip ? 'Round Trip (В обе стороны)' : 'One Way (В одну сторону)',
-          comments: `[ТЕСТОВЫЙ ЗАКАЗ TEST 0709 - БЕЗ ОПЛАТЫ STRIPE] Оплата: ${paymentMode === 'deposit' ? `Депозит €${DEPOSIT_AMOUNT}, остаток €${Math.max(0, finalPrice - DEPOSIT_AMOUNT)} наличными` : 'Полная оплата'} | Рейс: ${flightNumber || 'N/A'} | Адрес: ${address || 'N/A'}${comment ? ` | ${comment}` : ''}${bookingData.isRoundTrip ? ` | Обратно: ${bookingData.returnDate} в ${bookingData.returnTime}` : ''} | Ref: ${testSessionId}`
+          comments: `[ТЕСТОВЫЙ ЗАКАЗ TEST 0709 - БЕЗ ОПЛАТЫ STRIPE] Оплата: ${paymentMode === 'deposit' ? `Депозит €${DEPOSIT_AMOUNT}, остаток €${Math.max(0, finalPrice - DEPOSIT_AMOUNT)} наличными` : 'Полная оплата'} | Рейс: ${flightNumber || 'N/A'} | Адрес: ${address || 'N/A'}${comment ? ` | ${comment}` : ''}${bookingData.isRoundTrip ? ` | Обратно: ${bookingData.returnDate} в ${bookingData.returnTime}` : ''}${bookingData.routeMapUrl ? ` | Маршрут: ${bookingData.routeMapUrl}` : ''} | Ref: ${testSessionId}`
         };
 
         try {
@@ -217,7 +218,9 @@ export default function CheckoutModal({
             email: email,
             flightNumber: flightNumber,
             address: address,
-            comment: comment,
+            comment: bookingData.routeMapUrl
+              ? `${comment ? `${comment} | ` : ''}Map: ${bookingData.routeMapUrl}`
+              : comment,
             paymentMode: paymentMode,
             nightFee: effectiveNightFee,
             nightLegsCount: effectiveNightLegs,
@@ -283,9 +286,24 @@ export default function CheckoutModal({
 
             <div className="p-3 md:p-4 overflow-y-auto custom-scrollbar">
               <div className="mb-4 p-3 bg-gray-50 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-black font-bold text-base">{bookingData.fromName} → {bookingData.toName}</span>
-                  <div className="text-right">
+                <div className="flex justify-between items-start gap-3 mb-1">
+                  <div className="min-w-0">
+                    <span className="text-black font-bold text-base leading-snug block break-words">
+                      {bookingData.fromName} → {bookingData.toName}
+                    </span>
+                    {bookingData.routeMapUrl && (
+                      <a
+                        href={bookingData.routeMapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 mt-1 text-xs font-bold text-black underline decoration-2 hover:bg-yellow-300 px-1 -ml-1 transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span>{language === 'ru' ? 'Открыть маршрут на карте' : 'View route on Google Maps'}</span>
+                      </a>
+                    )}
+                  </div>
+                  <div className="text-right shrink-0">
                     {discount > 0 && (
                       <span className="text-gray-400 line-through text-xs mr-2">€{price}</span>
                     )}

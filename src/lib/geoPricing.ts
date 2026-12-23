@@ -374,3 +374,7 @@ export function evaluateTransferRoute(params: {
 export function getGoogleMapsLink(coords: LatLng): string {
   return `https://maps.google.com/?q=${coords.lat.toFixed(6)},${coords.lng.toFixed(6)}`;
 }
+
+export function getGoogleMapsRouteLink(from: LatLng, to: LatLng): string {
+  return `https://www.google.com/maps/dir/?api=1&origin=${from.lat.toFixed(6)},${from.lng.toFixed(6)}&destination=${to.lat.toFixed(6)},${to.lng.toFixed(6)}&travelmode=driving`;
+}
