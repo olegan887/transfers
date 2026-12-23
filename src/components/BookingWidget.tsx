@@ -193,6 +193,10 @@ export default function BookingWidget({
     return dynamicRoute ? !dynamicRoute.available : false;
   };
 
+  const todayIso = new Date().toISOString().split('T')[0];
+  const maxYear = new Date().getFullYear() + 2;
+  const maxDateIso = `${maxYear}-12-31`;
+
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     setTimeError('');
@@ -207,9 +211,23 @@ export default function BookingWidget({
     }
 
     if (date && time) {
+      const yearPart = Number(date.split('-')[0]);
       const selectedDateTime = new Date(`${date}T${time}`);
       const minAllowedTime = new Date();
       minAllowedTime.setHours(minAllowedTime.getHours() + 18);
+
+      if (
+        isNaN(selectedDateTime.getTime()) ||
+        yearPart < new Date().getFullYear() ||
+        yearPart > maxYear
+      ) {
+        setTimeError(
+          isRu
+            ? 'Пожалуйста, укажите корректную дату поездки.'
+            : 'Please enter a valid pickup date.'
+        );
+        return;
+      }
 
       if (selectedDateTime < minAllowedTime) {
         setTimeError(t('booking.min18hError'));
@@ -223,9 +241,23 @@ export default function BookingWidget({
     }
 
     if (isRoundTrip && returnDate && returnTime) {
+      const returnYearPart = Number(returnDate.split('-')[0]);
       const selectedReturnDateTime = new Date(`${returnDate}T${returnTime}`);
       const minAllowedReturnTime = new Date();
       minAllowedReturnTime.setHours(minAllowedReturnTime.getHours() + 18);
+
+      if (
+        isNaN(selectedReturnDateTime.getTime()) ||
+        returnYearPart < new Date().getFullYear() ||
+        returnYearPart > maxYear
+      ) {
+        setTimeError(
+          isRu
+            ? 'Пожалуйста, укажите корректную дату обратного трансфера.'
+            : 'Please enter a valid return date.'
+        );
+        return;
+      }
 
       if (selectedReturnDateTime < minAllowedReturnTime) {
         setTimeError(t('booking.returnMin18hError'));
@@ -437,6 +469,8 @@ export default function BookingWidget({
               <input
                 type={dateFocused || date ? 'date' : 'text'}
                 placeholder="DD/MM/YYYY"
+                min={todayIso}
+                max={maxDateIso}
                 onFocus={() => setDateFocused(true)}
                 onBlur={() => setDateFocused(false)}
                 value={date}
@@ -475,6 +509,8 @@ export default function BookingWidget({
                   <input
                     type={returnDateFocused || returnDate ? 'date' : 'text'}
                     placeholder="DD/MM/YYYY"
+                    min={date || todayIso}
+                    max={maxDateIso}
                     onFocus={() => setReturnDateFocused(true)}
                     onBlur={() => setReturnDateFocused(false)}
                     value={returnDate}
