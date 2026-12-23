@@ -25,7 +25,7 @@ import {
   evaluateTransferRoute,
   getGoogleMapsLink,
 } from '../lib/geoPricing';
-import { calculateRoadRoute } from '../lib/googleMaps';
+import { calculateRoadRoute, loadLeaflet } from '../lib/googleMaps';
 import LocationPickerInput from './LocationPickerInput';
 
 const CheckoutModal = lazy(() => import('./CheckoutModal'));
@@ -57,6 +57,7 @@ export default function MapBookingWidget({
   const [isCalculating, setIsCalculating] = useState(false);
   const [evaluation, setEvaluation] = useState<RouteEvaluationResult | null>(null);
   const [directionsResult, setDirectionsResult] = useState<any>(null);
+  const [routePolyline, setRoutePolyline] = useState<[number, number][] | null>(null);
   const [showResults, setShowResults] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
@@ -87,36 +88,66 @@ export default function MapBookingWidget({
 
   useEffect(() => {
     const win = window as any;
-    if (
-      !showResults ||
-      !evaluation?.available ||
-      !mapsReady ||
-      !directionsResult ||
-      !previewMapRef.current ||
-      !win?.google?.maps
-    ) {
+    if (!showResults || !evaluation?.available || !previewMapRef.current) {
       return;
     }
 
-    const map = new win.google.maps.Map(previewMapRef.current, {
-      mapTypeControl: false,
-      streetViewControl: false,
-      fullscreenControl: false,
-    });
+    // Google Maps DirectionsRenderer preview
+    if (mapsReady && directionsResult && win?.google?.maps) {
+      const map = new win.google.maps.Map(previewMapRef.current, {
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+      });
 
-    const renderer = new win.google.maps.DirectionsRenderer({
-      map,
-      directions: directionsResult,
-      polylineOptions: {
-        strokeColor: '#000000',
-        strokeWeight: 5,
-      },
-    });
+      const renderer = new win.google.maps.DirectionsRenderer({
+        map,
+        directions: directionsResult,
+        polylineOptions: {
+          strokeColor: '#000000',
+          strokeWeight: 5,
+        },
+      });
 
-    return () => {
-      renderer.setMap(null);
-    };
-  }, [showResults, evaluation, mapsReady, directionsResult]);
+      return () => {
+        renderer.setMap(null);
+      };
+    }
+
+    // Free Leaflet + OSRM polyline preview
+    if (routePolyline && routePolyline.length > 1) {
+      let cancelled = false;
+      let leafletMap: any = null;
+
+      loadLeaflet()
+        .then((L) => {
+          if (cancelled || !previewMapRef.current) return;
+          leafletMap = L.map(previewMapRef.current, {
+            scrollWheelZoom: false,
+          });
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+            maxZoom: 18,
+          }).addTo(leafletMap);
+
+          const line = L.polyline(routePolyline, {
+            color: '#000000',
+            weight: 5,
+            opacity: 0.9,
+          }).addTo(leafletMap);
+
+          L.marker(routePolyline[0]).addTo(leafletMap);
+          L.marker(routePolyline[routePolyline.length - 1]).addTo(leafletMap);
+          leafletMap.fitBounds(line.getBounds(), { padding: [24, 24] });
+        })
+        .catch(() => {});
+
+      return () => {
+        cancelled = true;
+        if (leafletMap) leafletMap.remove();
+      };
+    }
+  }, [showResults, evaluation, mapsReady, directionsResult, routePolyline]);
 
   const isFixedRouteDisabled = (fromId: string, toId: string): boolean => {
     const dynamicRoute = routes.find(
@@ -133,10 +164,12 @@ export default function MapBookingWidget({
     setIsCalculating(true);
     setShowResults(false);
     setDirectionsResult(null);
+    setRoutePolyline(null);
 
     try {
       const road = await calculateRoadRoute(from.coords, to.coords);
       setDirectionsResult(road.directionsResult || null);
+      setRoutePolyline(road.polylineLatLngs || null);
 
       const result = evaluateTransferRoute({
         from,
@@ -283,7 +316,7 @@ export default function MapBookingWidget({
               {t('booking.title')}
             </h2>
             <span className="px-3 py-1 bg-black text-white text-xs font-black uppercase tracking-wider border-2 border-black transform rotate-2">
-              {t('booking.roundTripBadge')}
+              {t('booking.roundTripTag')}
             </span>
           </div>
 
@@ -548,9 +581,9 @@ export default function MapBookingWidget({
                 </div>
               )}
 
-              {mapsReady && directionsResult && (
+              {((mapsReady && directionsResult) || (routePolyline && routePolyline.length > 1)) && (
                 <div className="border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden bg-white">
-                  <div ref={previewMapRef} className="w-full h-56 sm:h-64" />
+                  <div ref={previewMapRef} className="w-full h-56 sm:h-64 z-0" />
                 </div>
               )}
 

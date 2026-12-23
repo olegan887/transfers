@@ -12,7 +12,12 @@ import {
   isInServiceArea,
   matchPresetHub,
 } from '../lib/geoPricing';
-import { loadGoogleMapsApi, reverseGeocode } from '../lib/googleMaps';
+import {
+  loadGoogleMapsApi,
+  loadLeaflet,
+  reverseGeocode,
+  searchCyprusPlacesOsm,
+} from '../lib/googleMaps';
 
 interface LocationPickerInputProps {
   label: string;
@@ -26,10 +31,12 @@ interface LocationPickerInputProps {
 }
 
 interface PlacePrediction {
-  place_id: string;
+  id: string;
   description: string;
   main_text: string;
   secondary_text: string;
+  source: 'google' | 'osm';
+  coords?: LatLng;
 }
 
 export default function LocationPickerInput({
@@ -39,7 +46,6 @@ export default function LocationPickerInput({
   onChange,
   language,
   mapsReady,
-  mapsError,
   required = true,
 }: LocationPickerInputProps) {
   const isRu = language === 'ru';
@@ -98,40 +104,59 @@ export default function LocationPickerInput({
       window.clearTimeout(searchTimeoutRef.current);
     }
 
-    if (!mapsReady || text.trim().length < 2) {
+    if (text.trim().length < 2) {
       setPredictions([]);
       return;
     }
 
-    searchTimeoutRef.current = window.setTimeout(() => {
-      const service = getAutocompleteService();
-      if (!service) return;
-
-      setIsSearchingPlaces(true);
-      service.getPlacePredictions(
-        {
-          input: text,
-          componentRestrictions: { country: 'cy' },
-          language,
-          sessionToken: sessionTokenRef.current,
-        },
-        (results: any[] | null, status: string) => {
-          setIsSearchingPlaces(false);
-          if (status === 'OK' && results) {
-            setPredictions(
-              results.slice(0, 5).map((r) => ({
-                place_id: r.place_id,
-                description: r.description,
-                main_text: r.structured_formatting?.main_text || r.description,
-                secondary_text: r.structured_formatting?.secondary_text || '',
-              }))
-            );
-          } else {
-            setPredictions([]);
-          }
+    searchTimeoutRef.current = window.setTimeout(async () => {
+      if (mapsReady) {
+        const service = getAutocompleteService();
+        if (service) {
+          setIsSearchingPlaces(true);
+          service.getPlacePredictions(
+            {
+              input: text,
+              componentRestrictions: { country: 'cy' },
+              language,
+              sessionToken: sessionTokenRef.current,
+            },
+            (results: any[] | null, status: string) => {
+              setIsSearchingPlaces(false);
+              if (status === 'OK' && results) {
+                setPredictions(
+                  results.slice(0, 5).map((r) => ({
+                    id: r.place_id,
+                    description: r.description,
+                    main_text: r.structured_formatting?.main_text || r.description,
+                    secondary_text: r.structured_formatting?.secondary_text || '',
+                    source: 'google',
+                  }))
+                );
+              } else {
+                setPredictions([]);
+              }
+            }
+          );
+          return;
         }
+      }
+
+      // Free OpenStreetMap Nominatim search fallback (no API key needed)
+      setIsSearchingPlaces(true);
+      const osmResults = await searchCyprusPlacesOsm(text, language);
+      setIsSearchingPlaces(false);
+      setPredictions(
+        osmResults.map((r) => ({
+          id: r.id,
+          description: r.description,
+          main_text: r.main_text,
+          secondary_text: r.secondary_text,
+          source: 'osm',
+          coords: r.coords,
+        }))
       );
-    }, 250);
+    }, 300);
   };
 
   const handleSelectPreset = (presetId: string) => {
@@ -145,11 +170,24 @@ export default function LocationPickerInput({
   };
 
   const handleSelectPrediction = (pred: PlacePrediction) => {
+    if (pred.source === 'osm' && pred.coords) {
+      const matchedHub = matchPresetHub(pred.coords);
+      onChange({
+        presetId: matchedHub,
+        label: pred.description,
+        coords: pred.coords,
+      });
+      setInputText(pred.description);
+      setPredictions([]);
+      setIsDropdownOpen(false);
+      return;
+    }
+
     const win = window as any;
     if (!win?.google?.maps?.Geocoder) return;
 
     const geocoder = new win.google.maps.Geocoder();
-    geocoder.geocode({ placeId: pred.place_id }, (results: any[], status: string) => {
+    geocoder.geocode({ placeId: pred.id }, (results: any[], status: string) => {
       if (status === 'OK' && results?.[0]?.geometry?.location) {
         const loc = results[0].geometry.location;
         const coords: LatLng = { lat: loc.lat(), lng: loc.lng() };
@@ -160,7 +198,7 @@ export default function LocationPickerInput({
           presetId: matchedHub,
           label: cleanLabel,
           coords,
-          placeId: pred.place_id,
+          placeId: pred.id,
         });
         setInputText(cleanLabel);
         setPredictions([]);
@@ -221,7 +259,7 @@ export default function LocationPickerInput({
         <button
           type="button"
           onClick={() => setIsMapModalOpen(true)}
-          title={isRu ? 'Выбрать точку на карте Google' : 'Pick point on Google Map'}
+          title={isRu ? 'Выбрать точку на карте' : 'Pick point on map'}
           className="h-14 px-3.5 bg-yellow-400 hover:bg-yellow-300 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:translate-x-0.5 transition-all flex items-center justify-center gap-1.5 font-black text-xs uppercase shrink-0"
         >
           <MapIcon className="w-5 h-5" />
@@ -240,9 +278,7 @@ export default function LocationPickerInput({
             className="w-full px-3.5 py-2.5 text-left bg-yellow-50 hover:bg-yellow-200 border-b-2 border-black flex items-center gap-2 font-black text-xs uppercase transition-colors"
           >
             <Navigation className="w-4 h-4 shrink-0" />
-            <span>
-              {isRu ? 'Указать точное место на карте Google' : 'Drop a pin on Google Map'}
-            </span>
+            <span>{isRu ? 'Указать точное место на карте' : 'Drop a pin on the map'}</span>
           </button>
 
           {isSearchingPlaces && (
@@ -255,11 +291,17 @@ export default function LocationPickerInput({
           {predictions.length > 0 && (
             <div className="border-b-2 border-black">
               <div className="px-3 py-1 bg-gray-100 text-[10px] font-black uppercase tracking-wider text-gray-600">
-                {isRu ? 'Адреса и места (Google Maps)' : 'Places & Addresses (Google Maps)'}
+                {mapsReady
+                  ? isRu
+                    ? 'Адреса и места (Google Maps)'
+                    : 'Places & Addresses (Google Maps)'
+                  : isRu
+                  ? 'Адреса и сёла (OpenStreetMap)'
+                  : 'Places & Villages (OpenStreetMap)'}
               </div>
               {predictions.map((pred) => (
                 <button
-                  key={pred.place_id}
+                  key={pred.id}
                   type="button"
                   onClick={() => handleSelectPrediction(pred)}
                   className="w-full px-3.5 py-2.5 text-left hover:bg-yellow-100 flex items-start gap-2.5 border-t border-gray-100 transition-colors"
@@ -321,7 +363,6 @@ export default function LocationPickerInput({
           initialLocation={value}
           language={language}
           mapsReady={mapsReady}
-          mapsError={mapsError}
           onClose={() => setIsMapModalOpen(false)}
           onConfirm={(loc) => {
             onChange(loc);
@@ -338,7 +379,6 @@ interface MapPickerModalProps {
   initialLocation: SelectedLocation | null;
   language: Language;
   mapsReady: boolean;
-  mapsError: string | null;
   onClose: () => void;
   onConfirm: (loc: SelectedLocation) => void;
 }
@@ -347,7 +387,6 @@ function MapPickerModal({
   initialLocation,
   language,
   mapsReady,
-  mapsError,
   onClose,
   onConfirm,
 }: MapPickerModalProps) {
@@ -362,6 +401,7 @@ function MapPickerModal({
       (isRu ? 'Нажмите на карту для выбора точки' : 'Click on the map to pick a spot')
   );
   const [isResolvingAddress, setIsResolvingAddress] = useState(false);
+  const [isMapLoading, setIsMapLoading] = useState(true);
   const [inArea, setInArea] = useState<boolean>(
     isInServiceArea(initialLocation?.coords || LIMASSOL_BASE)
   );
@@ -374,66 +414,124 @@ function MapPickerModal({
   }, []);
 
   useEffect(() => {
-    if (!mapsReady || !mapContainerRef.current) return;
+    if (!mapContainerRef.current) return;
 
     let cancelled = false;
-    loadGoogleMapsApi()
-      .then((google) => {
-        if (cancelled || !mapContainerRef.current) return;
+    let leafletMap: any = null;
+    const initialCenter = initialLocation?.coords || LIMASSOL_BASE;
 
-        const initialCenter = initialLocation?.coords || LIMASSOL_BASE;
-        const map = new google.maps.Map(mapContainerRef.current, {
-          center: initialCenter,
-          zoom: initialLocation ? 12 : 9,
-          mapTypeControl: false,
-          streetViewControl: false,
-          fullscreenControl: false,
+    const handleCoordsUpdate = async (coords: LatLng) => {
+      setPickedCoords(coords);
+      setInArea(isInServiceArea(coords));
+      setIsResolvingAddress(true);
+      const addr = await reverseGeocode(coords, language);
+      if (!cancelled) {
+        setPickedLabel(addr);
+        setIsResolvingAddress(false);
+      }
+    };
+
+    if (mapsReady) {
+      // Google Maps mode
+      loadGoogleMapsApi()
+        .then((google) => {
+          if (cancelled || !mapContainerRef.current) return;
+          setIsMapLoading(false);
+
+          const map = new google.maps.Map(mapContainerRef.current, {
+            center: initialCenter,
+            zoom: initialLocation ? 12 : 9,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false,
+          });
+
+          new google.maps.Polygon({
+            paths: SOUTH_CYPRUS_POLYGON,
+            strokeColor: '#16a34a',
+            strokeOpacity: 0.75,
+            strokeWeight: 2,
+            fillColor: '#22c55e',
+            fillOpacity: 0.08,
+            clickable: false,
+            map,
+          });
+
+          const marker = new google.maps.Marker({
+            position: initialCenter,
+            map,
+            draggable: true,
+          });
+
+          map.addListener('click', (e: any) => {
+            if (!e.latLng) return;
+            const coords = { lat: e.latLng.lat(), lng: e.latLng.lng() };
+            marker.setPosition(coords);
+            handleCoordsUpdate(coords);
+          });
+
+          marker.addListener('dragend', (e: any) => {
+            if (!e.latLng) return;
+            handleCoordsUpdate({ lat: e.latLng.lat(), lng: e.latLng.lng() });
+          });
+        })
+        .catch(() => {
+          if (!cancelled) setIsMapLoading(false);
         });
+    } else {
+      // Free OpenStreetMap + Leaflet mode (no API key required)
+      loadLeaflet()
+        .then((L) => {
+          if (cancelled || !mapContainerRef.current) return;
+          setIsMapLoading(false);
 
-        new google.maps.Polygon({
-          paths: SOUTH_CYPRUS_POLYGON,
-          strokeColor: '#16a34a',
-          strokeOpacity: 0.75,
-          strokeWeight: 2,
-          fillColor: '#22c55e',
-          fillOpacity: 0.08,
-          clickable: false,
-          map,
+          leafletMap = L.map(mapContainerRef.current).setView(
+            [initialCenter.lat, initialCenter.lng],
+            initialLocation ? 12 : 9
+          );
+
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19,
+          }).addTo(leafletMap);
+
+          L.polygon(
+            SOUTH_CYPRUS_POLYGON.map((p) => [p.lat, p.lng]),
+            {
+              color: '#16a34a',
+              weight: 2,
+              opacity: 0.8,
+              fillColor: '#22c55e',
+              fillOpacity: 0.09,
+              interactive: false,
+            }
+          ).addTo(leafletMap);
+
+          const marker = L.marker([initialCenter.lat, initialCenter.lng], {
+            draggable: true,
+          }).addTo(leafletMap);
+
+          leafletMap.on('click', (e: any) => {
+            const coords = { lat: e.latlng.lat, lng: e.latlng.lng };
+            marker.setLatLng([coords.lat, coords.lng]);
+            handleCoordsUpdate(coords);
+          });
+
+          marker.on('dragend', () => {
+            const pos = marker.getLatLng();
+            handleCoordsUpdate({ lat: pos.lat, lng: pos.lng });
+          });
+        })
+        .catch(() => {
+          if (!cancelled) setIsMapLoading(false);
         });
-
-        const marker = new google.maps.Marker({
-          position: initialCenter,
-          map,
-          draggable: true,
-        });
-
-        const updatePoint = async (latLng: any) => {
-          const coords: LatLng = { lat: latLng.lat(), lng: latLng.lng() };
-          marker.setPosition(coords);
-          setPickedCoords(coords);
-          const valid = isInServiceArea(coords);
-          setInArea(valid);
-
-          setIsResolvingAddress(true);
-          const addr = await reverseGeocode(coords, language);
-          if (!cancelled) {
-            setPickedLabel(addr);
-            setIsResolvingAddress(false);
-          }
-        };
-
-        map.addListener('click', (e: any) => {
-          if (e.latLng) updatePoint(e.latLng);
-        });
-
-        marker.addListener('dragend', (e: any) => {
-          if (e.latLng) updatePoint(e.latLng);
-        });
-      })
-      .catch(() => {});
+    }
 
     return () => {
       cancelled = true;
+      if (leafletMap) {
+        leafletMap.remove();
+      }
     };
   }, [mapsReady]);
 
@@ -469,32 +567,20 @@ function MapPickerModal({
         </div>
 
         <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] bg-gray-100">
-          {!mapsReady ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-              <AlertTriangle className="w-10 h-10 text-red-600 mb-3" />
-              <p className="font-black text-base mb-2">
-                {isRu ? 'Google Maps API не подключен' : 'Google Maps API is not configured'}
-              </p>
-              <p className="text-sm text-gray-700 max-w-md">
-                {mapsError === 'MISSING_API_KEY'
-                  ? isRu
-                    ? 'Укажите VITE_GOOGLE_MAPS_API_KEY в .env или вставьте ключ в тестовой панели сверху страницы.'
-                    : 'Set VITE_GOOGLE_MAPS_API_KEY in .env or paste a key in the test panel at the top of the page.'
-                  : mapsError || 'Loading...'}
-              </p>
+          {isMapLoading && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-100/80">
+              <Loader2 className="w-8 h-8 animate-spin text-black" />
             </div>
-          ) : (
-            <div ref={mapContainerRef} className="w-full h-full min-h-[340px] sm:min-h-[420px]" />
           )}
 
-          {mapsReady && (
-            <div className="absolute top-3 left-3 bg-white/95 border-2 border-black px-2.5 py-1.5 text-[11px] font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] pointer-events-none">
-              <span className="inline-block w-2.5 h-2.5 bg-green-500/40 border border-green-700 mr-1.5 align-middle" />
-              {isRu
-                ? 'Зелёная зона — доступная территория (Республика Кипр)'
-                : 'Green zone — Service area (Republic of Cyprus)'}
-            </div>
-          )}
+          <div ref={mapContainerRef} className="w-full h-full min-h-[340px] sm:min-h-[420px] z-0" />
+
+          <div className="absolute top-3 right-3 z-[400] bg-white/95 border-2 border-black px-2.5 py-1.5 text-[11px] font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] pointer-events-none">
+            <span className="inline-block w-2.5 h-2.5 bg-green-500/40 border border-green-700 mr-1.5 align-middle" />
+            {isRu
+              ? 'Зелёная зона — Республика Кипр'
+              : 'Green zone — Republic of Cyprus'}
+          </div>
         </div>
 
         <div className="p-4 border-t-4 border-black bg-white space-y-3">
@@ -539,7 +625,7 @@ function MapPickerModal({
               </button>
               <button
                 type="button"
-                disabled={!inArea || isResolvingAddress || !mapsReady}
+                disabled={!inArea || isResolvingAddress}
                 onClick={handleConfirm}
                 className="brutal-btn px-5 py-2.5 text-xs uppercase flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
               >

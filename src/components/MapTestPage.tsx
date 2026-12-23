@@ -183,22 +183,20 @@ export default function MapTestPage() {
 
         <div className="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-black">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-black">
               <KeyRound className="w-5 h-5 shrink-0" />
-              <span>Google Maps API:</span>
+              <span>{isRu ? 'Движок карт:' : 'Map Engine:'}</span>
               {mapsReady ? (
                 <span className="inline-flex items-center gap-1 text-green-700 bg-green-100 border-2 border-green-700 px-2 py-0.5 text-xs uppercase">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  {isRu ? 'Подключен' : 'Connected'}
+                  Google Maps API
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-red-700 bg-red-100 border-2 border-red-700 px-2 py-0.5 text-xs uppercase">
-                  <XCircle className="w-3.5 h-3.5" />
-                  {mapsError === 'MISSING_API_KEY'
-                    ? isRu
-                      ? 'Ключ не задан'
-                      : 'Key missing'
-                    : mapsError || 'Not loaded'}
+                <span className="inline-flex items-center gap-1 text-green-800 bg-green-100 border-2 border-green-700 px-2 py-0.5 text-xs uppercase">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  {isRu
+                    ? 'OpenStreetMap + OSRM (работает бесплатно без ключа)'
+                    : 'OpenStreetMap + OSRM (active, free, no API key)'}
                 </span>
               )}
             </div>
@@ -209,7 +207,11 @@ export default function MapTestPage() {
                   type="password"
                   value={apiKeyInput}
                   onChange={(e) => setApiKeyInput(e.target.value)}
-                  placeholder="AIzaSy... (VITE_GOOGLE_MAPS_API_KEY)"
+                  placeholder={
+                    isRu
+                      ? 'Опционально: ключ Google Maps (AIzaSy...)'
+                      : 'Optional: Google Maps key (AIzaSy...)'
+                  }
                   className="brutal-input flex-1 px-3 h-10 text-sm bg-white"
                 />
                 <button
