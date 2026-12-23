@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { MapPin, Map as MapIcon, X, Check, AlertTriangle, Loader2, Navigation, Plane, Building2 } from 'lucide-react';
+import { MapPin, Map as MapIcon, X, Check, AlertTriangle, Loader2, Navigation, Plane, Building2, Search } from 'lucide-react';
 import { locations } from '../data/pricing';
 import { Language } from '../lib/routing';
 import {
@@ -392,6 +392,12 @@ function MapPickerModal({
 }: MapPickerModalProps) {
   const isRu = language === 'ru';
   const mapContainerRef = useRef<HTMLDivElement>(null);
+  const leafletMapRef = useRef<any>(null);
+  const leafletMarkerRef = useRef<any>(null);
+  const googleMapRef = useRef<any>(null);
+  const googleMarkerRef = useRef<any>(null);
+  const modalAutocompleteRef = useRef<any>(null);
+  const modalSearchTimerRef = useRef<number | null>(null);
 
   const [pickedCoords, setPickedCoords] = useState<LatLng>(
     initialLocation?.coords || LIMASSOL_BASE
@@ -405,6 +411,123 @@ function MapPickerModal({
   const [inArea, setInArea] = useState<boolean>(
     isInServiceArea(initialLocation?.coords || LIMASSOL_BASE)
   );
+
+  // Search state inside map modal
+  const [mapQuery, setMapQuery] = useState('');
+  const [mapResults, setMapResults] = useState<PlacePrediction[]>([]);
+  const [isMapSearching, setIsMapSearching] = useState(false);
+  const [showMapResults, setShowMapResults] = useState(false);
+
+  const movePinToCoords = (coords: LatLng, labelOverride?: string) => {
+    setPickedCoords(coords);
+    setInArea(isInServiceArea(coords));
+
+    if (googleMapRef.current && googleMarkerRef.current) {
+      googleMarkerRef.current.setPosition(coords);
+      googleMapRef.current.panTo(coords);
+      googleMapRef.current.setZoom(15);
+    }
+    if (leafletMapRef.current && leafletMarkerRef.current) {
+      leafletMarkerRef.current.setLatLng([coords.lat, coords.lng]);
+      leafletMapRef.current.flyTo([coords.lat, coords.lng], 15, { duration: 0.6 });
+    }
+
+    if (labelOverride) {
+      setPickedLabel(labelOverride);
+      setIsResolvingAddress(false);
+    } else {
+      setIsResolvingAddress(true);
+      reverseGeocode(coords, language).then((addr) => {
+        setPickedLabel(addr);
+        setIsResolvingAddress(false);
+      });
+    }
+  };
+
+  const handleMapSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const text = e.target.value;
+    setMapQuery(text);
+    setShowMapResults(true);
+
+    if (modalSearchTimerRef.current) {
+      window.clearTimeout(modalSearchTimerRef.current);
+    }
+
+    if (text.trim().length < 2) {
+      setMapResults([]);
+      return;
+    }
+
+    modalSearchTimerRef.current = window.setTimeout(async () => {
+      const win = window as any;
+      if (mapsReady && win?.google?.maps?.places) {
+        if (!modalAutocompleteRef.current) {
+          modalAutocompleteRef.current = new win.google.maps.places.AutocompleteService();
+        }
+        setIsMapSearching(true);
+        modalAutocompleteRef.current.getPlacePredictions(
+          {
+            input: text,
+            componentRestrictions: { country: 'cy' },
+            language,
+          },
+          (results: any[] | null, status: string) => {
+            setIsMapSearching(false);
+            if (status === 'OK' && results) {
+              setMapResults(
+                results.slice(0, 5).map((r) => ({
+                  id: r.place_id,
+                  description: r.description,
+                  main_text: r.structured_formatting?.main_text || r.description,
+                  secondary_text: r.structured_formatting?.secondary_text || '',
+                  source: 'google',
+                }))
+              );
+            } else {
+              setMapResults([]);
+            }
+          }
+        );
+        return;
+      }
+
+      setIsMapSearching(true);
+      const osm = await searchCyprusPlacesOsm(text, language);
+      setIsMapSearching(false);
+      setMapResults(
+        osm.map((r) => ({
+          id: r.id,
+          description: r.description,
+          main_text: r.main_text,
+          secondary_text: r.secondary_text,
+          source: 'osm',
+          coords: r.coords,
+        }))
+      );
+    }, 300);
+  };
+
+  const handleSelectMapResult = (pred: PlacePrediction) => {
+    setShowMapResults(false);
+    setMapQuery(pred.main_text);
+
+    if (pred.source === 'osm' && pred.coords) {
+      movePinToCoords(pred.coords, pred.description);
+      return;
+    }
+
+    const win = window as any;
+    if (win?.google?.maps?.Geocoder) {
+      const geocoder = new win.google.maps.Geocoder();
+      geocoder.geocode({ placeId: pred.id }, (results: any[], status: string) => {
+        if (status === 'OK' && results?.[0]?.geometry?.location) {
+          const loc = results[0].geometry.location;
+          const cleanLabel = pred.description.replace(/,\s*(Cyprus|Кипр)$/i, '');
+          movePinToCoords({ lat: loc.lat(), lng: loc.lng() }, cleanLabel);
+        }
+      });
+    }
+  };
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -432,7 +555,6 @@ function MapPickerModal({
     };
 
     if (mapsReady) {
-      // Google Maps mode
       loadGoogleMapsApi()
         .then((google) => {
           if (cancelled || !mapContainerRef.current) return;
@@ -445,6 +567,7 @@ function MapPickerModal({
             streetViewControl: false,
             fullscreenControl: false,
           });
+          googleMapRef.current = map;
 
           new google.maps.Polygon({
             paths: SOUTH_CYPRUS_POLYGON,
@@ -462,9 +585,11 @@ function MapPickerModal({
             map,
             draggable: true,
           });
+          googleMarkerRef.current = marker;
 
           map.addListener('click', (e: any) => {
             if (!e.latLng) return;
+            setShowMapResults(false);
             const coords = { lat: e.latLng.lat(), lng: e.latLng.lng() };
             marker.setPosition(coords);
             handleCoordsUpdate(coords);
@@ -479,7 +604,6 @@ function MapPickerModal({
           if (!cancelled) setIsMapLoading(false);
         });
     } else {
-      // Free OpenStreetMap + Leaflet mode (no API key required)
       loadLeaflet()
         .then((L) => {
           if (cancelled || !mapContainerRef.current) return;
@@ -489,6 +613,7 @@ function MapPickerModal({
             [initialCenter.lat, initialCenter.lng],
             initialLocation ? 12 : 9
           );
+          leafletMapRef.current = leafletMap;
 
           L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',
@@ -510,8 +635,10 @@ function MapPickerModal({
           const marker = L.marker([initialCenter.lat, initialCenter.lng], {
             draggable: true,
           }).addTo(leafletMap);
+          leafletMarkerRef.current = marker;
 
           leafletMap.on('click', (e: any) => {
+            setShowMapResults(false);
             const coords = { lat: e.latlng.lat, lng: e.latlng.lng };
             marker.setLatLng([coords.lat, coords.lng]);
             handleCoordsUpdate(coords);
@@ -535,6 +662,10 @@ function MapPickerModal({
 
     return () => {
       cancelled = true;
+      leafletMapRef.current = null;
+      leafletMarkerRef.current = null;
+      googleMapRef.current = null;
+      googleMarkerRef.current = null;
       if (leafletMap) {
         leafletMap.remove();
       }
@@ -555,7 +686,7 @@ function MapPickerModal({
 
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full max-w-3xl h-[min(88dvh,680px)] flex flex-col overflow-hidden">
+      <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full max-w-3xl h-[min(90dvh,700px)] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 py-2.5 bg-yellow-400 border-b-4 border-black shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <MapIcon className="w-5 h-5 shrink-0" />
@@ -570,6 +701,69 @@ function MapPickerModal({
           >
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Live Address Search inside Map Modal */}
+        <div className="relative px-3 py-2 bg-gray-50 border-b-2 border-black shrink-0 z-[500]">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black pointer-events-none" />
+            <input
+              type="text"
+              value={mapQuery}
+              onChange={handleMapSearchChange}
+              onFocus={() => setShowMapResults(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && mapResults.length > 0) {
+                  e.preventDefault();
+                  handleSelectMapResult(mapResults[0]);
+                }
+              }}
+              placeholder={
+                isRu
+                  ? 'Поиск по адресу, селу, отелю на Кипре...'
+                  : 'Search address, village, or hotel in Cyprus...'
+              }
+              autoComplete="off"
+              className="brutal-input w-full pl-9 pr-8 h-10 text-base md:text-sm bg-white"
+            />
+            {isMapSearching ? (
+              <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-gray-500" />
+            ) : (
+              mapQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMapQuery('');
+                    setMapResults([]);
+                  }}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )
+            )}
+          </div>
+
+          {showMapResults && mapResults.length > 0 && (
+            <div className="absolute left-3 right-3 top-full mt-1 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-56 overflow-y-auto z-[600]">
+              {mapResults.map((pred) => (
+                <button
+                  key={pred.id}
+                  type="button"
+                  onClick={() => handleSelectMapResult(pred)}
+                  className="w-full px-3 py-2 text-left hover:bg-yellow-100 flex items-start gap-2 border-t first:border-t-0 border-gray-100"
+                >
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-black" />
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-black truncate">{pred.main_text}</div>
+                    {pred.secondary_text && (
+                      <div className="text-xs text-gray-500 truncate">{pred.secondary_text}</div>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="relative flex-1 min-h-0 bg-gray-100">
