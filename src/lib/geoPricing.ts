@@ -28,11 +28,11 @@ export interface PresetGeoZone {
 export const LIMASSOL_BASE: LatLng = { lat: 34.6851, lng: 33.0442 };
 
 export const PRESET_GEO_ZONES: PresetGeoZone[] = [
-  { id: 'lca', coords: { lat: 34.8751, lng: 33.6249 }, snapRadiusKm: 2.5 },
-  { id: 'pfo', coords: { lat: 34.7180, lng: 32.4857 }, snapRadiusKm: 2.5 },
+  { id: 'lca', coords: { lat: 34.8751, lng: 33.6249 }, snapRadiusKm: 3.5 },
+  { id: 'pfo', coords: { lat: 34.7180, lng: 32.4857 }, snapRadiusKm: 3.5 },
   { id: 'ayia-napa', coords: { lat: 34.9889, lng: 33.9985 }, snapRadiusKm: 4.5 },
   { id: 'protaras', coords: { lat: 35.0125, lng: 34.0583 }, snapRadiusKm: 4.5 },
-  { id: 'limassol', coords: { lat: 34.6851, lng: 33.0442 }, snapRadiusKm: 6.5 },
+  { id: 'limassol', coords: { lat: 34.6851, lng: 33.0442 }, snapRadiusKm: 8.0 },
   { id: 'larnaca-city', coords: { lat: 34.9167, lng: 33.6333 }, snapRadiusKm: 5.5 },
   { id: 'paphos-city', coords: { lat: 34.7720, lng: 32.4297 }, snapRadiusKm: 5.5 },
   { id: 'nicosia', coords: { lat: 35.1667, lng: 33.3667 }, snapRadiusKm: 6.0 },
@@ -153,10 +153,10 @@ export interface DynamicPricingConfig {
   remoteMinTripKm: number;
 }
 
-// Calibrated to live €70 (LCA/PFO <-> Limassol), €135 (cross-island), €180 (PFO <-> Ayia Napa) rates
+// Calibrated closely to live €70 (LCA/PFO <-> Limassol ~68km) & €135 (cross-island ~135km) rates
 export const DEFAULT_PRICING_CONFIG: DynamicPricingConfig = {
-  baseFeeEur: 15,
-  ratePerKmEur: 0.95,
+  baseFeeEur: 5,
+  ratePerKmEur: 0.92,
   minPriceNearLimassolEur: 25,
   minPriceRemoteEur: 35,
   limassolRadiusKm: 28,
