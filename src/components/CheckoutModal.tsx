@@ -272,10 +272,10 @@ export default function CheckoutModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-2xl bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden z-10 max-h-[98vh] flex flex-col"
+            className="relative w-full max-w-2xl bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden z-10 max-h-[96dvh] flex flex-col"
           >
-            <div className="flex items-center justify-between p-3 border-b-4 border-black bg-yellow-400 shrink-0">
-              <h3 className="text-lg font-black text-black uppercase tracking-tight">{t('booking.checkoutTitle')}</h3>
+            <div className="flex items-center justify-between px-3.5 py-2 border-b-4 border-black bg-yellow-400 shrink-0">
+              <h3 className="text-base font-black text-black uppercase tracking-tight">{t('booking.checkoutTitle')}</h3>
               <button 
                 onClick={handleClose}
                 className="p-1 text-black hover:bg-black hover:text-white border-2 border-transparent hover:border-black transition-colors"
@@ -284,33 +284,20 @@ export default function CheckoutModal({
               </button>
             </div>
 
-            <div className="p-3 md:p-4 overflow-y-auto custom-scrollbar">
-              <div className="mb-4 p-3 bg-gray-50 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div className="p-2.5 sm:p-3.5 overflow-y-auto custom-scrollbar">
+              <div className="mb-2.5 p-2.5 bg-gray-50 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex justify-between items-start gap-3 mb-1">
-                  <div className="min-w-0">
-                    <span className="text-black font-bold text-base leading-snug block break-words">
-                      {bookingData.fromName} → {bookingData.toName}
-                    </span>
-                    {bookingData.routeMapUrl && (
-                      <a
-                        href={bookingData.routeMapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 mt-1 text-xs font-bold text-black underline decoration-2 hover:bg-yellow-300 px-1 -ml-1 transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        <span>{language === 'ru' ? 'Открыть маршрут на карте' : 'View route on Google Maps'}</span>
-                      </a>
-                    )}
-                  </div>
+                  <span className="text-black font-bold text-sm sm:text-base leading-snug min-w-0 break-words">
+                    {bookingData.fromName} → {bookingData.toName}
+                  </span>
                   <div className="text-right shrink-0">
                     {discount > 0 && (
                       <span className="text-gray-400 line-through text-xs mr-2">€{price}</span>
                     )}
-                    <span className="text-black font-black text-lg">€{finalPrice}</span>
+                    <span className="text-black font-black text-base sm:text-lg">€{finalPrice}</span>
                   </div>
                 </div>
-                <div className="text-gray-600 font-bold text-xs flex flex-wrap gap-x-3 gap-y-1">
+                <div className="text-gray-600 font-bold text-xs flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                   <span>{bookingData.date} {bookingData.time}</span>
                   {bookingData.isRoundTrip && (
                     <>
@@ -322,38 +309,46 @@ export default function CheckoutModal({
                   <span>{bookingData.pax} {bookingData.pax === '1' ? t('booking.passenger1') : t('booking.passenger2')}</span>
                   <span>•</span>
                   <span>{vehicleName}</span>
+                  {bookingData.routeMapUrl && (
+                    <>
+                      <span>•</span>
+                      <a
+                        href={bookingData.routeMapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-black underline decoration-2 hover:bg-yellow-300 px-1 transition-colors"
+                      >
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                        <span>{language === 'ru' ? 'Маршрут на карте' : 'Route on map'}</span>
+                      </a>
+                    </>
+                  )}
                 </div>
                 {effectiveNightFee > 0 && (
-                  <div className="mt-2.5 pt-2 border-t-2 border-dashed border-gray-300 flex flex-col gap-1 text-xs">
-                    <div className="flex justify-between font-bold text-gray-600">
-                      <span>{t('booking.baseFareLabel')}:</span>
-                      <span>€{baseFare ?? Math.max(0, price - effectiveNightFee)}</span>
-                    </div>
-                    <div className="flex justify-between font-black text-amber-900 bg-amber-50 px-2 py-1 border border-amber-300">
-                      <span className="flex items-center gap-1.5">
-                        <span>🌙</span>
-                        <span>
-                          {effectiveNightLegs === 2
-                            ? t('booking.nightTariffBothBadge')
-                            : t('booking.nightTariffBadge')}
-                        </span>
+                  <div className="mt-1.5 pt-1.5 border-t border-dashed border-gray-300 flex items-center justify-between text-xs font-black text-amber-900 bg-amber-50 px-2 py-0.5 border border-amber-300">
+                    <span className="flex items-center gap-1.5">
+                      <span>🌙</span>
+                      <span>
+                        {effectiveNightLegs === 2
+                          ? t('booking.nightTariffBothBadge')
+                          : t('booking.nightTariffBadge')}
                       </span>
-                      <span>+€{effectiveNightFee}</span>
-                    </div>
+                    </span>
+                    <span>+€{effectiveNightFee}</span>
                   </div>
                 )}
               </div>
 
               {error && (
-                <div className="mb-4 p-2 bg-red-100 border-2 border-red-600 text-red-600 font-bold text-xs shadow-[2px_2px_0px_0px_rgba(220,38,38,1)]">
+                <div className="mb-2.5 p-2 bg-red-100 border-2 border-red-600 text-red-600 font-bold text-xs shadow-[2px_2px_0px_0px_rgba(220,38,38,1)]">
                   {error}
                 </div>
               )}
 
-              <form id="checkout-form" onSubmit={handleSubmit} onInvalid={handleInvalid} className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form id="checkout-form" onSubmit={handleSubmit} onInvalid={handleInvalid} className="space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                       {t('booking.name')}
                     </label>
                     <input
@@ -361,12 +356,12 @@ export default function CheckoutModal({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="brutal-input w-full px-3 h-12 text-base md:text-sm"
+                      className="brutal-input w-full px-3 h-11 sm:h-10 text-base md:text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                       {t('contact.email') || 'Email'}
                     </label>
                     <input
@@ -375,13 +370,13 @@ export default function CheckoutModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="your@email.com"
-                      className="brutal-input w-full px-3 h-12 text-base md:text-sm"
+                      className="brutal-input w-full px-3 h-11 sm:h-10 text-base md:text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                     {t('booking.phone')}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -391,7 +386,7 @@ export default function CheckoutModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+357 99 123456"
-                      className="brutal-input w-full px-3 h-12 text-base md:text-sm sm:col-span-2"
+                      className="brutal-input w-full px-3 h-11 sm:h-10 text-base md:text-sm sm:col-span-2"
                     />
                     <div className="flex gap-1 sm:col-span-1">
                       {['whatsapp', 'telegram', 'sms'].map((m) => (
@@ -399,7 +394,7 @@ export default function CheckoutModal({
                           key={m}
                           type="button"
                           onClick={() => setMessenger(m)}
-                          className={`flex-1 h-12 text-[10px] font-black uppercase border-2 border-black transition-all ${
+                          className={`flex-1 h-11 sm:h-10 text-[10px] font-black uppercase border-2 border-black transition-all ${
                             messenger === m 
                               ? 'bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform translate-x-[1px] translate-y-[1px]' 
                               : 'bg-white text-black hover:bg-gray-100 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
@@ -412,21 +407,21 @@ export default function CheckoutModal({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                       {t('booking.flightNumber')}
                     </label>
                     <input
                       type="text"
                       value={flightNumber}
                       onChange={(e) => setFlightNumber(e.target.value)}
-                      className="brutal-input w-full px-3 h-12 text-base md:text-sm"
+                      className="brutal-input w-full px-3 h-11 sm:h-10 text-base md:text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                       {t('booking.address')}
                     </label>
                     <Autocomplete
@@ -440,35 +435,35 @@ export default function CheckoutModal({
                         types: ["establishment", "geocode"],
                         componentRestrictions: { country: "cy" },
                       }}
-                      className="brutal-input w-full px-3 h-12 text-base md:text-sm"
+                      className="brutal-input w-full px-3 h-11 sm:h-10 text-base md:text-sm"
                       placeholder={t('booking.addressPlaceholder')}
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
                   <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
                       {t('booking.paymentMode')}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setPaymentMode('full')}
-                        className={`p-3 border-2 border-black text-left transition-all h-full flex flex-col justify-between ${
+                        className={`p-2 border-2 border-black text-left transition-all flex flex-col justify-between min-h-[62px] ${
                           paymentMode === 'full'
                             ? 'bg-yellow-400 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform -translate-y-0.5'
                             : 'bg-white hover:bg-gray-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
                         }`}
                       >
-                        <div className="text-[10px] font-black text-black uppercase mb-1">{t('booking.payFull')}</div>
-                        <div className="text-sm text-black font-bold">€{finalPrice}</div>
+                        <div className="text-[10px] font-black text-black uppercase leading-tight">{t('booking.payFull')}</div>
+                        <div className="text-sm text-black font-black">€{finalPrice}</div>
                       </button>
                       <button
                         type="button"
                         disabled={!canPayDeposit}
                         onClick={() => setPaymentMode('deposit')}
-                        className={`p-3 border-2 border-black text-left transition-all h-full flex flex-col justify-between ${
+                        className={`p-2 border-2 border-black text-left transition-all flex flex-col justify-between min-h-[62px] ${
                           !canPayDeposit
                             ? 'opacity-40 cursor-not-allowed bg-gray-100 shadow-none'
                             : paymentMode === 'deposit'
@@ -476,65 +471,68 @@ export default function CheckoutModal({
                             : 'bg-white hover:bg-gray-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
                         }`}
                       >
-                        <div className="text-[10px] font-black text-black uppercase mb-1">{t('booking.payDeposit')}</div>
-                        <div className="text-xs text-black font-bold leading-tight">€{DEPOSIT_AMOUNT} {t('booking.now')}<br/>€{Math.max(0, finalPrice - DEPOSIT_AMOUNT)} {t('booking.cash')}</div>
+                        <div className="text-[10px] font-black text-black uppercase leading-tight">{t('booking.payDeposit')}</div>
+                        <div className="text-[11px] text-black font-bold leading-tight">€{DEPOSIT_AMOUNT} {t('booking.now')} / €{Math.max(0, finalPrice - DEPOSIT_AMOUNT)} {t('booking.cash')}</div>
                       </button>
                     </div>
                   </div>
 
-
-                  <div>
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1">
-                      {t('booking.promoLabel')}
-                    </label>
-                    <div className="flex gap-2 mb-1">
+                  <div className="space-y-1.5">
+                    <div>
+                      <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
+                        {t('booking.promoLabel')}
+                      </label>
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          value={promoCode}
+                          onChange={handlePromoChange}
+                          className="brutal-input flex-1 px-2.5 h-10 text-base md:text-sm uppercase"
+                        />
+                        <button
+                          type="button"
+                          onClick={handlePromoApply}
+                          className="bg-black text-white px-3 h-10 text-xs font-black uppercase border-2 border-black hover:bg-gray-800 transition-colors whitespace-nowrap"
+                        >
+                          {t('booking.promoApply')}
+                        </button>
+                      </div>
+                      {discount > 0 && (
+                        <div className="text-green-600 font-bold text-[10px] mt-0.5 uppercase tracking-wider">
+                          {t('booking.promoApplied')}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-0.5">
+                        {t('booking.comment')}
+                      </label>
                       <input
                         type="text"
-                        value={promoCode}
-                        onChange={handlePromoChange}
-                        className="brutal-input flex-1 px-3 h-12 text-base md:text-sm uppercase"
+                        value={comment}
+                        onChange={(e) => setComment(e.target.value)}
+                        className="brutal-input w-full px-2.5 h-10 text-base md:text-sm"
                       />
-                      <button
-                        type="button"
-                        onClick={handlePromoApply}
-                        className="bg-black text-white px-4 h-12 text-xs font-black uppercase border-2 border-black hover:bg-gray-800 transition-colors whitespace-nowrap"
-                      >
-                        {t('booking.promoApply')}
-                      </button>
                     </div>
-                    {discount > 0 && (
-                      <div className="text-green-600 font-bold text-[10px] mb-2 uppercase tracking-wider">
-                        {t('booking.promoApplied')}
-                      </div>
-                    )}
-                    <label className="block text-[10px] font-black text-black uppercase tracking-wider mb-1 mt-2">
-                      {t('booking.comment')}
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                      className="brutal-input w-full px-3 py-3 text-base md:text-sm resize-none min-h-[80px]"
-                    />
                   </div>
                 </div>
               </form>
             </div>
 
-            <div className="p-3 md:p-4 border-t-4 border-black bg-gray-50 shrink-0">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-black font-black uppercase text-sm">{t('booking.totalToPay')}</span>
-                <span className="text-2xl font-black text-black">€{paymentMode === 'full' ? finalPrice : Math.min(finalPrice, DEPOSIT_AMOUNT)}</span>
+            <div className="px-3.5 py-2.5 border-t-4 border-black bg-gray-50 shrink-0">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-black font-black uppercase text-xs sm:text-sm">{t('booking.totalToPay')}</span>
+                <span className="text-xl sm:text-2xl font-black text-black">€{paymentMode === 'full' ? finalPrice : Math.min(finalPrice, DEPOSIT_AMOUNT)}</span>
               </div>
 
-              <p className="text-[10px] font-bold text-gray-600 text-center mb-3 uppercase tracking-wider">
+              <p className="text-[10px] font-bold text-gray-600 text-center mb-2 uppercase tracking-wider">
                 {t('booking.securePayment')}
               </p>
               <button
                 form="checkout-form"
                 type="submit"
                 disabled={isLoading}
-                className="brutal-btn w-full h-14 text-lg uppercase flex items-center justify-center gap-2"
+                className="brutal-btn w-full h-11 sm:h-12 text-base uppercase flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
