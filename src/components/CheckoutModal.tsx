@@ -7,6 +7,7 @@ import { getGoogleScriptUrl, safeFetchGoogleScript } from '../lib/utils';
 import { DEFAULT_PROMO_CODE, DEPOSIT_AMOUNT } from '../config';
 import { handleInvalid } from '../lib/formUtils';
 import { buildLocalizedPath } from '../lib/routing';
+import { buildLeadMetaString } from '../lib/leadTracking';
 import Autocomplete from 'react-google-autocomplete';
 
 interface CheckoutModalProps {
@@ -80,7 +81,7 @@ export default function CheckoutModal({
           passengers: bookingData.pax,
           vehicle: vehicleName,
           price: price,
-          comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''}${bookingData.routeMapUrl ? ` | Map: ${bookingData.routeMapUrl}` : ''}`
+          comments: `Flight: ${flightNumber} | Address: ${address} | Comment: ${comment} | RoundTrip: ${bookingData.isRoundTrip}${effectiveNightFee > 0 ? ` | NightTariff: +€${effectiveNightFee} (${effectiveNightLegs === 2 ? 'both legs' : '1 leg'})` : ''} | ${buildLeadMetaString({ language, date: bookingData.date })}${bookingData.routeMapUrl ? ` | Map: ${bookingData.routeMapUrl}` : ''}`
         }
       }).catch(err => console.error('Failed to log abandoned lead directly', err));
     }

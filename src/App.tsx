@@ -12,6 +12,7 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import { DataProvider } from './context/DataContext';
 import { WHATSAPP_NUMBER, ENABLE_EXIT_INTENT_POPUP } from './config';
 import { initDeferredAnalytics, reportContactClick, trackPageView } from './lib/analytics';
+import { captureTrafficSource } from './lib/leadTracking';
 import { normalizePathname, parseRoute } from './lib/routing';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 
@@ -92,6 +93,7 @@ function AppContent({ initialPath, initialSearch }: AppProps) {
 
     window.addEventListener('popstate', handleLocationChange);
     document.addEventListener('click', handleDocumentClick);
+    captureTrafficSource();
     const cleanupAnalytics = initDeferredAnalytics();
 
     return () => {

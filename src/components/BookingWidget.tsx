@@ -17,6 +17,7 @@ import { useData } from '../context/DataContext';
 import { getGoogleScriptUrl, safeFetchGoogleScript } from '../lib/utils';
 import { handleInvalid } from '../lib/formUtils';
 import { calculateNightSurcharge } from '../lib/dateUtils';
+import { buildLeadMetaString } from '../lib/leadTracking';
 import { WHATSAPP_NUMBER } from '../config';
 import { LANGUAGE_LABELS } from '../lib/routing';
 import {
@@ -293,6 +294,7 @@ export default function BookingWidget({
 
       const GOOGLE_SCRIPT_URL = getGoogleScriptUrl();
       const routeUrl = getGoogleMapsRouteLink(fromLoc.coords, toLoc.coords);
+      const leadMeta = buildLeadMetaString({ language, date });
       safeFetchGoogleScript(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         body: {
@@ -304,7 +306,7 @@ export default function BookingWidget({
           time,
           passengers: pax,
           price: result.priceEur ?? 0,
-          comments: `RoundTrip: ${isRoundTrip} | ${result.distanceKm} km, ${result.durationMin} min | Source: ${result.pricingSource} | Map: ${routeUrl}`,
+          comments: `RoundTrip: ${isRoundTrip} | ${result.distanceKm} km, ${result.durationMin} min | Source: ${result.pricingSource} | ${leadMeta} | Map: ${routeUrl}`,
         },
       }).catch(() => {});
     } finally {
@@ -577,6 +579,26 @@ export default function BookingWidget({
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  if (!fromLoc || !toLoc) return;
+                  const GOOGLE_SCRIPT_URL = getGoogleScriptUrl();
+                  const routeUrl = getGoogleMapsRouteLink(fromLoc.coords, toLoc.coords);
+                  const leadMeta = buildLeadMetaString({ language, date });
+                  safeFetchGoogleScript(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: {
+                      action: 'log_lead',
+                      status: `WhatsApp Click (${evaluation.reason})`,
+                      pickup: fromLoc.label,
+                      dropoff: toLoc.label,
+                      date,
+                      time,
+                      passengers: pax,
+                      price: 0,
+                      comments: `${leadMeta} | Map: ${routeUrl}`,
+                    },
+                  }).catch(() => {});
+                }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25D366] text-white border-2 border-black font-black uppercase text-xs shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
