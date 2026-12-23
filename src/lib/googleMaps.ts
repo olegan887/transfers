@@ -33,7 +33,7 @@ export function loadGoogleMapsApi(apiKeyOverride?: string): Promise<any> {
   }
 
   const win = window as any;
-  if (win.google && win.google.maps && win.google.maps.Map) {
+  if (win.google && win.google.maps && typeof win.google.maps.Map === 'function') {
     return Promise.resolve(win.google);
   }
 
@@ -52,22 +52,39 @@ export function loadGoogleMapsApi(apiKeyOverride?: string): Promise<any> {
       existingScript.remove();
     }
 
-    const script = document.createElement('script');
-    script.setAttribute('data-google-maps-loader', 'true');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=weekly`;
-    script.async = true;
-    script.defer = true;
-
-    script.onload = () => {
-      if (win.google && win.google.maps) {
-        resolve(win.google);
-      } else {
+    const callbackName = '__cyprusTransfersGoogleMapsInit';
+    const finalize = async () => {
+      try {
+        if (win.google?.maps) {
+          if (typeof win.google.maps.Map !== 'function' && typeof win.google.maps.importLibrary === 'function') {
+            await win.google.maps.importLibrary('maps');
+          }
+          if (typeof win.google.maps.Map === 'function') {
+            resolve(win.google);
+            return;
+          }
+        }
         mapsLoadPromise = null;
-        reject(new Error('Google Maps loaded without google.maps namespace'));
+        reject(new Error('Google Maps loaded without google.maps.Map constructor'));
+      } catch (err) {
+        mapsLoadPromise = null;
+        reject(err);
       }
     };
 
+    win[callbackName] = () => {
+      delete win[callbackName];
+      finalize();
+    };
+
+    const script = document.createElement('script');
+    script.setAttribute('data-google-maps-loader', 'true');
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=weekly&callback=${callbackName}`;
+    script.async = true;
+    script.defer = true;
+
     script.onerror = () => {
+      delete win[callbackName];
       mapsLoadPromise = null;
       reject(new Error('Failed to load Google Maps script'));
     };

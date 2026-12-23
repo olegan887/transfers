@@ -15,6 +15,7 @@ import {
 import {
   PlaceSuggestion,
   fetchGooglePlaceCoords,
+  getGoogleMapsApiKey,
   loadGoogleMapsApi,
   loadLeaflet,
   reverseGeocode,
@@ -451,59 +452,11 @@ function MapPickerModal({
       }
     };
 
-    if (mapsReady) {
-      loadGoogleMapsApi()
-        .then((google) => {
-          if (cancelled || !mapContainerRef.current) return;
-          setIsMapLoading(false);
-
-          const map = new google.maps.Map(mapContainerRef.current, {
-            center: initialCenter,
-            zoom: initialLocation ? 12 : 9,
-            mapTypeControl: false,
-            streetViewControl: false,
-            fullscreenControl: false,
-          });
-          googleMapRef.current = map;
-
-          new google.maps.Polygon({
-            paths: SOUTH_CYPRUS_POLYGON,
-            strokeColor: '#16a34a',
-            strokeOpacity: 0.75,
-            strokeWeight: 2,
-            fillColor: '#22c55e',
-            fillOpacity: 0.08,
-            clickable: false,
-            map,
-          });
-
-          const marker = new google.maps.Marker({
-            position: initialCenter,
-            map,
-            draggable: true,
-          });
-          googleMarkerRef.current = marker;
-
-          map.addListener('click', (e: any) => {
-            if (!e.latLng) return;
-            setShowMapResults(false);
-            const coords = { lat: e.latLng.lat(), lng: e.latLng.lng() };
-            marker.setPosition(coords);
-            handleCoordsUpdate(coords);
-          });
-
-          marker.addListener('dragend', (e: any) => {
-            if (!e.latLng) return;
-            handleCoordsUpdate({ lat: e.latLng.lat(), lng: e.latLng.lng() });
-          });
-        })
-        .catch(() => {
-          if (!cancelled) setIsMapLoading(false);
-        });
-    } else {
+    const mountLeafletFallback = () => {
       loadLeaflet()
         .then((L) => {
           if (cancelled || !mapContainerRef.current) return;
+          mapContainerRef.current.innerHTML = '';
           setIsMapLoading(false);
 
           leafletMap = L.map(mapContainerRef.current).setView(
@@ -555,6 +508,65 @@ function MapPickerModal({
         .catch(() => {
           if (!cancelled) setIsMapLoading(false);
         });
+    };
+
+    const hasGoogleKey = Boolean(getGoogleMapsApiKey());
+
+    if (mapsReady || hasGoogleKey) {
+      loadGoogleMapsApi()
+        .then((google) => {
+          if (cancelled || !mapContainerRef.current) return;
+          mapContainerRef.current.innerHTML = '';
+          setIsMapLoading(false);
+
+          const map = new google.maps.Map(mapContainerRef.current, {
+            center: initialCenter,
+            zoom: initialLocation ? 12 : 9,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false,
+          });
+          googleMapRef.current = map;
+
+          new google.maps.Polygon({
+            paths: SOUTH_CYPRUS_POLYGON,
+            strokeColor: '#16a34a',
+            strokeOpacity: 0.75,
+            strokeWeight: 2,
+            fillColor: '#22c55e',
+            fillOpacity: 0.08,
+            clickable: false,
+            map,
+          });
+
+          const marker = new google.maps.Marker({
+            position: initialCenter,
+            map,
+            draggable: true,
+          });
+          googleMarkerRef.current = marker;
+
+          map.addListener('click', (e: any) => {
+            if (!e.latLng) return;
+            setShowMapResults(false);
+            const coords = { lat: e.latLng.lat(), lng: e.latLng.lng() };
+            marker.setPosition(coords);
+            handleCoordsUpdate(coords);
+          });
+
+          marker.addListener('dragend', (e: any) => {
+            if (!e.latLng) return;
+            handleCoordsUpdate({ lat: e.latLng.lat(), lng: e.latLng.lng() });
+          });
+        })
+        .catch(() => {
+          // If Google Maps fails for any reason, seamlessly fall back to Leaflet/OSM instead of blank box
+          if (!cancelled) {
+            mountLeafletFallback();
+          }
+        });
+    } else {
+      mountLeafletFallback();
     }
 
     return () => {
@@ -567,7 +579,7 @@ function MapPickerModal({
         leafletMap.remove();
       }
     };
-  }, [mapsReady]);
+  }, []);
 
   const handleConfirm = () => {
     if (!inArea) return;
