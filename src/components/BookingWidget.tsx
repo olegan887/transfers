@@ -1,12 +1,33 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { MapPin, Calendar, Clock, Users, Search, CarFront, Moon } from 'lucide-react';
-import { locations, vehicles } from '../data/pricing';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import {
+  Calendar,
+  Clock,
+  Users,
+  Search,
+  CarFront,
+  Loader2,
+  Route,
+  AlertTriangle,
+  MessageCircle,
+  Moon,
+} from 'lucide-react';
+import { vehicles } from '../data/pricing';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useData } from '../context/DataContext';
 import { getGoogleScriptUrl, safeFetchGoogleScript } from '../lib/utils';
 import { handleInvalid } from '../lib/formUtils';
-import { isNightTime, calculateNightSurcharge } from '../lib/dateUtils';
+import { calculateNightSurcharge } from '../lib/dateUtils';
+import { WHATSAPP_NUMBER } from '../config';
 import { LANGUAGE_LABELS } from '../lib/routing';
+import {
+  SelectedLocation,
+  RouteEvaluationResult,
+  buildPresetSelectedLocation,
+  evaluateTransferRoute,
+  getGoogleMapsRouteLink,
+} from '../lib/geoPricing';
+import { calculateRoadRoute, loadGoogleMapsApi, loadLeaflet } from '../lib/googleMaps';
+import LocationPickerInput from './LocationPickerInput';
 
 const CheckoutModal = lazy(() => import('./CheckoutModal'));
 
@@ -15,9 +36,20 @@ interface BookingWidgetProps {
   defaultTo?: string;
 }
 
-export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: BookingWidgetProps) {
-  const [from, setFrom] = useState(defaultFrom);
-  const [to, setTo] = useState(defaultTo);
+export default function BookingWidget({
+  defaultFrom = '',
+  defaultTo = '',
+}: BookingWidgetProps) {
+  const { language, t } = useLanguage();
+  const isRu = language === 'ru';
+  const { routes, getBasePrice, isTimeBlocked } = useData();
+
+  const [fromLoc, setFromLoc] = useState<SelectedLocation | null>(() =>
+    defaultFrom ? buildPresetSelectedLocation(defaultFrom, language) : null
+  );
+  const [toLoc, setToLoc] = useState<SelectedLocation | null>(() =>
+    defaultTo ? buildPresetSelectedLocation(defaultTo, language) : null
+  );
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [returnDate, setReturnDate] = useState('');
@@ -27,24 +59,152 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
   const [dateFocused, setDateFocused] = useState(false);
   const [returnDateFocused, setReturnDateFocused] = useState(false);
 
+  const [mapsReady, setMapsReady] = useState(false);
+  const [mapsError, setMapsError] = useState<string | null>(null);
+  const [isCalculating, setIsCalculating] = useState(false);
+  const [evaluation, setEvaluation] = useState<RouteEvaluationResult | null>(null);
+  const [routePolyline, setRoutePolyline] = useState<[number, number][] | null>(null);
   const [showResults, setShowResults] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
   const [timeError, setTimeError] = useState('');
-  const { language, t } = useLanguage();
-  const { getBasePrice, isTimeBlocked } = useData();
 
+  const previewMapRef = useRef<HTMLDivElement>(null);
+
+  // Load Google Maps JS API client-side if VITE_GOOGLE_MAPS_API_KEY is configured
   useEffect(() => {
-    if (defaultFrom) setFrom(defaultFrom);
-    if (defaultTo) setTo(defaultTo);
+    let cancelled = false;
+    loadGoogleMapsApi()
+      .then(() => {
+        if (!cancelled) {
+          setMapsReady(true);
+          setMapsError(null);
+        }
+      })
+      .catch((err: Error) => {
+        if (!cancelled) {
+          setMapsReady(false);
+          setMapsError(err.message);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Sync defaultFrom / defaultTo when navigating between route/hub pages
+  useEffect(() => {
+    if (defaultFrom) {
+      setFromLoc(buildPresetSelectedLocation(defaultFrom, language));
+    }
+    if (defaultTo) {
+      setToLoc(buildPresetSelectedLocation(defaultTo, language));
+    }
+    setShowResults(false);
   }, [defaultFrom, defaultTo]);
+
+  // Keep preset location labels synced when user switches language
+  useEffect(() => {
+    setFromLoc((prev) =>
+      prev?.presetId ? buildPresetSelectedLocation(prev.presetId, language) || prev : prev
+    );
+    setToLoc((prev) =>
+      prev?.presetId ? buildPresetSelectedLocation(prev.presetId, language) || prev : prev
+    );
+  }, [language]);
 
   const nightSurcharge = calculateNightSurcharge(time, isRoundTrip, returnTime);
   const nightFee = nightSurcharge.totalNightFee;
 
-  const handleSearch = (e: React.FormEvent) => {
+  // Render route preview map (Google Maps Polyline when key is active, Leaflet/OSM fallback otherwise)
+  useEffect(() => {
+    const win = window as any;
+    if (
+      !showResults ||
+      !evaluation?.available ||
+      !previewMapRef.current ||
+      !routePolyline ||
+      routePolyline.length < 2
+    ) {
+      return;
+    }
+
+    if (mapsReady && win?.google?.maps?.Map) {
+      const path = routePolyline.map(([lat, lng]) => ({ lat, lng }));
+      const map = new win.google.maps.Map(previewMapRef.current, {
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+      });
+
+      new win.google.maps.Polyline({
+        path,
+        strokeColor: '#000000',
+        strokeWeight: 5,
+        strokeOpacity: 0.9,
+        map,
+      });
+
+      new win.google.maps.Marker({ position: path[0], map, label: 'A' });
+      new win.google.maps.Marker({ position: path[path.length - 1], map, label: 'B' });
+
+      const bounds = new win.google.maps.LatLngBounds();
+      path.forEach((p) => bounds.extend(p));
+      map.fitBounds(bounds, 32);
+      return;
+    }
+
+    let cancelled = false;
+    let leafletMap: any = null;
+
+    loadLeaflet()
+      .then((L) => {
+        if (cancelled || !previewMapRef.current) return;
+        leafletMap = L.map(previewMapRef.current, {
+          scrollWheelZoom: false,
+        });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 18,
+        }).addTo(leafletMap);
+
+        const line = L.polyline(routePolyline, {
+          color: '#000000',
+          weight: 5,
+          opacity: 0.9,
+        }).addTo(leafletMap);
+
+        L.marker(routePolyline[0]).addTo(leafletMap);
+        L.marker(routePolyline[routePolyline.length - 1]).addTo(leafletMap);
+        leafletMap.fitBounds(line.getBounds(), { padding: [24, 24] });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      if (leafletMap) leafletMap.remove();
+    };
+  }, [showResults, evaluation, mapsReady, routePolyline]);
+
+  const isFixedRouteDisabled = (fromId: string, toId: string): boolean => {
+    const dynamicRoute = routes.find(
+      (r) => (r.from === fromId && r.to === toId) || (r.from === toId && r.to === fromId)
+    );
+    return dynamicRoute ? !dynamicRoute.available : false;
+  };
+
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     setTimeError('');
+
+    if (!fromLoc || !toLoc) {
+      setTimeError(
+        isRu
+          ? 'Пожалуйста, выберите пункты отправления и назначения из списка или на карте.'
+          : 'Please select both pickup and dropoff locations from the list or on the map.'
+      );
+      return;
+    }
 
     if (date && time) {
       const selectedDateTime = new Date(`${date}T${time}`);
@@ -58,7 +218,7 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
     }
 
     if (isTimeBlocked(date, time)) {
-      setTimeError(t('booking.timeBlockedError'));
+      setTimeError(t('booking.timeUnavailable'));
       return;
     }
 
@@ -68,75 +228,107 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
       minAllowedReturnTime.setHours(minAllowedReturnTime.getHours() + 18);
 
       if (selectedReturnDateTime < minAllowedReturnTime) {
-        setTimeError(t('booking.min18hReturnError'));
+        setTimeError(t('booking.returnMin18hError'));
         return;
       }
 
       if (isTimeBlocked(returnDate, returnTime)) {
-        setTimeError(t('booking.returnTimeBlockedError'));
+        setTimeError(t('booking.returnTimeUnavailable'));
         return;
       }
     }
 
-    if (from && to) {
-      const GOOGLE_SCRIPT_URL = getGoogleScriptUrl();
+    setIsCalculating(true);
+    setShowResults(false);
+    setRoutePolyline(null);
 
+    try {
+      const road = await calculateRoadRoute(fromLoc.coords, toLoc.coords);
+      setRoutePolyline(road.polylineLatLngs || null);
+
+      const result = evaluateTransferRoute({
+        from: fromLoc,
+        to: toLoc,
+        roadDistanceKm: road.distanceKm,
+        durationMin: road.durationMin,
+        usedFallbackEstimate: road.usedFallbackEstimate,
+        getFixedPrice: getBasePrice,
+        isFixedRouteDisabled,
+      });
+
+      setEvaluation(result);
+      setShowResults(true);
+
+      const GOOGLE_SCRIPT_URL = getGoogleScriptUrl();
+      const routeUrl = getGoogleMapsRouteLink(fromLoc.coords, toLoc.coords);
       safeFetchGoogleScript(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         body: {
           action: 'log_lead',
-          status: 'Searched Route',
-          pickup:
-            locations.find((l) => l.id === from)?.name[
-              language as keyof (typeof locations)[0]['name']
-            ] || from,
-          dropoff:
-            locations.find((l) => l.id === to)?.name[
-              language as keyof (typeof locations)[0]['name']
-            ] || to,
-          date: date,
-          time: time,
+          status: result.available ? 'Searched Route' : `Blocked Route (${result.reason})`,
+          pickup: fromLoc.label,
+          dropoff: toLoc.label,
+          date,
+          time,
           passengers: pax,
-          comments: `RoundTrip: ${isRoundTrip} | NightFee: €${nightFee}`,
+          price: result.priceEur ?? 0,
+          comments: `RoundTrip: ${isRoundTrip} | ${result.distanceKm} km, ${result.durationMin} min | Source: ${result.pricingSource} | Map: ${routeUrl}`,
         },
       }).catch(() => {});
-
-      setShowResults(true);
+    } finally {
+      setIsCalculating(false);
     }
   };
 
-  const calculateDiscountedBasePrice = (basePrice: number) => {
+  const getPaxText = (n: number) => {
+    if (language === 'ru') {
+      if (n === 1 || n === 21) return t('booking.passenger1');
+      if ([2, 3, 4, 22, 23, 24].includes(n)) return t('booking.passenger2');
+      return t('booking.passenger5');
+    }
+    return n === 1 ? t('booking.passenger1') : t('booking.passenger2');
+  };
+
+  const calculateBaseFare = (basePrice: number) => {
     return isRoundTrip ? Math.round(basePrice * 2 * 0.9) : basePrice;
+  };
+
+  const calculateTotalPrice = (basePrice: number) => {
+    return calculateBaseFare(basePrice) + nightFee;
   };
 
   const calculateOriginalPrice = (basePrice: number) => {
     return (isRoundTrip ? basePrice * 2 : basePrice) + nightFee;
   };
 
-  const calculateTotalPrice = (basePrice: number) => {
-    return calculateDiscountedBasePrice(basePrice) + nightFee;
-  };
-
-  const getPaxText = (n: number) => {
-    if (language === 'ru' || language === 'pl') {
-      if (n === 1 || n === 21) return t('booking.passenger1');
-      if ([2, 3, 4, 12, 13, 14, 22, 23, 24].includes(n)) return t('booking.passenger2');
-      return t('booking.passenger5');
+  const getUnavailableMessage = (evalRes: RouteEvaluationResult): string => {
+    if (evalRes.reason === 'same_location') {
+      return t('booking.sameLocation');
     }
-    return n === 1 ? t('booking.passenger1') : t('booking.passenger2');
-  };
-
-  const handleBook = (vehicle: any) => {
-    setSelectedVehicle(vehicle);
-    setIsCheckoutOpen(true);
+    if (
+      evalRes.reason === 'outside_service_area_from' ||
+      evalRes.reason === 'outside_service_area_to'
+    ) {
+      return isRu
+        ? 'К сожалению, мы не выполняем поездки на территорию Северного Кипра и за пределы Республики Кипр.'
+        : 'Unfortunately, we do not operate transfers to Northern Cyprus or outside the Republic of Cyprus.';
+    }
+    if (evalRes.reason === 'too_far_from_limassol') {
+      return isRu
+        ? 'Наш автопарк базируется в Лимассоле, поэтому короткие локальные поездки в других регионах недоступны для онлайн-бронирования. Вы можете заказать трансфер из/в аэропорты, поездки с участием Лимассола или межгород. Для индивидуального запроса напишите нам в WhatsApp.'
+        : 'Our fleet is based in Limassol, so short local trips in other regions are not available for online booking. Airport transfers, Limassol-area trips, and intercity routes are available. Contact us on WhatsApp for a custom quote.';
+    }
+    return t('booking.noOptions');
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
+    <div className="w-full max-w-5xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-visible relative">
+      <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_2px,transparent_2px)] [background-size:16px_16px] opacity-50 pointer-events-none" />
+
       <div className="p-6 md:p-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-black tracking-tight uppercase bg-yellow-400 px-4 py-1 border-2 border-black">
+            <h2 className="text-2xl md:text-3xl font-black text-black tracking-tight uppercase bg-yellow-400 px-4 py-1 border-2 border-black transform -rotate-1">
               {t('booking.title')}
             </h2>
             <span className="px-3 py-1 bg-black text-white text-xs font-black uppercase tracking-wider border-2 border-black">
@@ -181,100 +373,48 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
           </div>
         </div>
 
-        <form onSubmit={handleSearch} onInvalid={handleInvalid} className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          <div className="relative md:col-span-2">
-            <label
-              htmlFor="booking-from"
-              className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-            >
-              {t('booking.from')}
-            </label>
-            <div className="relative">
-              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
-              <select
-                id="booking-from"
-                value={from}
-                onChange={(e) => setFrom(e.target.value)}
-                className="brutal-input w-full pl-12 pr-4 h-14 appearance-none text-base bg-white"
-                required
-              >
-                <option value="" disabled>
-                  {t('booking.selectPickup')}
-                </option>
-                <optgroup label={t('booking.airports')}>
-                  {locations
-                    .filter((l) => l.type === 'airport')
-                    .map((l) => (
-                      <option key={l.id} value={l.id}>
-                        {l.name[language]}
-                      </option>
-                    ))}
-                </optgroup>
-                <optgroup label={t('booking.cities')}>
-                  {locations
-                    .filter((l) => l.type === 'city')
-                    .map((l) => (
-                      <option key={l.id} value={l.id}>
-                        {l.name[language]}
-                      </option>
-                    ))}
-                </optgroup>
-              </select>
-            </div>
+        <form
+          onSubmit={handleSearch}
+          onInvalid={handleInvalid}
+          className="grid grid-cols-1 md:grid-cols-5 gap-4"
+        >
+          <div className="md:col-span-2">
+            <LocationPickerInput
+              label={t('booking.from')}
+              placeholder={t('booking.selectPickup')}
+              value={fromLoc}
+              onChange={(loc) => {
+                setFromLoc(loc);
+                setShowResults(false);
+              }}
+              language={language}
+              mapsReady={mapsReady}
+              mapsError={mapsError}
+            />
           </div>
 
-          <div className="relative md:col-span-2">
-            <label
-              htmlFor="booking-to"
-              className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-            >
-              {t('booking.to')}
-            </label>
-            <div className="relative">
-              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
-              <select
-                id="booking-to"
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-                className="brutal-input w-full pl-12 pr-4 h-14 appearance-none text-base bg-white"
-                required
-              >
-                <option value="" disabled>
-                  {t('booking.selectDropoff')}
-                </option>
-                <optgroup label={t('booking.airports')}>
-                  {locations
-                    .filter((l) => l.type === 'airport')
-                    .map((l) => (
-                      <option key={l.id} value={l.id}>
-                        {l.name[language]}
-                      </option>
-                    ))}
-                </optgroup>
-                <optgroup label={t('booking.cities')}>
-                  {locations
-                    .filter((l) => l.type === 'city')
-                    .map((l) => (
-                      <option key={l.id} value={l.id}>
-                        {l.name[language]}
-                      </option>
-                    ))}
-                </optgroup>
-              </select>
-            </div>
+          <div className="md:col-span-2">
+            <LocationPickerInput
+              label={t('booking.to')}
+              placeholder={t('booking.selectDropoff')}
+              value={toLoc}
+              onChange={(loc) => {
+                setToLoc(loc);
+                setShowResults(false);
+              }}
+              language={language}
+              mapsReady={mapsReady}
+              mapsError={mapsError}
+            />
           </div>
 
           <div className="relative">
-            <label
-              htmlFor="booking-pax"
-              className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-            >
+            <label className="block text-xs font-black text-black uppercase tracking-wider mb-2">
               {t('booking.passengers')}
             </label>
             <div className="relative">
-              <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
+              <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5" />
               <select
-                id="booking-pax"
                 value={pax}
                 onChange={(e) => setPax(e.target.value)}
                 className="brutal-input w-full pl-12 pr-4 h-14 appearance-none text-base bg-white"
@@ -289,16 +429,12 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
           </div>
 
           <div className="relative md:col-span-2">
-            <label
-              htmlFor="booking-date"
-              className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-            >
+            <label className="block text-xs font-black text-black uppercase tracking-wider mb-2">
               {t('booking.date')}
             </label>
             <div className="relative">
-              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
+              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5" />
               <input
-                id="booking-date"
                 type={dateFocused || date ? 'date' : 'text'}
                 placeholder="DD/MM/YYYY"
                 onFocus={() => setDateFocused(true)}
@@ -312,16 +448,12 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
           </div>
 
           <div className="relative md:col-span-2">
-            <label
-              htmlFor="booking-time"
-              className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-            >
+            <label className="block text-xs font-black text-black uppercase tracking-wider mb-2">
               {t('booking.time')}
             </label>
             <div className="relative">
-              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
+              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5" />
               <input
-                id="booking-time"
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
@@ -330,27 +462,17 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
                 lang={LANGUAGE_LABELS[language].bcp47}
               />
             </div>
-            {isNightTime(time) && (
-              <div className="text-[11px] font-bold text-amber-900 bg-amber-50 border-2 border-black p-1.5 mt-1.5 flex items-center gap-1.5">
-                <Moon className="w-3.5 h-3.5 shrink-0 text-black" />
-                <span>{t('booking.nightTariffNotice')}</span>
-              </div>
-            )}
           </div>
 
           {isRoundTrip && (
             <>
               <div className="relative md:col-span-2">
-                <label
-                  htmlFor="booking-return-date"
-                  className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-                >
+                <label className="block text-xs font-black text-black uppercase tracking-wider mb-2">
                   {t('booking.returnDate')}
                 </label>
                 <div className="relative">
-                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
+                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5" />
                   <input
-                    id="booking-return-date"
                     type={returnDateFocused || returnDate ? 'date' : 'text'}
                     placeholder="DD/MM/YYYY"
                     onFocus={() => setReturnDateFocused(true)}
@@ -364,16 +486,12 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
               </div>
 
               <div className="relative md:col-span-2">
-                <label
-                  htmlFor="booking-return-time"
-                  className="block text-xs font-black text-black uppercase tracking-wider mb-2"
-                >
+                <label className="block text-xs font-black text-black uppercase tracking-wider mb-2">
                   {t('booking.returnTime')}
                 </label>
                 <div className="relative">
-                  <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5 pointer-events-none" />
+                  <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-5 h-5" />
                   <input
-                    id="booking-return-time"
                     type="time"
                     value={returnTime}
                     onChange={(e) => setReturnTime(e.target.value)}
@@ -382,12 +500,6 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
                     lang={LANGUAGE_LABELS[language].bcp47}
                   />
                 </div>
-                {isNightTime(returnTime) && (
-                  <div className="text-[11px] font-bold text-amber-900 bg-amber-50 border-2 border-black p-1.5 mt-1.5 flex items-center gap-1.5">
-                    <Moon className="w-3.5 h-3.5 shrink-0 text-black" />
-                    <span>{t('booking.nightTariffNotice')}</span>
-                  </div>
-                )}
               </div>
             </>
           )}
@@ -395,38 +507,88 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
           <div className="relative flex items-end md:col-span-1">
             <button
               type="submit"
-              className="brutal-btn w-full h-14 px-4 flex items-center justify-center gap-2 text-sm sm:text-base"
+              disabled={isCalculating}
+              className="brutal-btn w-full h-14 px-4 flex items-center justify-center gap-2 disabled:opacity-60"
             >
-              <Search className="w-4 h-4 shrink-0" />
+              {isCalculating ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Search className="w-5 h-5" />
+              )}
               <span>{t('booking.search')}</span>
             </button>
           </div>
+
           {timeError && (
-            <div className="md:col-span-5 text-red-700 bg-red-100 border-2 border-red-600 p-2.5 text-sm mt-1 font-bold">
+            <div className="md:col-span-5 text-red-600 bg-red-100 border-2 border-red-600 p-2.5 text-sm mt-1 font-bold shadow-[2px_2px_0px_0px_rgba(220,38,38,1)]">
               {timeError}
             </div>
           )}
         </form>
       </div>
 
-      {showResults && (
+      {showResults && evaluation && (
         <div className="bg-gray-50 border-t-4 border-black p-6 md:p-8 relative z-10">
-          <h3 className="text-2xl font-black text-black mb-6 uppercase tracking-tight">
-            {t('booking.results')}
-          </h3>
-
-          {from === to ? (
-            <div className="text-center py-8 text-black font-bold border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              {t('booking.sameLocation')}
+          {!evaluation.available || evaluation.priceEur === null ? (
+            <div className="p-6 text-center text-black font-bold border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] space-y-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 border-2 border-black">
+                <AlertTriangle className="w-6 h-6 text-red-600" />
+              </div>
+              <p className="max-w-2xl mx-auto text-sm sm:text-base">
+                {getUnavailableMessage(evaluation)}
+              </p>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25D366] text-white border-2 border-black font-black uppercase text-xs shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 transition-all"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>
+                  {isRu ? 'Запросить расчёт в WhatsApp' : 'Request custom quote on WhatsApp'}
+                </span>
+              </a>
             </div>
           ) : (
             <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 className="text-2xl font-black text-black uppercase tracking-tight">
+                  {t('booking.results')}
+                </h3>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-black">
+                  <span className="inline-flex items-center gap-1.5 bg-white border-2 border-black px-3 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <Route className="w-4 h-4" />
+                    ~{Math.round(evaluation.distanceKm)} {isRu ? 'км' : 'km'} · ~
+                    {Math.round(evaluation.durationMin)} {isRu ? 'мин' : 'min'}
+                  </span>
+                  <span
+                    className={`border-2 border-black px-3 py-1 uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${
+                      evaluation.pricingSource === 'fixed'
+                        ? 'bg-green-300 text-black'
+                        : 'bg-yellow-300 text-black'
+                    }`}
+                  >
+                    {evaluation.pricingSource === 'fixed'
+                      ? isRu
+                        ? 'Фикс. тариф'
+                        : 'Fixed rate'
+                      : isRu
+                      ? 'Расчёт по маршруту'
+                      : 'Route-based rate'}
+                  </span>
+                </div>
+              </div>
+
+              {routePolyline && routePolyline.length > 1 && (
+                <div className="border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden bg-white">
+                  <div ref={previewMapRef} className="w-full h-56 sm:h-64 z-0" />
+                </div>
+              )}
+
               {vehicles
-                .filter((v) => v.pax >= parseInt(pax))
+                .filter((v) => v.pax >= parseInt(pax, 10))
                 .map((vehicle) => {
-                  const basePrice = getBasePrice(from, to);
-                  if (!basePrice) return null;
-                  const vehiclePrice = Math.round(basePrice * vehicle.multiplier);
+                  const vehiclePrice = Math.round(evaluation.priceEur! * vehicle.multiplier);
                   const totalPrice = calculateTotalPrice(vehiclePrice);
                   const originalPrice = calculateOriginalPrice(vehiclePrice);
 
@@ -438,72 +600,59 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
                       <div className="w-full md:w-48 h-32 border-4 border-black overflow-hidden shrink-0 bg-gray-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                         <img
                           src={vehicle.image}
-                          alt={vehicle.name[language]}
-                          width={320}
-                          height={210}
-                          loading="lazy"
-                          decoding="async"
+                          alt={vehicle.name[language] || vehicle.name.en}
                           className="w-full h-full object-cover"
-                          onError={(e) => {
-                            const target = e.currentTarget;
-                            if (!target.src.includes('/cars/sedan.jpg')) {
-                              target.src = '/cars/sedan.jpg';
-                            }
-                          }}
                         />
                       </div>
 
                       <div className="flex-1 w-full">
                         <div className="flex justify-between items-start mb-2 gap-4">
                           <div>
-                            {nightFee > 0 && (
-                              <div className="inline-flex items-center gap-1.5 bg-black text-yellow-400 px-2.5 py-1 text-xs font-black border-2 border-black mb-2">
-                                <Moon className="w-3.5 h-3.5 text-yellow-400" />
-                                <span>
-                                  {nightSurcharge.legsCount === 2
-                                    ? t('booking.nightTariffBothBadge')
-                                    : t('booking.nightTariffBadge')}
-                                </span>
-                              </div>
-                            )}
                             <h4 className="text-xl font-black text-black uppercase">
-                              {vehicle.name[language]}
+                              {vehicle.name[language] || vehicle.name.en}
                             </h4>
-                            <p className="text-gray-700 font-bold text-sm">
-                              {vehicle.description[language]}
+                            <p className="text-gray-600 font-bold text-sm">
+                              {vehicle.description[language] || vehicle.description.en}
                             </p>
                           </div>
-                          <div className="text-right bg-yellow-400 border-2 border-black px-3 py-1.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0">
+                          <div className="text-right bg-yellow-400 border-2 border-black px-3 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transform rotate-2 shrink-0">
                             {isRoundTrip && (
-                              <div className="text-sm text-black line-through mb-0.5 font-bold tabular-nums">
+                              <div className="text-sm text-black line-through mb-0.5 font-bold">
                                 €{originalPrice}
                               </div>
                             )}
-                            <div className="text-2xl font-black text-black tabular-nums">
-                              €{totalPrice}
-                            </div>
+                            <div className="text-2xl font-black text-black">€{totalPrice}</div>
                             <div className="text-xs text-black font-bold uppercase">
                               {t('booking.perVehicle')}
                             </div>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-3 text-sm text-black font-bold mb-5">
-                          <div className="flex items-center gap-1.5 bg-white border-2 border-black px-2.5 py-1">
+                        <div className="flex flex-wrap gap-3 text-sm text-black font-bold mb-6">
+                          <div className="flex items-center gap-1 bg-white border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                             <Users className="w-4 h-4" />
                             <span>{t('booking.upToPax', { n: vehicle.pax })}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-white border-2 border-black px-2.5 py-1">
+                          <div className="flex items-center gap-1 bg-white border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                             <CarFront className="w-4 h-4" />
                             <span>{t('booking.upToBags', { n: vehicle.bags })}</span>
                           </div>
+                          {nightFee > 0 && (
+                            <div className="flex items-center gap-1 bg-indigo-100 border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                              <Moon className="w-4 h-4" />
+                              <span>+€{nightFee}</span>
+                            </div>
+                          )}
                         </div>
 
                         <div className="flex justify-end">
                           <button
                             type="button"
-                            onClick={() => handleBook(vehicle)}
-                            className="brutal-btn px-8 py-2.5 text-base uppercase"
+                            onClick={() => {
+                              setSelectedVehicle(vehicle);
+                              setIsCheckoutOpen(true);
+                            }}
+                            className="brutal-btn px-8 py-2 text-lg uppercase"
                           >
                             {t('booking.book')}
                           </button>
@@ -512,27 +661,22 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
                     </div>
                   );
                 })}
-
-              {!vehicles.some((v) => v.pax >= parseInt(pax) && getBasePrice(from, to) !== null) && (
-                <div className="text-center py-8 text-black font-bold border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  {t('booking.noOptions')}
-                </div>
-              )}
             </div>
           )}
         </div>
       )}
 
-      {selectedVehicle && isCheckoutOpen && (
+      {selectedVehicle && fromLoc && toLoc && evaluation?.priceEur && (
         <Suspense fallback={null}>
           <CheckoutModal
             isOpen={isCheckoutOpen}
             onClose={() => setIsCheckoutOpen(false)}
             bookingData={{
-              from,
-              to,
-              fromName: locations.find((l) => l.id === from)?.name[language] || '',
-              toName: locations.find((l) => l.id === to)?.name[language] || '',
+              from: fromLoc.presetId || 'custom-map',
+              to: toLoc.presetId || 'custom-map',
+              fromName: fromLoc.label,
+              toName: toLoc.label,
+              routeMapUrl: getGoogleMapsRouteLink(fromLoc.coords, toLoc.coords),
               date,
               time,
               pax,
@@ -542,15 +686,11 @@ export default function BookingWidget({ defaultFrom = '', defaultTo = '' }: Book
               nightFee,
               nightLegsCount: nightSurcharge.legsCount,
             }}
-            price={calculateTotalPrice(
-              Math.round((getBasePrice(from, to) || 0) * selectedVehicle.multiplier)
-            )}
-            baseFare={calculateDiscountedBasePrice(
-              Math.round((getBasePrice(from, to) || 0) * selectedVehicle.multiplier)
-            )}
+            price={calculateTotalPrice(Math.round(evaluation.priceEur * selectedVehicle.multiplier))}
+            baseFare={calculateBaseFare(Math.round(evaluation.priceEur * selectedVehicle.multiplier))}
             nightFee={nightFee}
             nightLegsCount={nightSurcharge.legsCount}
-            vehicleName={selectedVehicle.name[language]}
+            vehicleName={selectedVehicle.name[language] || selectedVehicle.name.en}
           />
         </Suspense>
       )}
