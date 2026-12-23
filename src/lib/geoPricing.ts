@@ -303,8 +303,8 @@ export function evaluateTransferRoute(params: {
         priceEur: fixedPrice,
         pricingSource: 'fixed',
         reason: 'ok_fixed',
-        distanceKm: roadDistanceKm,
-        durationMin,
+        distanceKm: Math.round(roadDistanceKm * 10) / 10,
+        durationMin: Math.round(durationMin),
         usedFallbackEstimate,
         debug: baseDebug,
       };
