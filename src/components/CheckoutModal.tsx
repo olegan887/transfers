@@ -4,7 +4,12 @@ import { X, Loader2, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getGoogleScriptUrl, safeFetchGoogleScript } from '../lib/utils';
-import { DEFAULT_PROMO_CODE, DEPOSIT_AMOUNT } from '../config';
+import {
+  DEFAULT_PROMO_CODE,
+  DEPOSIT_AMOUNT,
+  FIXED_DISCOUNT_PROMO_CODE,
+  FIXED_DISCOUNT_AMOUNT,
+} from '../config';
 import { handleInvalid } from '../lib/formUtils';
 import { buildLocalizedPath } from '../lib/routing';
 import { buildLeadMetaString } from '../lib/leadTracking';
@@ -58,6 +63,8 @@ export default function CheckoutModal({
   const [paymentMode, setPaymentMode] = useState<'full' | 'deposit'>('full');
   const [promoCode, setPromoCode] = useState('');
   const [discount, setDiscount] = useState(0);
+  const [fixedDiscountEur, setFixedDiscountEur] = useState(0);
+  const [appliedPromoCode, setAppliedPromoCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -92,7 +99,8 @@ export default function CheckoutModal({
     // Removed auto-apply logic
   }, []);
 
-  const finalPrice = Math.round(price * (1 - discount));
+  const hasDiscount = discount > 0 || fixedDiscountEur > 0;
+  const finalPrice = Math.max(1, Math.round(price * (1 - discount)) - fixedDiscountEur);
   const canPayDeposit = finalPrice >= DEPOSIT_AMOUNT;
 
   const isTestName = (val?: string): boolean => {
@@ -113,14 +121,26 @@ export default function CheckoutModal({
 
 
   const handlePromoApply = () => {
-    if (promoCode === DEFAULT_PROMO_CODE) {
+    const code = promoCode.trim().toUpperCase();
+    if (code === DEFAULT_PROMO_CODE) {
       setDiscount(0.05);
+      setFixedDiscountEur(0);
+      setAppliedPromoCode(code);
       setError('');
-    } else if (promoCode) {
+    } else if (code === FIXED_DISCOUNT_PROMO_CODE) {
       setDiscount(0);
+      setFixedDiscountEur(FIXED_DISCOUNT_AMOUNT);
+      setAppliedPromoCode(code);
+      setError('');
+    } else if (code) {
+      setDiscount(0);
+      setFixedDiscountEur(0);
+      setAppliedPromoCode('');
       setError(t('booking.promoInvalid'));
     } else {
       setDiscount(0);
+      setFixedDiscountEur(0);
+      setAppliedPromoCode('');
       setError('');
     }
   };
@@ -219,9 +239,15 @@ export default function CheckoutModal({
             email: email,
             flightNumber: flightNumber,
             address: address,
-            comment: bookingData.routeMapUrl
-              ? `${comment ? `${comment} | ` : ''}Map: ${bookingData.routeMapUrl}`
-              : comment,
+            comment: [
+              comment,
+              appliedPromoCode
+                ? `Promo: ${appliedPromoCode} (${fixedDiscountEur > 0 ? `-€${fixedDiscountEur}` : `-${Math.round(discount * 100)}%`})`
+                : '',
+              bookingData.routeMapUrl ? `Map: ${bookingData.routeMapUrl}` : '',
+            ]
+              .filter(Boolean)
+              .join(' | '),
             paymentMode: paymentMode,
             nightFee: effectiveNightFee,
             nightLegsCount: effectiveNightLegs,
@@ -292,7 +318,7 @@ export default function CheckoutModal({
                     {bookingData.fromName} → {bookingData.toName}
                   </span>
                   <div className="text-right shrink-0">
-                    {discount > 0 && (
+                    {hasDiscount && (
                       <span className="text-gray-400 line-through text-xs mr-2">€{price}</span>
                     )}
                     <span className="text-black font-black text-base sm:text-lg">€{finalPrice}</span>
@@ -498,9 +524,13 @@ export default function CheckoutModal({
                           {t('booking.promoApply')}
                         </button>
                       </div>
-                      {discount > 0 && (
+                      {hasDiscount && (
                         <div className="text-green-600 font-bold text-[10px] mt-0.5 uppercase tracking-wider">
-                          {t('booking.promoApplied')}
+                          {fixedDiscountEur > 0
+                            ? language === 'ru'
+                              ? `Промокод применен: -€${fixedDiscountEur}`
+                              : `Promo applied: -€${fixedDiscountEur}`
+                            : t('booking.promoApplied')}
                         </div>
                       )}
                     </div>

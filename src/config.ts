@@ -6,6 +6,8 @@ export const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKf
 export const WHATSAPP_NUMBER = '35796867289';
 export const DEPOSIT_AMOUNT = 20;
 export const DEFAULT_PROMO_CODE = 'DONTGO5';
+export const FIXED_DISCOUNT_PROMO_CODE = 'CYPRUS20';
+export const FIXED_DISCOUNT_AMOUNT = 20;
 
 // Feature flags
 // Set to true to re-enable the exit discount popup modal
