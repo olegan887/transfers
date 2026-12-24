@@ -9,6 +9,7 @@ import {
   DEPOSIT_AMOUNT,
   FIXED_DISCOUNT_PROMO_CODE,
   FIXED_DISCOUNT_AMOUNT,
+  FIXED_DISCOUNT_MIN_ORDER,
 } from '../config';
 import { handleInvalid } from '../lib/formUtils';
 import { buildLocalizedPath } from '../lib/routing';
@@ -128,10 +129,21 @@ export default function CheckoutModal({
       setAppliedPromoCode(code);
       setError('');
     } else if (code === FIXED_DISCOUNT_PROMO_CODE) {
-      setDiscount(0);
-      setFixedDiscountEur(FIXED_DISCOUNT_AMOUNT);
-      setAppliedPromoCode(code);
-      setError('');
+      if (price < FIXED_DISCOUNT_MIN_ORDER) {
+        setDiscount(0);
+        setFixedDiscountEur(0);
+        setAppliedPromoCode('');
+        setError(
+          language === 'ru'
+            ? `Промокод действует при заказе от €${FIXED_DISCOUNT_MIN_ORDER}`
+            : `This promo code is valid for orders from €${FIXED_DISCOUNT_MIN_ORDER}`
+        );
+      } else {
+        setDiscount(0);
+        setFixedDiscountEur(FIXED_DISCOUNT_AMOUNT);
+        setAppliedPromoCode(code);
+        setError('');
+      }
     } else if (code) {
       setDiscount(0);
       setFixedDiscountEur(0);
